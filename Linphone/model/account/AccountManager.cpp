@@ -176,7 +176,7 @@ bool AccountManager::login(QString username,
 				        if (account->getError() == linphone::Reason::Forbidden)
 					        errorMessage = tr("assistant_account_login_forbidden_error");
 				        //: "Error during connection, please verify your parameters"
-				        else errorMessage = tr("assistant_account_login_error");
+				        else if (errorMessage.isEmpty()) errorMessage = tr("assistant_account_login_error");
 				        AccessibilityHelper::announceMessage(errorMessage);
 				        mAccountModel->removeAccount();
 			        } else if (state == linphone::RegistrationState::Ok) {
