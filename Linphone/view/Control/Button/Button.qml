@@ -78,7 +78,7 @@ Control.Button {
 		z: stacklayout.z + 1
 		anchors.fill: parent
 		hoverEnabled: true
-		cursorShape: containsMouse ? Qt.PointingHandCursor : Qt.ArrowCursor
+		cursorShape: mainItem.enabled && containsMouse ? Qt.PointingHandCursor : Qt.ArrowCursor
 		acceptedButtons: Qt.NoButton
 	}
 	

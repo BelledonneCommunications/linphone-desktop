@@ -69,6 +69,7 @@ ColumnLayout {
 			objectName: "connectionButton"
 			enabled: !usernameEdit.empty && !passwordEdit.empty
 			style: ButtonStyle.main
+			enabled: usernameEdit.text.length !== 0 && passwordEdit.text.length !== 0
 			Accessible.name: qsTr("assistant_account_login") 
 			contentItem: StackLayout {
 				id: connectionButtonContent
