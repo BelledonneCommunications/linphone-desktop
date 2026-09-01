@@ -75,6 +75,9 @@ python3 tester/squish/tools/sync_features.py
 
 # 2. Provision a throwaway SIP account (exports SQUISH_SIP_*)
 eval "$(python3 tester/squish/tools/account_manager.py create --export)"
+# Then provision SQUISH_SIP_USER_A and SQUISH_SIP_USER_B
+eval "$(python3 tester/squish/tools/account_manager.py create --export --slot A)"
+eval "$(python3 tester/squish/tools/account_manager.py create --export --slot B)"
 
 # 3. Register your local build as the AUT named "Linphone" (dir containing the `linphone`
 #    executable: <build>/bin, the AppImage's squashfs-root/usr/bin, or Linphone.app/Contents/MacOS)
