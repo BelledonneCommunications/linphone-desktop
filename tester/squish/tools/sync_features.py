@@ -15,6 +15,9 @@ BDD_TEST_CASES = {
     "tst_BDD_KeyboardActivation": "Features/accessibility/keyboard_activation.feature",
     "tst_BDD_MenuFocus": "Features/accessibility/menu_focus.feature",
     "tst_BDD_Redial": "Features/call/redial.feature",
+    "tst_BDD_Welcome": "Features/assistant/welcome.feature",
+    "tst_BDD_Login": "Features/account/login.feature",
+    "tst_BDD_Register": "Features/account/register.feature",
 }
 
 
