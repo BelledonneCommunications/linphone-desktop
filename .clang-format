@@ -14,8 +14,10 @@
 # along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 ---
-Language:        Cpp
 BasedOnStyle:  LLVM
+IndentWidth:     4
+---
+Language:        Cpp
 AccessModifierOffset: -4
 AllowShortFunctionsOnASingleLine: None
 AllowShortIfStatementsOnASingleLine: AllIfsAndElse
@@ -24,8 +26,9 @@ BinPackParameters: false
 ColumnLimit:     120
 PointerAlignment: Right
 IndentCaseLabels: true
-IndentWidth:     4
 Standard:        c++14
 TabWidth:        4
 UseTab:          ForIndentation
-...
+---
+Language: JavaScript
+ColumnLimit: 100
