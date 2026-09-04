@@ -10,6 +10,7 @@ import 'qrc:/qt/qml/Linphone/view/Style/buttonStyle.js' as ButtonStyle
 
 LoginLayout {
 	id: mainItem
+	objectName: "loginPage"
 	property bool showBackButton: false
 	signal goBack()
 	signal useSIPButtonClicked()

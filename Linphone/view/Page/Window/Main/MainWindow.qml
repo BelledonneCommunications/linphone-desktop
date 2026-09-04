@@ -9,6 +9,7 @@ import 'qrc:/qt/qml/Linphone/view/Control/Tool/Helper/utils.js' as Utils
 
 AbstractWindow {
 	id: mainWindow
+	objectName: "mainWindow"
     // height: Utils.getSizeWithScreenRatio(982)
     title: applicationName
 	// TODO : handle this bool when security mode is implemented
@@ -34,6 +35,10 @@ AbstractWindow {
     // 	height: Utils.getSizeWithScreenRatio(40)
 	// 	color: DefaultStyle.grey_100
 	// }
+
+	function ensureFirstLaunch() {
+		SettingsCpp.setFirstLaunch(true)
+	}
 
 	function openMainPage(connectionSucceed){
 		if (!mainStackViewLoader.item || !mainStackViewLoader.item.currentItem || mainStackViewLoader.item.currentItem.objectName !== "mainPage") mainStackViewLoader.item.replace(mainPage, StackView.Immediate)

@@ -8,6 +8,7 @@ import "qrc:/qt/qml/Linphone/view/Control/Tool/Helper/utils.js" as Utils
 
 LoginLayout {
 	id: mainItem
+	objectName: "welcomePage"
 	signal startButtonPressed()
 
 	titleContent: [
