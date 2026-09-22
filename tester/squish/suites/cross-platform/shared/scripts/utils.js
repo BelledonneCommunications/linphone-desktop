@@ -67,5 +67,31 @@ export var Utils = {
         } else {
             test.log("Nothing to rename, file does not exist : " + path);
         }
+    },
+    renameConfFile : function() {
+        test.log("Rename rc file for OS " + OS.name);
+        var paths = {
+            "windows" :
+                "C:\\Users\\" + OS.getenv("USERNAME") + "\\AppData\\Local\\linphone\\linphone.conf",
+            "linux" : OS.getenv("HOME") + "/.config/linphone/linphone.conf",
+            "darwin" : OS.getenv("HOME") + "/Library/Preferences/linphone/linphone.conf"
+        };
+
+        var path = paths[OS.name.toLowerCase()];
+
+        if (!path) {
+            test.warning("OS not defined : " + OS.name.toLowerCase());
+            return;
+        }
+
+        if (File.exists(path)) {
+            var newPath = path + "backup";
+            File.remove(newPath);
+            File.copy(path, newPath);
+            File.remove(path);
+            test.log("File renamed : " + newPath);
+        } else {
+            test.log("Nothing to rename, file does not exist : " + path);
+        }
     }
 }
