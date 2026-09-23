@@ -13,6 +13,7 @@ import "qrc:/qt/qml/Linphone/view/Control/Tool/Helper/utils.js" as Utils
 
 FocusScope {
 	id: mainItem
+	objectName: "abstractMainPage"
 	property string noItemButtonText
 	property string newItemIconSource
 	property string emptyListText

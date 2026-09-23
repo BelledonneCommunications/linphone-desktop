@@ -12,7 +12,7 @@ export var WelcomePage = {
             snooze(1);
     },
     skipIfPresent : function() {
-        if (L.clickIfVisible(tr("WelcomePage", "welcome_carousel_skip"), 15000))
+        if (L.clickIfVisible(tr("WelcomePage", "welcome_carousel_skip"), 5000))
             snooze(1);
     }
 };

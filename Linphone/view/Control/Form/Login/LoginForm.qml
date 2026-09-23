@@ -20,6 +20,7 @@ ColumnLayout {
 		enableErrorText: true
 		contentItem: TextField {
 			id: usernameEdit
+			objectName: "usernameEdit"
 			width: parent.width
             height: Utils.getSizeWithScreenRatio(49)
 			isError: username.errorTextVisible || (errorText.isVisible && text.length > 0)
@@ -39,6 +40,7 @@ ColumnLayout {
 			enableErrorText: true
 			contentItem: TextField {
 				id: passwordEdit
+				objectName: "passwordEdit"
 				width: parent.width
                 height: Utils.getSizeWithScreenRatio(49)
 				isError: password.errorTextVisible || (errorText.isVisible && text.length > 0)
@@ -48,6 +50,7 @@ ColumnLayout {
 			}
 			TemporaryText {
 				id: errorText
+				objectName: "errorText"
 				anchors.bottom: parent.bottom
 				Connections {
 					target: LoginPageCpp
@@ -69,7 +72,6 @@ ColumnLayout {
 			objectName: "connectionButton"
 			enabled: !usernameEdit.empty && !passwordEdit.empty
 			style: ButtonStyle.main
-			enabled: usernameEdit.text.length !== 0 && passwordEdit.text.length !== 0
 			Accessible.name: qsTr("assistant_account_login") 
 			contentItem: StackLayout {
 				id: connectionButtonContent
