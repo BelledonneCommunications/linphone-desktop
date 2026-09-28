@@ -164,6 +164,13 @@ void CallHistoryList::remove(const int &row) {
 	if (item) item->remove();
 }
 
+bool CallHistoryList::containsUserAddress(QString address) {
+	auto logWithAddress = std::find_if(mList.begin(), mList.end(), [address](QSharedPointer<QObject> log) {
+		return log.objectCast<CallHistoryCore>()->mRemoteAddress == address;
+	});
+	return logWithAddress != mList.end();
+}
+
 QVariant CallHistoryList::data(const QModelIndex &index, int role) const {
 	int row = index.row();
 	if (!index.isValid() || row < 0 || row >= mList.count()) return QVariant();

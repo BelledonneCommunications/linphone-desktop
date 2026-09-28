@@ -32,6 +32,23 @@ ListView {
     onResultsReceived: {
         loading = false
     }
+    property bool callHistoryContainsAddress: false
+    property bool callHistoryFilteredByAddress: false
+
+    function containsUserAddress(address) {
+        callHistoryContainsAddress = callHistoryProxy.containsUserAddress(address)
+        return callHistoryContainsAddress
+    }
+    function isFilteredByAddress(address) {
+        callHistoryFilteredByAddress = true
+        for (var i = 0; i < count; ++i) {
+            if (!itemAtIndex(i).address.contains(address)) {
+                callHistoryFilteredByAddress = false
+                break
+            }
+        }
+        return callHistoryFilteredByAddress
+    }
 
     property bool filterSwitching: false
     function applyFilterType() {
@@ -165,6 +182,8 @@ ListView {
         visible: !mainItem.loading
         width: mainItem.width
         height: Utils.getSizeWithScreenRatio(56)
+        Accessible.role: Accessible.ListItem
+        property string address: modelData.core.remoteAddress
 
         RowLayout {
             z: 1

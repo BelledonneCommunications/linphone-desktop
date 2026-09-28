@@ -43,6 +43,7 @@ public:
 	Q_INVOKABLE void removeAllEntries();
 	Q_INVOKABLE void removeEntriesWithFilter(QString filter);
 	Q_INVOKABLE void reload();
+	Q_INVOKABLE bool containsUserAddress(QString address);
 
 signals:
 	void listAboutToBeReset();

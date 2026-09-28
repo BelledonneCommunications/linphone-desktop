@@ -9,6 +9,7 @@ import 'qrc:/qt/qml/Linphone/view/Control/Tool/Helper/utils.js' as Utils
 
 Control.TabBar {
 	id: mainItem
+	objectName: "verticalTabBar"
     //spacing: Utils.getSizeWithScreenRatio(32)
     topPadding: Utils.getSizeWithScreenRatio(36)
 

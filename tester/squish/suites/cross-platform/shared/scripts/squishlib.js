@@ -206,22 +206,25 @@ function nativelyShownWithName(name) {
         return [];
     }
     var shown = [];
-    for (var i = 0; i < matches.length; i++)
-        if (onScreen(matches[i]))
-            shown.push(matches[i]);
+    for (var i = 0; i < matches.length; i++) {
+        var o = matches[i];
+        test.log("match found", o);
+        if (o.hasOwnProperty("opened") ? o.opened : onScreen(o))
+            shown.push(o);
+    }
     return shown;
 }
 
 function shownWithName(name) {
-    if (useNativeLookup !== false) {
-        var found = nativelyShownWithName(name);
-        if (found.length > 0) {
-            useNativeLookup = true;
-            return found;
-        }
-        if (useNativeLookup === true)
-            return [];
+    // if (useNativeLookup !== false) {
+    var found = nativelyShownWithName(name);
+    if (found.length > 0) {
+        useNativeLookup = true;
+        return found;
     }
+    // if (useNativeLookup === true)
+    //     return [];
+    // }
     var walked = findAll(named(name));
     if (walked.length > 0)
         useNativeLookup = false;

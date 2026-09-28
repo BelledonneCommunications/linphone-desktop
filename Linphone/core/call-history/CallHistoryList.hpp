@@ -46,6 +46,8 @@ public:
 	void removeAllEntries();
 	void removeEntriesWithFilter(QString filter);
 	void remove(const int &row);
+	bool containsUserAddress(QString address);
+	bool isFilteredByAddress(QString address);
 
 	virtual QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
 

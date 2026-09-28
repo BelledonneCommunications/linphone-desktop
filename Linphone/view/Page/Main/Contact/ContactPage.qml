@@ -12,6 +12,7 @@ import "qrc:/qt/qml/Linphone/view/Control/Tool/Helper/utils.js" as Utils
 
 AbstractMainPage {
     id: mainItem
+    objectName: "contactPage"
     //: "Ajouter un contact"
     noItemButtonText: qsTr("contacts_add")
     //: "Aucun contact pour le moment"

@@ -28,6 +28,7 @@ FocusScope {
 	property color placeholderTextColor: DefaultStyle.main2_400									
     property real textInputWidth: Utils.getSizeWithScreenRatio(350)
 	property string text: textField.searchText
+	property alias textField: textField
 	
 	signal openNumericPadRequested()// Useful for redirection before displaying numeric pad.
 	

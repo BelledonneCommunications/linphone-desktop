@@ -10,11 +10,13 @@ import "qrc:/qt/qml/Linphone/view/Control/Tool/Helper/utils.js" as Utils
 
 AbstractMainPage {
     id: mainItem
+    objectName: "callPage"
     //: "Nouvel appel"
     noItemButtonText: qsTr("history_call_start_title")
     //: "Historique d'appel vide"
     emptyListText: qsTr("call_history_empty_title")
     newItemIconSource: AppIcons.newCall
+    property alias deleteForUserPopup: deleteForUserPopup
 
     property var selectedRowHistoryGui
     signal listViewUpdated
@@ -89,6 +91,7 @@ AbstractMainPage {
 
     Dialog {
         id: deleteHistoryPopup
+        objectName: "deleteHistoryPopup"
         width: Utils.getSizeWithScreenRatio(637)
         //: Supprimer l\'historique d\'appels ?
         title: qsTr("history_dialog_delete_all_call_logs_title")
@@ -97,6 +100,7 @@ AbstractMainPage {
     }
     Dialog {
         id: deleteForUserPopup
+        objectName: "deleteForUserPopup"
         width: Utils.getSizeWithScreenRatio(637)
         //: Supprimer l'historique d\'appels ?
         title: qsTr("history_dialog_delete_call_logs_title")
@@ -176,6 +180,7 @@ AbstractMainPage {
                     }
                     PopupButton {
                         id: removeHistory
+                        objectName: "removeHoleHistoryPopupButton"
                         icon.width: Utils.getSizeWithScreenRatio(24)
                         icon.height: Utils.getSizeWithScreenRatio(24)
                         focus: true
@@ -186,6 +191,7 @@ AbstractMainPage {
                         popUpTitle: qsTr("call_history_list_options_accessible_name")
                         popup.contentItem: ColumnLayout {
                             IconLabelButton {
+                                objectName: "removeHoleHistoryMenuButton"
                                 Layout.fillWidth: true
                                 focus: visible
                                 //: "Supprimer l'historique"
@@ -208,7 +214,7 @@ AbstractMainPage {
                     }
                     Button {
                         id: newCallButton
-                        objectName: "createNewCallButton"
+                        objectName: "newCallButton"
                         focus: true
                         style: ButtonStyle.noBackground
                         icon.source: AppIcons.newCall
@@ -228,6 +234,7 @@ AbstractMainPage {
                 }
                 SearchBar {
                     id: searchBar
+                    objectName: "newCallSearchBar"
                     Layout.fillWidth: true
                     Layout.topMargin: Utils.getSizeWithScreenRatio(18)
                     Layout.rightMargin: Utils.getSizeWithScreenRatio(39)
@@ -328,6 +335,7 @@ AbstractMainPage {
                                     if (detail && detail.openOptions)
                                         detail.openOptions(origin)
                                 })
+                                objectName: "historyListView"
                                 Layout.fillWidth: true
                                 Layout.fillHeight: true
                                 Layout.topMargin: Utils.getSizeWithScreenRatio(38)
@@ -411,6 +419,7 @@ AbstractMainPage {
                         }
                     }
                     Text {
+                        objectName: "newCallButton"
                         Accessible.role: Accessible.Heading
                         Accessible.name: text
                         Layout.fillWidth: true
@@ -531,6 +540,7 @@ AbstractMainPage {
             }
             CallHistoryLayout {
                 id: contactDetail
+                objectName: "contactDetail"
                 anchors.fill: parent
                 anchors.topMargin: Utils.getSizeWithScreenRatio(45)
                 anchors.bottomMargin: Utils.getSizeWithScreenRatio(45)
@@ -640,6 +650,7 @@ AbstractMainPage {
 
                             IconLabelButton {
                                 id: deleteHistoryButton
+                                objectName: "deleteHistoryButton"
                                 Layout.fillWidth: true
                                 //: "Supprimer l'historique"
                                 text: qsTr("menu_delete_history")

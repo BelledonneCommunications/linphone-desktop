@@ -158,6 +158,7 @@ Item {
 
             VerticalTabBar {
                 id: tabbar
+	            objectName: "verticalTabBar"
                 Layout.fillHeight: true
                 Layout.preferredWidth: Utils.getSizeWithScreenRatio(82)
                 defaultAccount: accountProxy.defaultAccount

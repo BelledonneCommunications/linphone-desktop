@@ -166,6 +166,7 @@ Popup {
 				// have been set
 				MediumButton {
 					id:firstButtonId
+					objectName: "firstButton"
 					visible: mainItem.buttons.length === 2
 					text: mainItem.firstButtonText
 					Accessible.name: !mainItem.messageOnDialog && mainItem.firstButtonAccept && mainItem.accessibleMessage.length > 0 ? mainItem.accessibleMessage + ", " + text : text
@@ -189,6 +190,7 @@ Popup {
 				}
 				MediumButton {
 					id: secondButtonId
+					objectName: "secondButton"
 					visible: mainItem.buttons.length === 2
 					text: mainItem.secondButtonText
 					Accessible.name: !mainItem.messageOnDialog && !mainItem.firstButtonAccept && mainItem.accessibleMessage.length > 0 ? mainItem.accessibleMessage + ", " + text : text

@@ -2,6 +2,7 @@ import {App} from "app.js";
 import {LoginPage} from "loginPage.js";
 import {MainPage} from "mainPage.js";
 import * as L from "squishlib.js";
+import {Utils} from "utils.js";
 import {WelcomePage} from "welcomePage.js";
 
 function clearFormFields() {
@@ -12,6 +13,7 @@ function clearFormFields() {
 }
 
 Given("the user is on the login screen", function(scenarioContext) {
+    Utils.renameRcFile();
     App.launch();
     WelcomePage.skipIfPresent();
     test.verify(LoginPage.isVisible(30000), "Linphone is on login page");

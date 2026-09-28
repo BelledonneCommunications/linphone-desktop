@@ -54,6 +54,10 @@ void CallHistoryProxy::reload() {
 	emit mHistoryList->lUpdate();
 }
 
+bool CallHistoryProxy::containsUserAddress(QString address) {
+	return mHistoryList->containsUserAddress(address);
+}
+
 //------------------------------------------------------------------------------------------
 
 bool CallHistoryProxy::SortFilterList::filterAcceptsRow(int sourceRow, const QModelIndex &sourceParent) const {
