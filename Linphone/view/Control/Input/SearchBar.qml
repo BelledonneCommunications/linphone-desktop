@@ -151,6 +151,7 @@ FocusScope {
 	}
 	Button {
 		id: clearTextButton
+		objectName: mainItem.objectName.length > 0 ? mainItem.objectName + "ClearTextButton" : "searchBarClearTextButton"
 		visible: textField.text.length > 0 && mainItem.enabled
         width: Utils.getSizeWithScreenRatio(24)
         height: Utils.getSizeWithScreenRatio(24)

@@ -23,6 +23,11 @@ function ph(o) {
     }
 }
 
+function describe(o) {
+    var p = object.properties(o);
+    return "type=" + p["type"] + " objectName=" + p["objectName"] + " id=" + p["id"];
+}
+
 export var CallPage = {
     isVisible : function(t) { return L.waitForNamed("callPage", t);},
     callHistoryVisible : function(t) { return L.waitForNamed("historyListItem", t);},
@@ -73,11 +78,49 @@ export var CallPage = {
         L.click(tr("MainLayout", "bottom_navigation_calls_label"), 15000);
         snooze(1);
     },
-    callBySip: function(account){
-        if (!L.clickIfVisible(tr("CallPage", "call_action_start_new_call"), 5000))
-            L.clickNamed("createNewCallButton", 10000);
+    filterNewCallList : function(address) {
+        var field = L.waitForNamed("newCallSearchBar", 10000).textField;
+        if (!field)
+            test.fatal("New-call search field not found");
+        L.fill(field, address);
+    },
+    emptyNewCallListFilter : function() { L.clickNamed("newCallSearchBarClearTextButton");},
+    newCallListIsFilteredWith : function(address) {
+        var contactList = L.waitForNamed("contactList", 3000);
+        contactList.isFilteredByAddress(address)
+        var filtered = contactList.contactListFilteredByAddress;
+        test.log("resultat bis " + filtered);
+        return filtered;
+    },
+    getFirstContactAddress : function() {
+        var contactList = L.waitForNamed("contactList", 3000);
+        var props = object.properties(contactList);
+        test.log("showFavorites=" + props["showFavorites"] + " testInt=" + props["testInt"] +
+                 " firstContactAddress=" + props["firstContactAddress"]);
+        test.verify(contactList != null && contactList.count > 0);
+        test.log("firstContactAddress" + contactList.firstContactAddress);
+        contactList.getFirstContactAddress();
+        return addr;
+    },
+    clickFirstContact : function() {
+        var contactList = L.waitForNamed("contactList", 3000);
+        test.verify(contactList.count != 0, "Contact list is not empty");
+        test.log("contact list count " + contactList.count);
+        var firstContact = contactList.getFirstContact();
+        firstContact.clicked(undefined);
+    },
+    callAddress : function(address) {
+        var row = L.waitFor(function(o) {
+            return o.visible && tx(o).indexOf(address) >= 0 && /Text_QMLTYPE/.test(cnn(o));
+        }, 10000);
+        if (!row)
+            test.fatal("Call suggestion for " + address + " not found");
+        mouseClick(row);
+        snooze(2);
+    },
+    callBySip : function(account) {
+        L.clickNamed("newCallButton", 3000);
         snooze(1);
-        var placeholder = tr("CreationFormLayout", "search_bar_look_for_contact_text");
         var field = L.waitForNamed("newCallSearchBar", 10000).textField;
         if (!field)
             test.fatal("New-call search field not found");

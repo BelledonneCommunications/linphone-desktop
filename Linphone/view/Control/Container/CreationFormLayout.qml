@@ -12,6 +12,7 @@ FocusScope {
 	id: mainItem
 	property color searchBarColor: DefaultStyle.grey_100
 	property color searchBarBorderColor: "transparent"
+    property alias contactList: contactList
 	property alias searchBar: searchBar
 	property alias searchBarObjectName: searchBar.objectName
     property string startGroupButtonText
@@ -65,6 +66,7 @@ FocusScope {
                 spacing: Utils.getSizeWithScreenRatio(32)
                 Button {
                     id: groupCreationButton
+                    objectName: "groupCreationButton"
                     visible: mainItem.startGroupButtonVisible
                     Layout.preferredWidth: Utils.getSizeWithScreenRatio(320)
                     Layout.preferredHeight: Utils.getSizeWithScreenRatio(44)
@@ -123,6 +125,7 @@ FocusScope {
                 }
                 AllContactListView {
                     id: contactList
+                    objectName: "contactList"
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     showContactMenu: false

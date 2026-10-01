@@ -60,5 +60,10 @@ export var CallWindow = {
             snooze(1);
         }
         L.waitWindowNamedGone(WINDOW, 20000);
+    },
+    hasCallWith : function(address) {
+        var window = L.waitForWindowNamed(WINDOW, 1500);
+        if (!window)
+            return;
     }
 };

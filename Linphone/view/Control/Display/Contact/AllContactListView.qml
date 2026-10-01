@@ -98,6 +98,7 @@ Flickable {
         return index != -1
     }
 
+    property string firstContactAddress
     function getFirstContact() {
         if (mainItem.showFavorites) {
             var firstContact = favoritesList.itemAtIndex(0)
@@ -110,6 +111,44 @@ Flickable {
             if (firstContact !== null) return firstContact
         }
         return null
+    }
+    function clickFirstContact() {
+        var first = getFirstContact();
+        if (first) first.clicked(undefined)
+    }
+
+    function getFirstContactAddress() {
+        var firstContact = getFirstContact();
+        firstContactAddress = firstContact ? firstContact.addressFromFilter: ""
+        return firstContactAddress
+    }
+
+    property bool contactListFilteredByAddress
+    function isFilteredByAddress(address) {
+        contactListFilteredByAddress = true
+        if (mainItem.showFavorites) {
+            for (var i = 0; i < favoritesList.count; ++i) {
+                if (!favoritesList.itemAtIndex(i).addressFromFilter.includes(address)) {
+                    contactListFilteredByAddress = false
+                    return false
+                }
+            }
+        }
+        for (var i = 0; i < contactsList.count; ++i) {
+            if (!contactsList.itemAtIndex(i).addressFromFilter.includes(address)) {
+                contactListFilteredByAddress = false
+                return false
+            }
+        }
+        if (!mainItem.hideSuggestions) {
+            for (var i = 0; i < suggestionsList.count; ++i) {
+                if (!suggestionsList.itemAtIndex(i).addressFromFilter.includes(address)) {
+                    contactListFilteredByAddress = false
+                    return false
+                }
+            }
+        }
+        return contactListFilteredByAddress
     }
 
     function setShowOnlyLinphoneContacts(show) {
