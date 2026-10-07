@@ -41,6 +41,7 @@ rpm-*/
 
 vgcore.*
 linphone.spec
+tester/squish/suites/cross-platform/suite.conf
 
 # Exceptions -------------------------------------------------------------------
 
