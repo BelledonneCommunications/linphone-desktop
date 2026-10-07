@@ -56,6 +56,7 @@ FocusScope {
             }
             SmallButton {
                 id: groupCallButton
+                objectName: "groupCallButton"
                 enabled: mainItem.selectedParticipantsCount.length != 0
                 Layout.rightMargin: Utils.getSizeWithScreenRatio(21)
                 text: mainItem.createGroupButtonText
@@ -70,6 +71,7 @@ FocusScope {
         }
         FormItemLayout {
             id: groupNameItem
+            objectName: "groupNameItem"
             enableErrorText: true
             Layout.fillWidth: true
             Layout.topMargin: Utils.getSizeWithScreenRatio(18)
@@ -80,6 +82,7 @@ FocusScope {
             labelIndication: qsTr("required")
             contentItem: TextField {
                 id: groupName
+                objectName: "groupName"
 			    width: parent.width
                 height: Utils.getSizeWithScreenRatio(49)
                 focus: true

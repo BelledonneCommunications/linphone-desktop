@@ -543,6 +543,7 @@ AbstractWindow {
                                 spacing: Utils.getSizeWithScreenRatio(10)
                                 Text {
                                     id: callStatusText
+                                    objectName: "callStatusText"
                                     Accessible.role: Accessible.StaticText
                                     Accessible.name: text
                                     property string remoteName: mainWindow.call ? qsTr("call_dir").arg(EnumsToStringCpp.dirToString(mainWindow.call.core.dir)) : ""

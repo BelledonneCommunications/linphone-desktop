@@ -35,7 +35,9 @@ ApplicationWindow {
 
     Component {
         id: popupComp
-        InformationPopup{}
+        InformationPopup{
+            objectName: "informationPopup"
+        }
     }
 
     Component{

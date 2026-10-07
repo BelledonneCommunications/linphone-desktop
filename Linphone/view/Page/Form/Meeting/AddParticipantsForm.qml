@@ -129,6 +129,7 @@ FocusScope {
         }
         SearchBar {
             id: searchBar
+            objectName: "addParticipantsFormSearchBar"
             Layout.fillWidth: true
             Layout.topMargin: Utils.getSizeWithScreenRatio(6)
             Layout.rightMargin: Utils.getSizeWithScreenRatio(28)
@@ -156,6 +157,7 @@ FocusScope {
             }
             AllContactListView {
                 id: contactList
+                objectName: "contactList"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 itemsRightMargin: Utils.getSizeWithScreenRatio(28)

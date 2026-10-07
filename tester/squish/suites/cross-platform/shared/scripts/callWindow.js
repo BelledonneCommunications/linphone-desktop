@@ -2,6 +2,7 @@ import * as L from "squishlib.js";
 
 var WINDOW = "callsWindow";
 var END_CALL_BUTTON = "endCallButton";
+var CALL_STATUS = "callStatusText";
 
 function remoteAddressOf(window) {
     var deadline = Date.now() + 10000;
@@ -65,5 +66,12 @@ export var CallWindow = {
         var window = L.waitForWindowNamed(WINDOW, 1500);
         if (!window)
             return;
+    },
+    getConferenceTitle : function() {
+        var window = L.waitForWindowNamed(WINDOW, 1500);
+        if (!window)
+            return "";
+        var title = L.namedIn(window, CALL_STATUS);
+        return title.text;
     }
 };
