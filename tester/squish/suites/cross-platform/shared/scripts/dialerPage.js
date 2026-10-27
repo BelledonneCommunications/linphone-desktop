@@ -7,7 +7,7 @@ var KEYPAD = "numericPadPopup";
 var CALL_BUTTON = "numericPadCallButton";
 var ERASE_BUTTON = "numericPadEraseButton";
 
-function inputField(timeoutMs) { return L.waitForNamed(SEARCH_BAR_INPUT, timeoutMs || 15000); }
+function inputField(timeoutMs) { return L.waitForNamed(SEARCH_BAR_INPUT, timeoutMs || 3000); }
 
 export var DialerPage = {
     open : function() {
@@ -24,16 +24,16 @@ export var DialerPage = {
     openKeypad : function() {
         if (DialerPage.keypadOpened(3000))
             return true;
-        if (!L.clickNamed(SEARCH_BAR_DIALER_BUTTON, 10000))
+        if (!L.clickNamed(SEARCH_BAR_DIALER_BUTTON, 3000))
             return false;
         snooze(1);
-        if (!DialerPage.keypadOpened(10000))
+        if (!DialerPage.keypadOpened(3000))
             test.fatal("Numeric pad did not open");
         return true;
     },
     keypadOpened : function(t) { return L.waitForNamed(CALL_BUTTON, t || 5000) !== null;},
     inputText : function() {
-        var field = inputField(10000);
+        var field = inputField(3000);
         if (!field)
             test.fatal("Dialer input not found");
         try {
@@ -43,7 +43,7 @@ export var DialerPage = {
         }
     },
     clearInput : function() {
-        var field = inputField(10000);
+        var field = inputField(3000);
         if (!field)
             test.fatal("Dialer input not found");
         mouseClick(field);
@@ -60,7 +60,7 @@ export var DialerPage = {
         DialerPage.openKeypad();
         for (var i = 0; i < number.length; i++) {
             var key = number.charAt(i);
-            if (!L.clickNamed("numericPadKey" + key, 10000))
+            if (!L.clickNamed("numericPadKey" + key, 3000))
                 test.fatal("Numeric pad has no key for '" + key + "'");
             snooze(0.2);
         }

@@ -32,6 +32,7 @@ export var CallPage = {
     isVisible : function(t) { return L.waitForNamed("callPage", t);},
     callHistoryVisible : function(t) { return L.waitForNamed("historyListItem", t);},
     newCallFormVisible : function(t) { return L.waitForNamed("newCallItem", t);},
+    newGroupCallFormVisible : function(t) { return L.waitForNamed("groupCallItem", t);},
     callHistoryEmpty : function(t) {
         var history = L.waitForNamed("historyListView", t);
         test.log("Call history count " + history.count)

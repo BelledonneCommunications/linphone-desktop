@@ -252,7 +252,7 @@ export function allNamed(name) { return shownWithName(name); }
 export function clickNamed(name, timeoutMs) {
     var element = waitForNamed(name, timeoutMs);
     if (!element) {
-        test.fatal("No visible element with objectName: " + name);
+        test.fail("No visible element with objectName: " + name);
         return false;
     }
     mouseClick(element);

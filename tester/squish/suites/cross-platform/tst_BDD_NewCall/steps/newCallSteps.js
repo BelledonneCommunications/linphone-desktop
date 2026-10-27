@@ -79,19 +79,23 @@ Given("the numeric pad is open", function() {
 });
 
 When("the user compose a number with the numeric pad", function(context) {
-    var inputNumber = 4;
+    var inputNumber = "4";
+    DialerPage.clearInput();
     DialerPage.dialOnKeypad(inputNumber);
     context.userData["inputNumber"] = inputNumber;
 });
 
 Then("the number composed is shown", function(context) {
     var inputNumber = context.userData["inputNumber"];
+    test.log("verify number has been dialled :" + inputNumber);
+    test.log("numpad text field contains :" + DialerPage.inputText());
     test.verify(inputNumber == DialerPage.inputText(), "Number dialled is shown");
 });
 
 Step("the user has dialled a number", function(context) {
-    DialerPage.dialOnKeypad(4);
+    DialerPage.dialOnKeypad("4");
     var inputText = DialerPage.inputText();
+    test.log("user has dialled " + inputText);
     test.verify(inputText != "", "User has dialled " + inputText);
 });
 
@@ -108,6 +112,7 @@ Then("the number composed is updated", function(context) {
 
 When("the user starts a call from the numeric pad", function(context) {
     var number = "0123456789";
+    DialerPage.clearInput();
     DialerPage.dialOnKeypad(number);
     context.userData["inputNumber"] = number;
     test.compare(DialerPage.inputText(), number, "Number dialed on the keypad");
@@ -116,6 +121,7 @@ When("the user starts a call from the numeric pad", function(context) {
 
 Then("a call is started to the number entered", function(context) {
     var inputNumber = context.userData["inputNumber"];
+    test.verify(CallWindow.startedTo(inputNumber, 20000), "Call started");
     if (!CallWindow.startedTo(inputNumber, 20000))
         test.fatal("The call to " + inputNumber + " did not start");
     CallWindow.endCallIfAny();

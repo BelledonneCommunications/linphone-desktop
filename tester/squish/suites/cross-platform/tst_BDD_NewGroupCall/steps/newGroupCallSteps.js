@@ -11,17 +11,19 @@ Given("Linphone is showing the new group call form", function() {
     App.launch();
     WelcomePage.skipIfPresent();
     CallPage.open();
-    L.clickNamed("newCallButton");
-    snooze(1);
-    L.clickNamed("groupCreationButton");
-    test.verify(CallPage.newCallFormVisible(), "New call form is displayed");
+    if (!CallPage.newCallFormVisible() && !CallPage.newGroupCallFormVisible()) {
+        if (!CallPage.newCallFormVisible())
+            L.clickNamed("newCallButton", 3000);
+        L.clickNamed("groupCreationButton", 3000);
+    }
+    test.verify(CallPage.newGroupCallFormVisible(), "New group call form is displayed");
 });
 
 When("the user starts a group call without a group name",
-     function() { L.clickNamed("groupCallButton"); });
+     function() { L.clickNamed("groupCallButton", 100); });
 
 Then("the user is informed that a name must be given to the group", function(context) {
-    var errorPopup = L.waitForNamed("informationPopup");
+    var errorPopup = L.waitForNamed("informationPopup", 1000);
     test.verify(errorPopup != null && !errorPopup.isSuccess, "Error popup is displayed");
 });
 
@@ -53,7 +55,7 @@ When("the user enter a filter in the contact list", function(context) {
     } else {
         var contactList = L.waitForNamed("contactList", 3000);
         test.verify(contactList.count != 0, "Contact list is not empty");
-        contactList.getFirstContactAddress();
+        var addressCalled = contactList.getFirstContactAddress();
         CallPage.filterNewCallList(addressCalled);
         context.userData["addressCalled"] = addressCalled;
     }
@@ -71,6 +73,7 @@ When("the user select at least one participant", function(context) {
     if (!contactList) {
         test.fatal("contact list not found");
     } else {
+        context.userData["groupName"] = contactList.getFirstContactAddress();
         contactList.clickFirstContact();
     }
 });
@@ -97,6 +100,7 @@ Then("a group call starts with the name given by the user", function() {
         var title = CallWindow.getConferenceTitle();
         test.verify(callWindow != null && groupName == title,
                     "A group call has started with title " + title);
+        CallWindow.endCallIfAny();
     }
 });
 
