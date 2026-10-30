@@ -88,7 +88,7 @@ Then("the contact list only shows the contacts corresponding to the filter", fun
     test.verify(isFiltered, "Contact list filtered");
 });
 
-When("the user select at least one participant", function(context) {
+When("the user has selected at least one participant", function(context) {
     var contactList = L.waitForNamed("contactList");
     if (!contactList) {
         test.fatal("contact list not found");
