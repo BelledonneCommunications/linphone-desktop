@@ -215,7 +215,7 @@ function nativelyShownWithName(name) {
     return shown;
 }
 
-function shownWithName(name) {
+export function shownWithName(name) {
     // if (useNativeLookup !== false) {
     var found = nativelyShownWithName(name);
     if (found.length > 0) {

@@ -75,14 +75,17 @@ export var CallPage = {
         test.log("Get contact detail address: " + contactDetail.contactAddress);
         return contactDetail.contactAddress;
     },
-    open : function() {
-        L.click(tr("MainLayout", "bottom_navigation_calls_label"), 15000);
-        snooze(1);
-    },
+    open : function() { L.click(tr("MainLayout", "bottom_navigation_calls_label"), 3000);},
     filterNewCallList : function(address) {
-        var field = L.waitForNamed("newCallSearchBar", 10000).textField;
+        var field = L.waitForNamed("newCallSearchBar", 5000).textField;
         if (!field)
             test.fatal("New-call search field not found");
+        L.fill(field, address);
+    },
+    filterNewGroupCallList : function(address) {
+        var field = L.waitForNamed("addParticipantsFormSearchBar", 5000).textField;
+        if (!field)
+            test.fatal("New group call search field not found");
         L.fill(field, address);
     },
     emptyNewCallListFilter : function() { L.clickNamed("newCallSearchBarClearTextButton");},
@@ -122,7 +125,7 @@ export var CallPage = {
     callBySip : function(account) {
         L.clickNamed("newCallButton", 3000);
         snooze(1);
-        var field = L.waitForNamed("newCallSearchBar", 10000).textField;
+        var field = L.waitForNamed("newCallSearchBar", 5000).textField;
         if (!field)
             test.fatal("New-call search field not found");
         L.fill(field, account.identity);

@@ -27,6 +27,9 @@ ApplicationWindow {
     property bool isFullscreen: visibility == Window.FullScreen
     onIsFullscreenChanged: DesktopToolsCpp.screenSaverStatus = !isFullscreen
 
+    // Used for auto testing app so the popup do not close while checking its presence
+    property bool enableInfoPopupAutoClose: true
+
 
     MouseArea {
         anchors.fill: parent
@@ -35,8 +38,7 @@ ApplicationWindow {
 
     Component {
         id: popupComp
-        InformationPopup{
-            objectName: "informationPopup"
+        InformationPopup {
         }
     }
 
@@ -264,7 +266,7 @@ ApplicationWindow {
     }
     function showInformationPopup(title, description, isSuccess) {
         if (isSuccess == undefined) isSuccess = true
-        var infoPopup = popupComp.createObject(popupLayout, {"title": title, "description": description, "isSuccess": isSuccess})
+        var infoPopup = popupComp.createObject(popupLayout, {"title": title, "description": description, "isSuccess": isSuccess, "autoCloseEnabled": mainWindow.enableInfoPopupAutoClose})
         infoPopup.index = popupLayout.popupList.length
         popupLayout.popupList.push(infoPopup)
         infoPopup.open()
@@ -304,6 +306,7 @@ ApplicationWindow {
 
     ColumnLayout {
         id: popupLayout
+        objectName: "popupLayout"
         anchors.fill: parent
         Layout.alignment: Qt.AlignBottom
         property real nextY: mainWindow.height

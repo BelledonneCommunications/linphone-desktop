@@ -7,11 +7,15 @@ import "qrc:/qt/qml/Linphone/view/Control/Tool/Helper/utils.js" as Utils
 
 Popup {
 	id: mainItem
+	objectName: "informationPopup"
 	property bool isSuccess: true
 	property int index
 	signal closePopup(int index)
 	property string accessibleMessage: [title, description].map(part => part ? part.replace(/<[^>]*>/g, "").trim() : "").filter(part => part.length > 0).join(", ")
 	property bool announcementPending: false
+	// Used for auto testing app so the popup do not
+	// close while checking its presence
+	property bool autoCloseEnabled: true
 	function announceMessage() {
 		if (accessibleMessage.length > 0)
 			contentItem.Accessible.announce(accessibleMessage, isSuccess ? Accessible.Polite : Accessible.Assertive)
@@ -82,7 +86,7 @@ Popup {
 			if (focusItem && Utils.isDescendant(focusItem, descriptionLinks))
 				restart()
 			else
-				mainItem.close()
+				if (mainItem.autoCloseEnabled) mainItem.close()
 		}
 	}
 	contentItem: RowLayout {
@@ -113,6 +117,7 @@ Popup {
 				spacing: 0
 				Text {
 					Layout.fillWidth: true
+					objectName: "infoPopupTitle"
 					text: mainItem.title
 					textFormat: Text.RichText
 					color: mainItem.isSuccess ? DefaultStyle.success_500_main : DefaultStyle.danger_500_main
@@ -139,6 +144,7 @@ Popup {
 				Layout.fillWidth: true
                 Layout.maximumWidth: Utils.getSizeWithScreenRatio(300)
 				text: mainItem.description
+				objectName: "infoPopupDescription"
 				textFormat: Text.RichText
 				wrapMode: Text.WordWrap
 				color: DefaultStyle.main2_500_main
