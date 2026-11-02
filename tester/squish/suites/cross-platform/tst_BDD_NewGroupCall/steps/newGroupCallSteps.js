@@ -83,12 +83,12 @@ When("the user enter a filter in the contact list", function(context) {
 
 Then("the contact list only shows the contacts corresponding to the filter", function(context) {
     var addressCalled = context.userData["addressCalled"];
-    test.log("List filtered with " + addressCalled);
+    // test.log("List filtered with " + addressCalled);
     test.verify(CallPage.newCallListIsFilteredWith(addressCalled),
                 "Contact list filtered with " + addressCalled);
 });
 
-When("the user has selected at least one participant", function(context) {
+Given("the user has selected at least one participant", function(context) {
     var contactList = L.waitForNamed("contactList");
     if (!contactList) {
         test.fatal("contact list not found");
@@ -98,7 +98,7 @@ When("the user has selected at least one participant", function(context) {
     }
 });
 
-Step("the user enters a name for the call", function(context) {
+When("the user enters a name for the group call", function(context) {
     var groupName = L.waitForNamed("groupName");
     if (!groupName) {
         test.fatal("Group name field has not been found");
@@ -111,7 +111,7 @@ Step("the user enters a name for the call", function(context) {
 
 Step("the user starts the call", function(context) { L.clickNamed("groupCallButton"); });
 
-Then("a group call starts with the name given by the user", function() {
+Then("a group call starts with the name given by the user", function(context) {
     var groupName = context.userData["groupName"];
     callsWin = waitForObject("callsWindow", 5000);
     if (!callsWin)
