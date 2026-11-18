@@ -75,7 +75,9 @@ When("the user enter a filter in the contact list", function(context) {
     } else {
         var contactList = L.waitForNamed("contactList", 3000);
         test.verify(contactList.count != 0, "Contact list is not empty");
-        var addressCalled = contactList.getFirstContactAddress();
+        contactList.getFirstContactAddress();
+        var addressCalled = contactList.firstContactAddress;
+        test.log("Address to filter " + addressCalled);
         CallPage.filterNewGroupCallList(addressCalled);
         context.userData["addressCalled"] = addressCalled;
     }
@@ -83,9 +85,9 @@ When("the user enter a filter in the contact list", function(context) {
 
 Then("the contact list only shows the contacts corresponding to the filter", function(context) {
     var addressCalled = context.userData["addressCalled"];
-    // test.log("List filtered with " + addressCalled);
-    test.verify(CallPage.newCallListIsFilteredWith(addressCalled),
-                "Contact list filtered with " + addressCalled);
+    test.log("List filtered with " + addressCalled);
+    var isFiltered = CallPage.newCallListIsFilteredWith(addressCalled);
+    test.verify(isFiltered, "Contact list filtered");
 });
 
 Given("the user has selected at least one participant", function(context) {
@@ -93,7 +95,6 @@ Given("the user has selected at least one participant", function(context) {
     if (!contactList) {
         test.fatal("contact list not found");
     } else {
-        context.userData["groupName"] = contactList.getFirstContactAddress();
         contactList.clickFirstContact();
     }
 });
@@ -118,7 +119,7 @@ Then("a group call starts with the name given by the user", function(context) {
         test.fatal("Calls window has not been open");
     else {
         var title = CallWindow.getConferenceTitle();
-        test.verify(callWindow != null && groupName == title,
+        test.verify(callsWin != null && groupName == title,
                     "A group call has started with title " + title);
         CallWindow.endCallIfAny();
     }
