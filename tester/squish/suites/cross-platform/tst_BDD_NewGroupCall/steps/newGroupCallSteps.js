@@ -69,11 +69,10 @@ Then("the user is informed that at least one participant must be added to the gr
      });
 
 When("the user enter a filter in the contact list", function(context) {
-    var contactList = L.waitForNamed("contactList");
+    var contactList = L.waitForNamed("contactList", 3000);
     if (!contactList) {
         test.fatal("contact list not found");
     } else {
-        var contactList = L.waitForNamed("contactList", 3000);
         test.verify(contactList.count != 0, "Contact list is not empty");
         contactList.getFirstContactAddress();
         var addressCalled = contactList.firstContactAddress;

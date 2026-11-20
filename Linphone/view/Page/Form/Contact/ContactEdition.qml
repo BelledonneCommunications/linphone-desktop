@@ -47,6 +47,7 @@ MainRightPanel {
 
 	headerContentItem: RowLayout {
 		Text {
+			objectName: "titleText"
 			Accessible.role: Accessible.Heading
 			Accessible.name: text
 			text: mainItem.title
@@ -252,6 +253,7 @@ MainRightPanel {
                 FormItemLayout {
                     //: "Nom"
                     label: qsTr("contact_editor_last_name")
+					objectName: "contactEditionLastName"
 					Layout.fillWidth: true
 					contentItem: TextField {
 						id: nameTextField
@@ -267,6 +269,7 @@ MainRightPanel {
 				FormItemLayout {
                     //: "Entreprise"
                     label: qsTr("contact_editor_company")
+					objectName: "contactEditionOrganization"
 					Layout.fillWidth: true
 					contentItem: TextField {
 						id: companyTextField

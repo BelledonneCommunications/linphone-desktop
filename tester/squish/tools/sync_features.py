@@ -21,6 +21,9 @@ BDD_TEST_CASES = {
     "tst_BDD_Welcome": "Features/0_welcome/welcome.feature",
     "tst_BDD_Login": "Features/1_assistant/login.feature",
     "tst_BDD_Register": "Features/1_assistant/register.feature",
+    "tst_BDD_ContactCreation": "Features/contacts/contact_creation.feature",
+    "tst_BDD_ContactCreationFromExistingContext": "Features/contacts/contact_creation_from_existing_context.feature",
+    "tst_BDD_ContactEdition": "Features/contacts/contact_edition.feature",
 }
 
 

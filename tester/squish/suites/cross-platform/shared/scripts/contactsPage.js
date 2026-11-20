@@ -125,6 +125,55 @@ export var ContactsPage = {
         L.clickLabel(tr("MainLayout", "bottom_navigation_contacts_label"), 15000);
         snooze(1.5);
     },
+    openCreationPage : function() { L.clickNamed("createContactButton", 3000);},
+    creationPageVisible : function() {
+        var title = L.waitForNamed("titleText", 2000);
+        test.log("titleText is " + title.text);
+        test.verify(title.text == tr("ContactEdition", "contact_new_title"),
+                    "Creation page is visible");
+    },
+    editionPageVisible : function() {
+        var title = L.waitForNamed("titleText", 2000);
+        test.log("titleText is " + title.text);
+        test.verify(title.text == tr("ContactEdition", "contact_editor_title"),
+                    "Edition page is visible");
+    },
+    setContactFirstName : function(name) {
+        var nameField = L.waitForNamed("contactEditionGivenName", 3000);
+        if (!nameField)
+            test.fatal("Contact editor: first-name field not found");
+        L.fill(nameField, name);
+    },
+    setContactLaststName : function(name) {
+        var nameField = L.waitForNamed("contactEditionLastName", 3000);
+        if (!nameField)
+            test.fatal("Contact editor: last-name field not found");
+        L.fill(nameField, name);
+    },
+    setContactOrganization : function(name) {
+        var nameField = L.waitForNamed("contactEditionOrganization", 3000);
+        if (!nameField)
+            test.fatal("Contact editor: organization field not found");
+        L.fill(nameField, name);
+    },
+    setContactAddress : function(address) {
+        var addressField = L.waitForNamed("contactEditionNewAddress", 3000);
+        if (!addressField)
+            test.fatal("Contact editor: first-name field not found");
+        L.fill(addressField, address);
+    },
+    saveContact : function() { L.clickNamed("contactEditionSaveButton", 3000);},
+    listContainsContact : function(address) {
+        var contactList = L.waitForNamed("contactList");
+        if (!contactList) {
+            test.fatal("contact list not found");
+            return false;
+        } else {
+            var have = contactList.haveAddress(address);
+            test.log("have address = " + contactList.haveAddressCalled);
+            return contactList.haveAddressCalled;
+        }
+    },
     create : function(name, address) {
         L.clickNamed("createContactButton", 15000);
         snooze(1.5);

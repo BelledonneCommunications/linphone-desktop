@@ -93,9 +93,18 @@ Flickable {
             contactRemovedFromSelection(address)
         }
     }
+
+    property bool haveAddressCalled
     function haveAddress(address) {
-        var index = magicSearchProxy.findFriendIndexByAddress(address)
-        return index != -1
+        var index = favoritesProxy.findFriendIndexByAddress(address)
+        if (index === -1) {
+            var index = contactsProxy.findFriendIndexByAddress(address)
+            if (index === -1) {
+                var index = suggestionsProxy.findFriendIndexByAddress(address)
+            }
+        }
+        haveAddressCalled = (index != -1)
+        return (index != -1)
     }
 
     property string firstContactAddress

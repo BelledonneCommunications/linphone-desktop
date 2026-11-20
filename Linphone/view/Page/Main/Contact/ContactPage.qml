@@ -362,6 +362,7 @@ AbstractMainPage {
                 }
                 AllContactListView {
                     id: contactList
+                    objectName: "contactList"
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     Layout.rightMargin: Utils.getSizeWithScreenRatio(8)
