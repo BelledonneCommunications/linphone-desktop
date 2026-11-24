@@ -526,6 +526,7 @@ AbstractMainPage {
                             Layout.fillWidth: true
                             ContactDetailLayout {
                                 id: infoLayout
+                                visible: addrList.count !== 0 || companyText.text.length !== 0 || jobText.text.length !== 0
                                 Layout.fillWidth: true
                                 //: "Coordonnées"
                                 label: qsTr("contact_details_numbers_and_addresses_title")

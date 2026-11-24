@@ -96,10 +96,6 @@ MainRightPanel {
 				if (mainItem.contact.core.givenName.length === 0 && mainItem.contact.core.organization.length === 0) {
 					givenName.errorMessage = qsTr("contact_editor_mandatory_first_name_or_company_not_filled")
 					return
-				} else if (addressesList.count === 0 && phoneNumberList.count === 0) {
-                    //: "Veuillez saisir une adresse ou un numéro de téléphone"
-                    addressesErrorText.setText(qsTr("contact_editor_mandatory_address_or_number_not_filled"))
-					return
 				}
 				mainItem.contact.core.save()
 			}
