@@ -27,36 +27,7 @@ FocusScope {
 			startHour.selectedDateTime = mainItem.conferenceInfoGui.core.dateTime
 			startDate.calendar.selectedDate = mainItem.conferenceInfoGui.core.dateTime
 		}
-
-		RowLayout {
-			visible: mainItem.isCreation && !SettingsCpp.disableBroadcastFeature
-            Layout.topMargin: Utils.getSizeWithScreenRatio(20)
-            Layout.bottomMargin: Utils.getSizeWithScreenRatio(20)
-            spacing: Utils.getSizeWithScreenRatio(18)
-			CheckableButton {
-                Layout.preferredWidth: Utils.getSizeWithScreenRatio(151)
-				icon.source: AppIcons.videoconference
-                icon.width: Utils.getSizeWithScreenRatio(24)
-                icon.height: Utils.getSizeWithScreenRatio(24)
-				enabled: false
-                //: "Réunion"
-                text: qsTr("meeting_schedule_meeting_label")
-				checked: true
-				autoExclusive: true
-				style: ButtonStyle.secondary
-			}
-			CheckableButton {
-                Layout.preferredWidth: Utils.getSizeWithScreenRatio(151)
-				enabled: false
-				icon.source: AppIcons.slide
-                icon.width: Utils.getSizeWithScreenRatio(24)
-                icon.height: Utils.getSizeWithScreenRatio(24)
-                //: "Webinar"
-                text: qsTr("meeting_schedule_broadcast_label")
-				autoExclusive: true
-				style: ButtonStyle.secondary
-			}
-		}
+		
 		Section {
 			visible: mainItem.isCreation
 			spacing: formLayout.spacing
