@@ -37,7 +37,11 @@ public:
 	MagicSearchModel(const std::shared_ptr<linphone::MagicSearch> &data, QObject *parent = nullptr);
 	~MagicSearchModel();
 
-	void search(QString filter, int sourceFlags, LinphoneEnums::MagicSearchAggregation aggregation, int maxResults);
+	void search(QString filter,
+	            QString domain,
+	            int sourceFlags,
+	            LinphoneEnums::MagicSearchAggregation aggregation,
+	            int maxResults);
 
 	int getMaxResults() const;
 	void setMaxResults(int maxResults);

@@ -69,6 +69,7 @@ public:
 	void migrate();
 
 	void searchInMagicSearch(QString filter,
+	                         QString domain,
 	                         int sourceFlags,
 	                         LinphoneEnums::MagicSearchAggregation aggregation,
 	                         int maxResults);

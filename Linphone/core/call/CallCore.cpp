@@ -979,7 +979,7 @@ void CallCore::findRemoteFriend(QSharedPointer<CallCore> me) {
 
 	bool ldapSearch = SettingsModel::getInstance()->getUsernameOnlyForLdapLookupsInCalls();
 	bool cardDAVSearch = SettingsModel::getInstance()->getUsernameOnlyForCardDAVLookupsInCalls();
-	mRemoteMagicSearchModel->search(ldapSearch || cardDAVSearch ? mRemoteUsername : mRemoteAddress,
+	mRemoteMagicSearchModel->search(ldapSearch || cardDAVSearch ? mRemoteUsername : mRemoteAddress, "",
 	                                (ldapSearch ? (int)LinphoneEnums::MagicSearchSource::LdapServers : 0) |
 	                                    (cardDAVSearch ? (int)LinphoneEnums::MagicSearchSource::RemoteCardDAV : 0),
 	                                LinphoneEnums::MagicSearchAggregation::Friend, -1);

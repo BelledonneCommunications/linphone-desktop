@@ -127,6 +127,7 @@ QtObject {
 	property string world: "image://internal/world.svg"
 	property string warningCircle: "image://internal/warning-circle.svg"
 	property string fullscreen: "image://internal/fullscreen.svg"
+	property string funnel: "image://internal/funnel.svg"
 	property string cellSignalFull: "image://internal/cell-signal-full.svg"
 	property string cellSignalHigh: "image://internal/cell-signal-high.svg"
 	property string cellSignalMedium: "image://internal/cell-signal-medium.svg"

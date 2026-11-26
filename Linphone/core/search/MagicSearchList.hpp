@@ -59,6 +59,9 @@ public:
 	bool getShowMe() const;
 	void setShowMe(bool showMe);
 
+	bool getOnlyShowLinphoneContacts() const;
+	void setOnlyShowLinphoneContacts(bool onlyShowLinphoneContacts);
+
 	virtual QHash<int, QByteArray> roleNames() const override;
 	virtual QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
 
@@ -66,13 +69,17 @@ public:
 	QSharedPointer<FriendCore> findFriendByAddress(const QString &address);
 
 signals:
-	void
-	lSearch(QString filter, int sourceFlags, LinphoneEnums::MagicSearchAggregation aggregationFlag, int maxResults);
+	void lSearch(QString filter,
+	             bool onlyShowLinphoneContacts,
+	             int sourceFlags,
+	             LinphoneEnums::MagicSearchAggregation aggregationFlag,
+	             int maxResults);
 
 	void sourceFlagsChanged(int sourceFlags);
 	void aggregationFlagChanged(LinphoneEnums::MagicSearchAggregation flag);
 	void maxResultsChanged(int maxResults);
 	void showMeChanged(bool showMe);
+	void onlyShowLinphoneContactsChanged(bool show);
 
 	void friendCreated(int index, FriendGui *data);
 	void friendStarredChanged();
@@ -87,6 +94,7 @@ private:
 	QString mSearchFilter;
 	int mMaxResults = -1;
 	bool mShowMe = false;
+	bool mOnlyShowLinphoneContacts;
 
 	std::shared_ptr<MagicSearchModel> mMagicSearch;
 	QSharedPointer<SafeConnection<MagicSearchList, MagicSearchModel>> mModelConnection;

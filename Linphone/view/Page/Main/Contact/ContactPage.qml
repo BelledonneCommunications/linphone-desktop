@@ -257,6 +257,51 @@ AbstractMainPage {
                 font.pixelSize: Typography.h2.pixelSize
                 font.weight: Typography.h2.weight
             }
+            PopupButton {
+                id: contactFilterButton
+                style: ButtonStyle.noBackground
+                focus: true
+                icon.source: AppIcons.funnel
+                Layout.preferredWidth: Utils.getSizeWithScreenRatio(28)
+                Layout.preferredHeight: Utils.getSizeWithScreenRatio(28)
+                icon.width: Utils.getSizeWithScreenRatio(28)
+                icon.height: Utils.getSizeWithScreenRatio(28)
+                KeyNavigation.right: createContactButton
+                popup.contentItem: ColumnLayout {
+                    RadioButton {
+                        //: All contacts
+                        text: qsTr("contact_filter_all_contacts_button")
+                        checked: !contactList.onlyShowLinphoneContacts
+                        indicator: EffectImage {
+                            visible: parent.checked
+                            width: Utils.getSizeWithScreenRatio(24)
+                            height: Utils.getSizeWithScreenRatio(24)
+                            // anchors.right: parent.right
+                            imageSource: AppIcons.check
+                            colorizationColor: DefaultStyle.success_500_main
+                        }
+                        onClicked: {
+                            contactList.setShowOnlyLinphoneContacts(false)
+                        }
+                    }
+                    RadioButton {
+                        //: Linphone contacts
+                        text: qsTr("contact_filter_linphone_contacts_button")
+                        checked: contactList.onlyShowLinphoneContacts
+                        indicator: EffectImage {
+                            visible: parent.checked
+                            width: Utils.getSizeWithScreenRatio(24)
+                            height: Utils.getSizeWithScreenRatio(24)
+                            // anchors.right: parent.right
+                            imageSource: AppIcons.check
+                            colorizationColor: DefaultStyle.success_500_main
+                        }
+                        onClicked: {
+                            contactList.setShowOnlyLinphoneContacts(true)
+                        }
+                    }
+                }
+            }
             Button {
                 id: createContactButton
                 objectName: "createContactButton"
@@ -272,6 +317,7 @@ AbstractMainPage {
                 onClicked: {
                     mainItem.createContact("", "")
                 }
+                KeyNavigation.left: contactFilterButton
                 KeyNavigation.down: searchBar
                 //: Create new contact
                 Accessible.name: qsTr("create_contact_accessible_name")
@@ -319,6 +365,7 @@ AbstractMainPage {
                     Layout.fillHeight: true
                     Layout.rightMargin: Utils.getSizeWithScreenRatio(8)
                     searchBarText: searchBar.text
+                    onlyShowLinphoneContacts: true
                     hideSuggestions: true
                     sourceFlags: LinphoneEnums.MagicSearchSource.Friends
                                  | LinphoneEnums.MagicSearchSource.FavoriteFriends

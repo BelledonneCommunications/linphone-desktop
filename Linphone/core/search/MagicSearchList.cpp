@@ -82,11 +82,12 @@ void MagicSearchList::setSelf(const QSharedPointer<MagicSearchList> &me) {
 			    mCoreModelConnection->mCore.mQData, mMagicSearch);
 			mModelConnection->makeConnectToCore(
 			    &MagicSearchList::lSearch,
-			    [this](QString filter, int sourceFlags, LinphoneEnums::MagicSearchAggregation aggregationFlag,
-			           int maxResults) {
+			    [this](QString filter, bool onlyShowLinphoneContacts, int sourceFlags,
+			           LinphoneEnums::MagicSearchAggregation aggregationFlag, int maxResults) {
 				    resetData();
-				    mModelConnection->invokeToModel([this, filter, sourceFlags, aggregationFlag, maxResults]() {
-					    mMagicSearch->search(filter, sourceFlags, aggregationFlag, maxResults);
+				    QString domain = onlyShowLinphoneContacts ? SettingsModel::getInstance()->getDefaultDomain() : "";
+				    mModelConnection->invokeToModel([this, filter, domain, sourceFlags, aggregationFlag, maxResults]() {
+					    mMagicSearch->search(filter, domain, sourceFlags, aggregationFlag, maxResults);
 				    });
 			    });
 			mModelConnection->makeConnectToModel(
@@ -185,7 +186,7 @@ void MagicSearchList::add(QSharedPointer<FriendCore> contact) {
 void MagicSearchList::setSearch(const QString &search) {
 	mSearchFilter = search;
 	if (!search.isEmpty()) {
-		emit lSearch(search, mSourceFlags, mAggregationFlag, mMaxResults);
+		emit lSearch(search, mOnlyShowLinphoneContacts, mSourceFlags, mAggregationFlag, mMaxResults);
 	} else {
 		beginResetModel();
 		mList.clear();
@@ -227,6 +228,18 @@ void MagicSearchList::setShowMe(bool showMe) {
 	if (mShowMe != showMe) {
 		mShowMe = showMe;
 		emit showMeChanged(mShowMe);
+	}
+}
+
+bool MagicSearchList::getOnlyShowLinphoneContacts() const {
+	return mOnlyShowLinphoneContacts;
+}
+
+void MagicSearchList::setOnlyShowLinphoneContacts(bool onlyShowLinphoneContacts) {
+	if (mOnlyShowLinphoneContacts != onlyShowLinphoneContacts) {
+		mOnlyShowLinphoneContacts = onlyShowLinphoneContacts;
+		emit lSearch(getSearch(), mOnlyShowLinphoneContacts, getSourceFlags(), getAggregationFlag(), getMaxResults());
+		emit onlyShowLinphoneContactsChanged(mOnlyShowLinphoneContacts);
 	}
 }
 

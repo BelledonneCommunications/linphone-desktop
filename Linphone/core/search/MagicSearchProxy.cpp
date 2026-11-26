@@ -28,7 +28,9 @@ MagicSearchProxy::MagicSearchProxy(QObject *parent) : LimitProxy(parent) {
 	auto magicSearchList = MagicSearchList::create();
 	setList(magicSearchList);
 	connect(this, &MagicSearchProxy::forceUpdate, [this] {
-		if (mList) emit mList->lSearch(mSearchText, getSourceFlags(), getAggregationFlag(), getMaxResults());
+		if (mList)
+			emit mList->lSearch(mSearchText, getOnlyShowLinphoneContacts(), getSourceFlags(), getAggregationFlag(),
+			                    getMaxResults());
 	});
 	connect(App::getInstance(), &App::currentDateChanged, this, &MagicSearchProxy::forceUpdate);
 	connect(magicSearchList.get(), &MagicSearchList::resultsProcessed, this, &MagicSearchProxy::resultsProcessed);
@@ -50,6 +52,9 @@ void MagicSearchProxy::setList(QSharedPointer<MagicSearchList> newList) {
 		        Qt::QueuedConnection);
 		connect(mList.get(), &MagicSearchList::aggregationFlagChanged, this, &MagicSearchProxy::aggregationFlagChanged,
 		        Qt::QueuedConnection);
+		connect(mList.get(), &MagicSearchList::onlyShowLinphoneContactsChanged, this,
+		        &MagicSearchProxy::onlyShowLinphoneContactsChanged);
+		connect(mList.get(), &MagicSearchList::showMeChanged, this, &MagicSearchProxy::showMeChanged);
 
 		connect(
 		    mList.get(), &MagicSearchList::friendCreated, this,
@@ -155,6 +160,14 @@ bool MagicSearchProxy::getShowMe() const {
 
 void MagicSearchProxy::setShowMe(bool showMe) {
 	mList->setShowMe(showMe);
+}
+
+bool MagicSearchProxy::getOnlyShowLinphoneContacts() const {
+	return mList->getOnlyShowLinphoneContacts();
+}
+
+void MagicSearchProxy::setOnlyShowLinphoneContacts(bool onlyShowLinphoneContacts) {
+	mList->setOnlyShowLinphoneContacts(onlyShowLinphoneContacts);
 }
 
 MagicSearchProxy *MagicSearchProxy::getParentProxy() const {

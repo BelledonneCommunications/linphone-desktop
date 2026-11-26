@@ -36,6 +36,9 @@
     <entry name="version_check_url_root" overwrite="true">https://download.linphone.org/releases</entry>
     <entry name="file_transfer_server_url" overwrite="true">https://files.linphone.org:443/http-file-transfer-server/hft.php</entry>
   </section>
+  <section name="magic_search">
+    <entry name="return_empty_friends" overwrite="true">1</entry>
+  </section>
   <section name="sip">
     <entry name="rls_uri" overwrite="true">sips:rls@sip.linphone.org</entry>
     <entry name="sip_tcp_port" overwrite="true">-2</entry>

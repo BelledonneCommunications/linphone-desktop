@@ -35,6 +35,8 @@ class MagicSearchProxy : public LimitProxy {
 
 	Q_PROPERTY(int maxResults READ getMaxResults WRITE setMaxResults NOTIFY maxResultsChanged)
 	Q_PROPERTY(bool showMe READ getShowMe WRITE setShowMe NOTIFY showMeChanged)
+	Q_PROPERTY(bool onlyShowLinphoneContacts READ getOnlyShowLinphoneContacts WRITE setOnlyShowLinphoneContacts NOTIFY
+	               onlyShowLinphoneContactsChanged)
 	Q_PROPERTY(LinphoneEnums::MagicSearchAggregation aggregationFlag READ getAggregationFlag WRITE setAggregationFlag
 	               NOTIFY aggregationFlagChanged)
 
@@ -64,6 +66,9 @@ public:
 	bool getShowMe() const;
 	void setShowMe(bool showMe);
 
+	bool getOnlyShowLinphoneContacts() const;
+	void setOnlyShowLinphoneContacts(bool onlyShowLinphoneContacts);
+
 	MagicSearchProxy *getParentProxy() const;
 	void setList(QSharedPointer<MagicSearchList> list);
 	Q_INVOKABLE void setParentProxy(MagicSearchProxy *proxy);
@@ -88,6 +93,7 @@ signals:
 	void hideListProxyChanged();
 	void initialized();
 	void resultsProcessed();
+	void onlyShowLinphoneContactsChanged();
 
 protected:
 	MagicSearchProxy *mParentProxy = nullptr;

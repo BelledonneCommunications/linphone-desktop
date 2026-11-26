@@ -544,6 +544,11 @@ void SettingsModel::setOverriddenBZipPath(QString data) {
 	mConfig->setString("misc", "bzip_download_path", Utils::appStringToCoreString(data));
 }
 
+bool SettingsModel::getShowEmptyFriends() const {
+	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
+	return mConfig->getBool("magic_search", "return_empty_friends", 1);
+}
+
 bool SettingsModel::getEchoCancellationEnabled() const {
 	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
 	return CoreModel::getInstance()->getCore()->echoCancellationEnabled();

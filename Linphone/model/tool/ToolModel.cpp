@@ -295,7 +295,7 @@ ToolModel::findFriendByAddress(const std::shared_ptr<const linphone::Address> &l
 		friendsManager->appendOtherAddress(key);
 		if (CoreModel::getInstance()->getCore()->getRemoteContactDirectories().empty()) return nullptr;
 		qDebug() << "Couldn't find friend" << linphoneAddr->asStringUriOnly() << "in core or in maps, use magic search";
-		CoreModel::getInstance()->searchInMagicSearch(Utils::coreStringToAppString(linphoneAddr->asStringUriOnly()),
+		CoreModel::getInstance()->searchInMagicSearch(Utils::coreStringToAppString(linphoneAddr->asStringUriOnly()), "",
 		                                              (int)linphone::MagicSearch::Source::LdapServers |
 		                                                  (int)linphone::MagicSearch::Source::RemoteCardDAV,
 		                                              LinphoneEnums::MagicSearchAggregation::Friend, 50);

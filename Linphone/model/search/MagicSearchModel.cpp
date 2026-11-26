@@ -41,6 +41,7 @@ MagicSearchModel::~MagicSearchModel() {
 }
 
 void MagicSearchModel::search(QString filter,
+                              QString domain,
                               int sourceFlags,
                               LinphoneEnums::MagicSearchAggregation aggregation,
                               int maxResults) {
@@ -65,7 +66,9 @@ void MagicSearchModel::search(QString filter,
 		sourceFlags &= ~(int)LinphoneEnums::MagicSearchSource::RemoteCardDAV;
 	}
 	lInfo() << log().arg("Searching ") << filter << " from " << sourceFlags << " with limit " << maxResults;
-	mMonitor->getContactsListAsync(filter != "*" ? Utils::appStringToCoreString(filter) : "", "", sourceFlags,
+	if (domain.isEmpty() && !SettingsModel::getInstance()->getShowEmptyFriends()) domain = "*";
+	mMonitor->getContactsListAsync(filter != "*" ? Utils::appStringToCoreString(filter) : "",
+	                               Utils::appStringToCoreString(domain), sourceFlags,
 	                               LinphoneEnums::toLinphone(aggregation));
 }
 

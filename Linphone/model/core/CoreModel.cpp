@@ -377,10 +377,11 @@ void CoreModel::migrate() {
 }
 
 void CoreModel::searchInMagicSearch(QString filter,
+                                    QString domain,
                                     int sourceFlags,
                                     LinphoneEnums::MagicSearchAggregation aggregation,
                                     int maxResults) {
-	mMagicSearch->search(filter, sourceFlags, aggregation, maxResults);
+	mMagicSearch->search(filter, domain, sourceFlags, aggregation, maxResults);
 }
 
 void CoreModel::checkForUpdate(const std::string &applicationVersion, bool requestedByUser) {

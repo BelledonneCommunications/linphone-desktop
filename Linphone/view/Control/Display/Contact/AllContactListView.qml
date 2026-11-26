@@ -19,6 +19,7 @@ Flickable {
     property bool showFavorites: true // Display the favorites in the header
     property bool hideSuggestions: false // Hide not stored contacts (not suggestions)
     property bool showMe: true // Wether to display current account address or not (disabled for adding participants)
+    property bool onlyShowLinphoneContacts: true // Wether to display current account address or not (disabled for adding participants)
     property string highlightText: searchText // Bold characters in Display name.
     property var sourceFlags: LinphoneEnums.MagicSearchSource.All
 
@@ -109,6 +110,10 @@ Flickable {
             if (firstContact !== null) return firstContact
         }
         return null
+    }
+
+    function setShowOnlyLinphoneContacts(show) {
+        magicSearchProxy.onlyShowLinphoneContacts = show
     }
 
     function resetSelections() {
@@ -234,6 +239,7 @@ Flickable {
     property MagicSearchProxy mainModel: MagicSearchProxy {
         id: magicSearchProxy
         searchText: mainItem.searchText
+        onlyShowLinphoneContacts: mainItem.onlyShowLinphoneContacts
         aggregationFlag: LinphoneEnums.MagicSearchAggregation.Friend
         sourceFlags: mainItem.sourceFlags
         onModelReset: {

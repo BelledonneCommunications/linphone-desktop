@@ -78,6 +78,8 @@ public:
 	QString getOverriddenBZipPath() const;
 	void setOverriddenBZipPath(QString data);
 
+	bool getShowEmptyFriends() const;
+
 	// Audio. --------------------------------------------------------------------
 
 	bool getIsInCall() const;
