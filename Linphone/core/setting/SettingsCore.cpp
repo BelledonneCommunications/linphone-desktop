@@ -21,6 +21,7 @@
 #include "SettingsCore.hpp"
 #include "core/App.hpp"
 #include "core/path/Paths.hpp"
+#include "model/action-url/ActionUrlModel.hpp"
 #include "model/tool/ToolModel.hpp"
 #include "tool/Utils.hpp"
 
@@ -160,6 +161,8 @@ SettingsCore::SettingsCore(QObject *parent) : QObject(parent) {
 	INIT_CORE_MEMBER(CallToneIndicationsEnabled, settingsModel)
 	INIT_CORE_MEMBER(CommandLine, settingsModel)
 	INIT_CORE_MEMBER(DisableCommandLine, settingsModel)
+	INIT_CORE_MEMBER(ActionUrlsEnabled, settingsModel)
+	INIT_CORE_MEMBER(ActionUrls, settingsModel)
 	INIT_CORE_MEMBER(CallForwardToAddress, settingsModel)
 	INIT_CORE_MEMBER(LastDialedNumber, settingsModel)
 
@@ -253,6 +256,8 @@ SettingsCore::SettingsCore(const SettingsCore &settingsCore) {
 	mCallToneIndicationsEnabled = settingsCore.mCallToneIndicationsEnabled;
 	mCommandLine = settingsCore.mCommandLine;
 	mDisableCommandLine = settingsCore.mDisableCommandLine;
+	mActionUrlsEnabled = settingsCore.mActionUrlsEnabled;
+	mActionUrls = settingsCore.mActionUrls;
 	mCallForwardToAddress = settingsCore.mCallForwardToAddress;
 
 	mDefaultDomain = settingsCore.mDefaultDomain;
@@ -377,6 +382,8 @@ void SettingsCore::reloadSettings() {
 	setCallToneIndicationsEnabled(settingsModel->getCallToneIndicationsEnabled());
 	setCommandLine(settingsModel->getCommandLine());
 	setDisableCommandLine(settingsModel->getDisableCommandLine());
+	setActionUrlsEnabled(settingsModel->getActionUrlsEnabled());
+	setActionUrls(settingsModel->getActionUrls());
 	setCallForwardToAddress(settingsModel->getCallForwardToAddress());
 	setThemeMainColor(settingsModel->getThemeMainColor());
 	setThemeAboutPictureUrl(settingsModel->getThemeAboutPictureUrl());
@@ -711,6 +718,10 @@ void SettingsCore::setSelf(QSharedPointer<SettingsCore> me) {
 	                           commandLine, CommandLine)
 	DEFINE_CORE_GETSET_CONNECT(mSettingsModelConnection, SettingsCore, SettingsModel, settingsModel, bool,
 	                           disableCommandLine, DisableCommandLine)
+	DEFINE_CORE_GETSET_CONNECT(mSettingsModelConnection, SettingsCore, SettingsModel, settingsModel, bool,
+	                           actionUrlsEnabled, ActionUrlsEnabled)
+	DEFINE_CORE_GETSET_CONNECT(mSettingsModelConnection, SettingsCore, SettingsModel, settingsModel, QVariantMap,
+	                           actionUrls, ActionUrls)
 	DEFINE_CORE_GETSET_CONNECT(mSettingsModelConnection, SettingsCore, SettingsModel, settingsModel, QString,
 	                           themeAboutPictureUrl, ThemeAboutPictureUrl)
 	DEFINE_CORE_GETSET_CONNECT(mSettingsModelConnection, SettingsCore, SettingsModel, settingsModel, QString,
@@ -1266,6 +1277,20 @@ bool SettingsCore::getDisplayDeviceCheckConfirmation() const {
 void SettingsCore::startEchoCancellerCalibration() {
 	mSettingsModelConnection->invokeToModel(
 	    [this]() { SettingsModel::getInstance()->startEchoCancellerCalibration(); });
+}
+
+void SettingsCore::setActionUrl(const QString &event, const QString &url) {
+	// Merge in the model thread: mActionUrls may be outdated when several URLs are changed in a row.
+	mSettingsModelConnection->invokeToModel([event, url]() {
+		auto settingsModel = SettingsModel::getInstance();
+		QVariantMap urls = settingsModel->getActionUrls();
+		urls[event] = url;
+		settingsModel->setActionUrls(urls);
+	});
+}
+
+void SettingsCore::testActionUrl(const QString &event) {
+	mSettingsModelConnection->invokeToModel([event]() { ActionUrlModel::getInstance()->test(event); });
 }
 
 void SettingsCore::accessCallSettings() {

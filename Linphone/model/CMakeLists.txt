@@ -5,6 +5,8 @@ list(APPEND _LINPHONEAPP_SOURCES
 	model/account/AccountManagerServicesModel.cpp
 	model/account/AccountManagerServicesRequestModel.cpp
 
+	model/action-url/ActionUrlModel.cpp
+
 	model/auth/OIDCModel.cpp
 	
 	model/call/CallModel.cpp

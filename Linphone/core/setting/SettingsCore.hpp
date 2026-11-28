@@ -270,6 +270,9 @@ public:
 	bool getCaptureGraphRunning();
 
 	Q_INVOKABLE void startEchoCancellerCalibration();
+	// Action URLs: update one event URL / send it once with sample values.
+	Q_INVOKABLE void setActionUrl(const QString &event, const QString &url);
+	Q_INVOKABLE void testActionUrl(const QString &event);
 	int getEchoCancellationCalibration() const;
 
 	Q_INVOKABLE void accessCallSettings();
@@ -369,6 +372,8 @@ public:
 	DECLARE_CORE_MEMBER(QVariantList, shortcuts, Shortcuts)
 	DECLARE_CORE_GETSET_MEMBER(bool, disableCommandLine, DisableCommandLine)
 	DECLARE_CORE_GETSET_MEMBER(QString, commandLine, CommandLine)
+	DECLARE_CORE_GETSET_MEMBER(bool, actionUrlsEnabled, ActionUrlsEnabled)
+	DECLARE_CORE_GETSET_MEMBER(QVariantMap, actionUrls, ActionUrls)
 	DECLARE_CORE_GET_CONSTANT(QFont, emojiFont, EmojiFont)
 	DECLARE_CORE_GET_CONSTANT(QFont, textMessageFont, TextMessageFont)
 	// Theme

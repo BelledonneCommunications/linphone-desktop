@@ -23,6 +23,7 @@
 
 #include "core/App.hpp"
 #include "core/path/Paths.hpp"
+#include "model/action-url/ActionUrlModel.hpp"
 #include "model/core/CoreModel.hpp"
 #include "model/tool/ToolModel.hpp"
 // #include "model/tool/VfsUtils.hpp"
@@ -807,8 +808,10 @@ void SettingsModel::enableDnd(bool enableDnd) {
 	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
 	setCallToneIndicationsEnabled(!enableDnd);
 	enableRinging(!enableDnd);
+	bool changed = dndEnabled() != enableDnd;
 	mConfig->setInt(UiSection, "do_not_disturb", enableDnd);
 	emit dndChanged(enableDnd);
+	if (changed) ActionUrlModel::getInstance()->trigger(enableDnd ? ActionUrlModel::DndOn : ActionUrlModel::DndOff);
 }
 
 bool SettingsModel::getIpv6Enabled() const {
@@ -943,8 +946,54 @@ QString SettingsModel::getCallForwardToAddress() const {
 }
 
 void SettingsModel::setCallForwardToAddress(const QString &data) {
+	const QString previous = getCallForwardToAddress();
 	mConfig->setString(UiSection, "call_forward_to_address", Utils::appStringToCoreString(data)); // TODO implement BL
 	emit(callForwardToAddressChanged(data));
+	if (previous.isEmpty() != data.isEmpty()) {
+		QVariantMap params;
+		params["forward_target"] = data.isEmpty() ? previous : data;
+		ActionUrlModel::getInstance()->trigger(data.isEmpty() ? ActionUrlModel::ForwardOff : ActionUrlModel::ForwardOn,
+		                                       params);
+	}
+}
+
+// =============================================================================
+// Action URLs.
+// =============================================================================
+
+bool SettingsModel::getActionUrlsEnabled() const {
+	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
+	return !!mConfig->getBool(ActionUrlModel::Section, ActionUrlModel::EnabledKey, false);
+}
+
+void SettingsModel::setActionUrlsEnabled(const bool &enabled) {
+	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
+	if (getActionUrlsEnabled() != enabled) {
+		mConfig->setBool(ActionUrlModel::Section, ActionUrlModel::EnabledKey, enabled);
+		emit actionUrlsEnabledChanged(enabled);
+	}
+}
+
+QVariantMap SettingsModel::getActionUrls() const {
+	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
+	QVariantMap urls;
+	for (const auto &key : ActionUrlModel::eventKeys())
+		urls[key] = Utils::coreStringToAppString(
+		    mConfig->getString(ActionUrlModel::Section, Utils::appStringToCoreString(key), ""));
+	return urls;
+}
+
+void SettingsModel::setActionUrls(const QVariantMap &urls) {
+	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
+	if (getActionUrls() == urls) return;
+	for (const auto &key : ActionUrlModel::eventKeys()) {
+		const QString url = urls.value(key).toString().trimmed();
+		if (url.isEmpty()) mConfig->cleanEntry(ActionUrlModel::Section, Utils::appStringToCoreString(key));
+		else
+			mConfig->setString(ActionUrlModel::Section, Utils::appStringToCoreString(key),
+			                   Utils::appStringToCoreString(url));
+	}
+	emit actionUrlsChanged(getActionUrls());
 }
 
 QString SettingsModel::getLastDialedNumber() const {
@@ -1114,6 +1163,8 @@ void SettingsModel::notifyConfigReady(){
 	DEFINE_NOTIFY_CONFIG_READY(usernameOnlyForLdapLookupsInCalls, UsernameOnlyForLdapLookupsInCalls)
 	DEFINE_NOTIFY_CONFIG_READY(usernameOnlyForCardDAVLookupsInCalls, UsernameOnlyForCardDAVLookupsInCalls)
 	DEFINE_NOTIFY_CONFIG_READY(commandLine, CommandLine)
+	DEFINE_NOTIFY_CONFIG_READY(actionUrlsEnabled, ActionUrlsEnabled)
+	DEFINE_NOTIFY_CONFIG_READY(actionUrls, ActionUrls)
 	DEFINE_NOTIFY_CONFIG_READY(disableCommandLine, DisableCommandLine)
 	DEFINE_NOTIFY_CONFIG_READY(themeMainColor, ThemeMainColor)
 	DEFINE_NOTIFY_CONFIG_READY(themeAboutPictureUrl, ThemeAboutPictureUrl)
