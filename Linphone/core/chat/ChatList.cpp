@@ -60,6 +60,7 @@ void ChatList::disconnectItem(QSharedPointer<ChatCore> chat) {
 	disconnect(chat.get(), &ChatCore::unreadMessagesCountChanged, this, nullptr);
 	disconnect(chat.get(), &ChatCore::lastUpdatedTimeChanged, this, nullptr);
 	disconnect(chat.get(), &ChatCore::lastMessageChanged, this, nullptr);
+	disconnect(chat.get(), &ChatCore::lastMessageStateChanged, this, nullptr);
 }
 
 void ChatList::connectItem(QSharedPointer<ChatCore> chat) {
@@ -69,6 +70,7 @@ void ChatList::connectItem(QSharedPointer<ChatCore> chat) {
 		    disconnect(chat.get(), &ChatCore::unreadMessagesCountChanged, this, nullptr);
 		    disconnect(chat.get(), &ChatCore::lastUpdatedTimeChanged, this, nullptr);
 		    disconnect(chat.get(), &ChatCore::lastMessageChanged, this, nullptr);
+		    disconnect(chat.get(), &ChatCore::lastMessageStateChanged, this, nullptr);
 		    remove(chat);
 	    },
 	    Qt::SingleShotConnection);
@@ -95,6 +97,7 @@ void ChatList::connectItem(QSharedPointer<ChatCore> chat) {
 	});
 	connect(chat.get(), &ChatCore::lastUpdatedTimeChanged, this, dataChange);
 	connect(chat.get(), &ChatCore::lastMessageChanged, this, dataChange);
+	connect(chat.get(), &ChatCore::lastMessageStateChanged, this, dataChange);
 }
 
 void ChatList::setSelf(QSharedPointer<ChatList> me) {

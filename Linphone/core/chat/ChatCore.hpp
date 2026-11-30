@@ -157,6 +157,7 @@ signals:
 	void messageOpen();
 	void lastUpdatedTimeChanged(QDateTime time);
 	void lastMessageChanged();
+	void lastMessageStateChanged();
 	void titleChanged(QString title);
 	void unreadMessagesCountChanged(int count);
 	void eventListCleared();
