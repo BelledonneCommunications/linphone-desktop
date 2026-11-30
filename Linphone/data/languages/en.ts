@@ -23,6 +23,243 @@
     </message>
 </context>
 <context>
+    <name>ActionUrlSettingsLayout</name>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="25"/>
+        <source>settings_action_url_events_title</source>
+        <extracomment>URLs</extracomment>
+        <translation>URLs</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="27"/>
+        <source>settings_action_url_events_subtitle</source>
+        <extracomment>Une requête HTTP GET est envoyée à l'URL lors de l'événement. Laisser vide pour désactiver.</extracomment>
+        <translation>An HTTP GET request is sent to the URL when the event occurs. Leave empty to disable.</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="32"/>
+        <source>settings_action_url_placeholders_title</source>
+        <extracomment>Paramètres</extracomment>
+        <translation>Parameters</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="34"/>
+        <source>settings_action_url_placeholders_subtitle</source>
+        <extracomment>Les paramètres suivants sont remplacés dans l'URL (encodés).</extracomment>
+        <translation>The following parameters are replaced in the URL (URL-encoded).</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="41"/>
+        <source>settings_action_url_incoming_call</source>
+        <extracomment>Appel entrant</extracomment>
+        <translation>Incoming call</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="43"/>
+        <source>settings_action_url_outgoing_call</source>
+        <extracomment>Appel sortant</extracomment>
+        <translation>Outgoing call</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="45"/>
+        <source>settings_action_url_call_connected</source>
+        <extracomment>Appel connecté</extracomment>
+        <translation>Call connected</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="47"/>
+        <source>settings_action_url_call_ended</source>
+        <extracomment>Appel terminé</extracomment>
+        <translation>Call ended</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="49"/>
+        <source>settings_action_url_missed_call</source>
+        <extracomment>Appel manqué</extracomment>
+        <translation>Missed call</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="51"/>
+        <source>settings_action_url_call_hold</source>
+        <extracomment>Appel en pause</extracomment>
+        <translation>Call on hold</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="53"/>
+        <source>settings_action_url_call_resume</source>
+        <extracomment>Reprise de l'appel</extracomment>
+        <translation>Call resumed</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="55"/>
+        <source>settings_action_url_dnd_on</source>
+        <extracomment>Ne pas déranger activé</extracomment>
+        <translation>Do not disturb on</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="57"/>
+        <source>settings_action_url_dnd_off</source>
+        <extracomment>Ne pas déranger désactivé</extracomment>
+        <translation>Do not disturb off</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="59"/>
+        <source>settings_action_url_forward_on</source>
+        <extracomment>Transfert d'appel activé</extracomment>
+        <translation>Call forwarding on</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="61"/>
+        <source>settings_action_url_forward_off</source>
+        <extracomment>Transfert d'appel désactivé</extracomment>
+        <translation>Call forwarding off</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="63"/>
+        <source>settings_action_url_registration_ok</source>
+        <extracomment>Enregistrement réussi</extracomment>
+        <translation>Registration succeeded</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="65"/>
+        <source>settings_action_url_registration_failed</source>
+        <extracomment>Échec de l'enregistrement</extracomment>
+        <translation>Registration failed</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="67"/>
+        <source>settings_action_url_app_ready</source>
+        <extracomment>Application prête</extracomment>
+        <translation>Application ready</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="77"/>
+        <source>settings_action_url_enable_title</source>
+        <extracomment>Activer les URL d'action</extracomment>
+        <translation>Enable action URLs</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="79"/>
+        <source>settings_action_url_enable_subtitle</source>
+        <extracomment>Envoie une requête HTTP GET aux URL configurées lors des événements</extracomment>
+        <translation>Sends an HTTP GET request to the configured URLs on events</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="123"/>
+        <source>settings_action_url_test</source>
+        <extracomment>Tester</extracomment>
+        <translation>Test</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="141"/>
+        <source>settings_action_url_param_event</source>
+        <extracomment>Nom de l'événement</extracomment>
+        <translation>Event name</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="143"/>
+        <source>settings_action_url_param_remote</source>
+        <extracomment>Numéro / nom d'utilisateur du correspondant</extracomment>
+        <translation>Remote number / username</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="145"/>
+        <source>settings_action_url_param_remote_uri</source>
+        <extracomment>Adresse SIP du correspondant</extracomment>
+        <translation>Remote SIP address</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="147"/>
+        <source>settings_action_url_param_display_name</source>
+        <extracomment>Nom affiché du correspondant</extracomment>
+        <translation>Remote display name</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="149"/>
+        <source>settings_action_url_param_local</source>
+        <extracomment>Numéro / nom d'utilisateur local</extracomment>
+        <translation>Local number / username</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="151"/>
+        <source>settings_action_url_param_local_uri</source>
+        <extracomment>Adresse SIP locale</extracomment>
+        <translation>Local SIP address</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="153"/>
+        <source>settings_action_url_param_account</source>
+        <extracomment>Compte concerné</extracomment>
+        <translation>Account concerned</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="155"/>
+        <source>settings_action_url_param_call_id</source>
+        <extracomment>Identifiant de l'appel (Call-ID)</extracomment>
+        <translation>Call identifier (Call-ID)</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="157"/>
+        <source>settings_action_url_param_direction</source>
+        <extracomment>Direction : in / out</extracomment>
+        <translation>Direction: in / out</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="159"/>
+        <source>settings_action_url_param_start</source>
+        <extracomment>Début de l'appel (ISO 8601)</extracomment>
+        <translation>Call start (ISO 8601)</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="161"/>
+        <source>settings_action_url_param_start_ts</source>
+        <extracomment>Début de l'appel (horodatage Unix)</extracomment>
+        <translation>Call start (Unix timestamp)</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="163"/>
+        <source>settings_action_url_param_end</source>
+        <extracomment>Fin de l'appel (ISO 8601)</extracomment>
+        <translation>Call end (ISO 8601)</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="165"/>
+        <source>settings_action_url_param_duration</source>
+        <extracomment>Durée en secondes</extracomment>
+        <translation>Duration in seconds</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="167"/>
+        <source>settings_action_url_param_status</source>
+        <extracomment>Statut : success, missed, declined, aborted…</extracomment>
+        <translation>Status: success, missed, declined, aborted…</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="169"/>
+        <source>settings_action_url_param_reason</source>
+        <extracomment>Raison / message</extracomment>
+        <translation>Reason / message</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="171"/>
+        <source>settings_action_url_param_forward_target</source>
+        <extracomment>Destination du transfert</extracomment>
+        <translation>Forwarding target</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="173"/>
+        <source>settings_action_url_param_timestamp</source>
+        <extracomment>Date de l'événement (ISO 8601)</extracomment>
+        <translation>Event time (ISO 8601)</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ActionUrlSettingsLayout.qml" line="196"/>
+        <source>settings_action_url_example</source>
+        <extracomment>Exemple : http://serveur/hook?evt=$event&amp;nr=$remote&amp;debut=$start&amp;duree=$duration</extracomment>
+        <translation>Example: http://server/hook?evt=$event&amp;nr=$remote&amp;start=$start&amp;duration=$duration</translation>
+    </message>
+</context>
+<context>
     <name>AbstractSettingsMenu</name>
     <message>
         <location filename="../../view/Page/Form/Settings/AbstractSettingsMenu.qml" line="52"/>
@@ -7265,6 +7502,12 @@ To enable them in a commercial project, please contact us.</translation>
 </context>
 <context>
     <name>SettingsPage</name>
+    <message>
+        <location filename="../../view/Page/Form/Settings/SettingsPage.qml" line="31"/>
+        <source>settings_action_url_title</source>
+        <extracomment>URL d'action</extracomment>
+        <translation>Action URLs</translation>
+    </message>
     <message>
         <location filename="../../view/Page/Form/Settings/SettingsPage.qml" line="12"/>
         <source>settings_title</source>

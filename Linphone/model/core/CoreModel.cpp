@@ -23,6 +23,7 @@
 
 #include <QApplication>
 #include <QCoreApplication>
+#include <QDateTime>
 #include <QDir>
 #include <QFile>
 #include <QQuickWindow>
@@ -33,6 +34,7 @@
 #include "core/notifier/Notifier.hpp"
 #include "core/path/Paths.hpp"
 #include "model/account/AccountModel.hpp"
+#include "model/action-url/ActionUrlModel.hpp"
 #include "model/call/CallModel.hpp"
 #include "model/tool/ToolModel.hpp"
 #include "tool/Utils.hpp"
@@ -416,6 +418,14 @@ void CoreModel::onAccountRegistrationStateChanged(const std::shared_ptr<linphone
                                                   const std::shared_ptr<linphone::Account> &account,
                                                   linphone::RegistrationState state,
                                                   const std::string &message) {
+	if (state == linphone::RegistrationState::Ok || state == linphone::RegistrationState::Failed) {
+		auto params = ActionUrlModel::accountParams(account);
+		params["reason"] = Utils::coreStringToAppString(message);
+		ActionUrlModel::getInstance()->trigger(state == linphone::RegistrationState::Ok
+		                                           ? ActionUrlModel::RegistrationOk
+		                                           : ActionUrlModel::RegistrationFailed,
+		                                       params);
+	}
 	emit accountRegistrationStateChanged(core, account, state, message);
 }
 void CoreModel::onAuthenticationRequested(const std::shared_ptr<linphone::Core> &core,
@@ -469,7 +479,13 @@ void CoreModel::onCallEncryptionChanged(const std::shared_ptr<linphone::Core> &c
 }
 void CoreModel::onCallLogUpdated(const std::shared_ptr<linphone::Core> &core,
                                  const std::shared_ptr<linphone::CallLog> &callLog) {
-	if (callLog && callLog->getStatus() == linphone::Call::Status::Missed) emit unreadNotificationsChanged();
+	if (callLog && callLog->getStatus() == linphone::Call::Status::Missed) {
+		auto params = ActionUrlModel::callLogParams(callLog);
+		// The SDK has no end date (the duration excludes ringing): the call has just ended.
+		params["end"] = QDateTime::currentDateTime().toString(Qt::ISODate);
+		ActionUrlModel::getInstance()->trigger(ActionUrlModel::MissedCall, params);
+		emit unreadNotificationsChanged();
+	}
 	emit callLogUpdated(core, callLog);
 }
 
@@ -542,6 +558,34 @@ void CoreModel::onCallStateChanged(const std::shared_ptr<linphone::Core> &core,
 			Utils::runCommandLine(command);
 		}
 	}
+	const char *actionUrlEvent = nullptr;
+	switch (state) {
+		case linphone::Call::State::IncomingReceived:
+			actionUrlEvent = ActionUrlModel::IncomingCall;
+			break;
+		case linphone::Call::State::OutgoingInit:
+			actionUrlEvent = ActionUrlModel::OutgoingCall;
+			break;
+		case linphone::Call::State::Connected:
+			actionUrlEvent = ActionUrlModel::CallConnected;
+			break;
+		case linphone::Call::State::End:
+			actionUrlEvent = ActionUrlModel::CallEnded;
+			break;
+		case linphone::Call::State::Paused:
+			actionUrlEvent = ActionUrlModel::CallHold;
+			break;
+		case linphone::Call::State::Resuming:
+			actionUrlEvent = ActionUrlModel::CallResume;
+			break;
+		default:
+			break;
+	}
+	if (actionUrlEvent) {
+		auto params = ActionUrlModel::callParams(call);
+		params["reason"] = Utils::coreStringToAppString(message);
+		ActionUrlModel::getInstance()->trigger(actionUrlEvent, params);
+	}
 	if (state == linphone::Call::State::End && SettingsModel::dndEnabled(core->getConfig()) &&
 	    core->getCallsNb() == 0) { // Disable tones in DND mode if no more calls are running.
 		SettingsModel::getInstance()->setCallToneIndicationsEnabled(false);
@@ -611,7 +655,10 @@ void CoreModel::onFirstCallStarted(const std::shared_ptr<linphone::Core> &core) 
 void CoreModel::onGlobalStateChanged(const std::shared_ptr<linphone::Core> &core,
                                      linphone::GlobalState gstate,
                                      const std::string &message) {
-	if (gstate == linphone::GlobalState::On) AccountModel::importFlexiApiSettingsUrls(core);
+	if (gstate == linphone::GlobalState::On) {
+		AccountModel::importFlexiApiSettingsUrls(core);
+		ActionUrlModel::getInstance()->trigger(ActionUrlModel::AppReady);
+	}
 	emit globalStateChanged(core, gstate, message);
 }
 void CoreModel::onIsComposingReceived(const std::shared_ptr<linphone::Core> &core,

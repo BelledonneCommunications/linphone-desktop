@@ -257,6 +257,8 @@ public:
 	DECLARE_GETSET(QString, commandLine, CommandLine)
 	DECLARE_GETSET(bool, disableCommandLine, DisableCommandLine)
 	DECLARE_GETSET(QString, callForwardToAddress, CallForwardToAddress)
+	DECLARE_GETSET(bool, actionUrlsEnabled, ActionUrlsEnabled)
+	DECLARE_GETSET(QVariantMap, actionUrls, ActionUrls)
 	DECLARE_GETSET(QString, lastDialedNumber, LastDialedNumber)
 	DECLARE_GETSET(QString, chatNotificationSoundPath, ChatNotificationSoundPath)
 	DECLARE_GETSET(QString, themeMainColor, ThemeMainColor)
