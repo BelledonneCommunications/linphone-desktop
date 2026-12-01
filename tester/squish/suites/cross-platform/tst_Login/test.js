@@ -1,18 +1,17 @@
-import { App } from "app.js";
-import { Utils } from "utils.js";
-import { WelcomePage } from "welcomePage.js";
-import { LoginPage } from "loginPage.js";
-import { SipLoginPage } from "sipLoginPage.js";
-import { MainPage } from "mainPage.js";
-import { provisionedAccount } from "serverAccount.js";
+import {App} from "app.js";
+import {LoginPage} from "loginPage.js";
+import {MainPage} from "mainPage.js";
+import {provisionedAccount} from "serverAccount.js";
+import {SipLoginPage} from "sipLoginPage.js";
+import {Utils} from "utils.js";
+import {WelcomePage} from "welcomePage.js";
 
-function main(){
-    Utils.deleteRcFile();
+function main() {
     test.log("env forced language " + OS.getenv("LINPHONE_FORCE_LANGUAGE"));
-    App.launch();
+    App.launchInstance("");
     WelcomePage.skipIfPresent();
     var account = provisionedAccount();
-    test.log("login as "+account.identity);
+    test.log("login as " + account.identity);
     LoginPage.openThirdPartySipAccount();
     SipLoginPage.acknowledgeWarning();
     SipLoginPage.login(account);

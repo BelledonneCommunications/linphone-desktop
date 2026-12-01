@@ -15,9 +15,8 @@ function ensureWelcomePageDisplay() {
 }
 
 Given("the app is launched for the first time", function(scenarioContext) {
-    Utils.renameRcFile();
     test.log("Launch app");
-    App.launch();
+    App.launchInstance("");
     test.verify(App.windowVisible(30000), "Linphone main window appeared");
 });
 

@@ -13,8 +13,7 @@ function clearFormFields() {
 }
 
 Given("the user is on the login screen", function(scenarioContext) {
-    Utils.renameRcFile();
-    App.launch();
+    App.launchInstance("");
     WelcomePage.skipIfPresent();
     test.verify(LoginPage.isVisible(30000), "Linphone is on login page");
 });
