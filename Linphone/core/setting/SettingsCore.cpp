@@ -53,6 +53,7 @@ SettingsCore::SettingsCore(QObject *parent) : QObject(parent) {
 	mNoiseSuppressionEnabled = settingsModel->getNoiseSuppressionEnabled();
 	mAutoDownloadReceivedFiles = settingsModel->getAutoDownloadReceivedFiles();
 	mDisplayNotificationContent = settingsModel->getDisplayNotificationContent();
+	mShowMicSpeakerVuMeter = settingsModel->getShowMicSpeakerVuMeter();
 	mAutomaticallyRecordCallsEnabled = settingsModel->getAutomaticallyRecordCallsEnabled();
 	mAutoAnswerEnabled = settingsModel->getAutoAnswerEnabled();
 	mAutoAnswerActive = mAutoAnswerEnabled;
@@ -181,6 +182,7 @@ SettingsCore::SettingsCore(const SettingsCore &settingsCore) {
 	mNoiseSuppressionEnabled = settingsCore.mNoiseSuppressionEnabled;
 	mAutoDownloadReceivedFiles = settingsCore.mAutoDownloadReceivedFiles;
 	mDisplayNotificationContent = settingsCore.mDisplayNotificationContent;
+	mShowMicSpeakerVuMeter = settingsCore.mShowMicSpeakerVuMeter;
 	mAutomaticallyRecordCallsEnabled = settingsCore.mAutomaticallyRecordCallsEnabled;
 	mAutoAnswerEnabled = settingsCore.mAutoAnswerEnabled;
 	mAutoAnswerActive = settingsCore.mAutoAnswerActive;
@@ -747,6 +749,7 @@ void SettingsCore::reset(const SettingsCore &settingsCore) {
 
 	setAutoDownloadReceivedFiles(settingsCore.mAutoDownloadReceivedFiles);
 	setDisplayNotificationContent(settingsCore.mDisplayNotificationContent);
+	setShowMicSpeakerVuMeter(settingsCore.mShowMicSpeakerVuMeter);
 	// Audio
 	setCaptureDevices(settingsCore.mCaptureDevices);
 	setPlaybackDevices(settingsCore.mPlaybackDevices);
@@ -926,6 +929,14 @@ void SettingsCore::setDisplayNotificationContent(bool enabled) {
 	if (mDisplayNotificationContent != enabled) {
 		mDisplayNotificationContent = enabled;
 		emit displayNotificationContentChanged();
+		setIsSaved(false);
+	}
+}
+
+void SettingsCore::setShowMicSpeakerVuMeter(bool enabled) {
+	if (mShowMicSpeakerVuMeter != enabled) {
+		mShowMicSpeakerVuMeter = enabled;
+		emit showMicSpeakerVuMeterChanged();
 		setIsSaved(false);
 	}
 }
@@ -1449,6 +1460,8 @@ void SettingsCore::writeIntoModel(std::shared_ptr<SettingsModel> model) const {
 
 	model->setDisplayNotificationContent(mDisplayNotificationContent);
 
+	model->setShowMicSpeakerVuMeter(mShowMicSpeakerVuMeter);
+
 	// Audio
 	model->setRingerDevice(mRingerDevice);
 	model->setCaptureDevice(mCaptureDevice);
@@ -1535,6 +1548,8 @@ void SettingsCore::writeFromModel(const std::shared_ptr<SettingsModel> &model) {
 	// Chat
 	mAutoDownloadReceivedFiles = model->getAutoDownloadReceivedFiles();
 	mDisplayNotificationContent = model->getDisplayNotificationContent();
+
+	mShowMicSpeakerVuMeter = model->getShowMicSpeakerVuMeter();
 
 	// Audio
 	mCaptureDevices = model->getCaptureDevices();

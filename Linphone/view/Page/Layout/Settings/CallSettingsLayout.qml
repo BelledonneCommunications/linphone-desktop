@@ -73,6 +73,13 @@ AbstractSettingsLayout {
                 propertyOwner: SettingsCpp
                 visible: !SettingsCpp.disableCallRecordings
             }
+			SwitchSetting {
+                Layout.fillWidth: true
+                //: "Enable record/playback volume vu meters while in call"
+                titleText: qsTr("settings_calls_show_mic_speaker_vu_meter")
+                propertyName: "showMicSpeakerVuMeter"
+                propertyOwner: SettingsCpp
+            }
             SwitchSetting {
                 Layout.fillWidth: true
                 //: "Répondre automatiquement aux appels entrants"

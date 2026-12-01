@@ -52,6 +52,8 @@ public:
 	Q_PROPERTY(QString downloadFolder READ getDownloadFolder WRITE setDownloadFolder NOTIFY downloadFolderChanged)
 	Q_PROPERTY(bool displayNotificationContent READ getDisplayNotificationContent WRITE setDisplayNotificationContent
 	               NOTIFY displayNotificationContentChanged)
+	Q_PROPERTY(bool showMicSpeakerVuMeter READ getShowMicSpeakerVuMeter WRITE setShowMicSpeakerVuMeter NOTIFY
+	               showMicSpeakerVuMeterChanged)
 	Q_PROPERTY(
 	    int echoCancellationCalibration READ getEchoCancellationCalibration NOTIFY echoCancellationCalibrationChanged)
 	Q_PROPERTY(bool automaticallyRecordCallsEnabled READ getAutomaticallyRecordCallsEnabled WRITE
@@ -186,6 +188,11 @@ public:
 		return mDisplayNotificationContent;
 	}
 	void setDisplayNotificationContent(bool enabled);
+
+	bool getShowMicSpeakerVuMeter() {
+		return mShowMicSpeakerVuMeter;
+	}
+	void setShowMicSpeakerVuMeter(bool enabled);
 
 	bool getAutomaticallyRecordCallsEnabled() {
 		return mAutomaticallyRecordCallsEnabled;
@@ -379,6 +386,8 @@ signals:
 	void downloadFolderChanged();
 	void displayNotificationContentChanged();
 
+	void showMicSpeakerVuMeterChanged();
+
 	void showPastMeetingsChanged();
 
 	void automaticallyRecordCallsEnabledChanged();
@@ -489,6 +498,7 @@ private:
 	bool mAutoDownloadReceivedFiles;
 	QString mDownloadFolder;
 	bool mDisplayNotificationContent;
+	bool mShowMicSpeakerVuMeter;
 	bool mAutomaticallyRecordCallsEnabled;
 	bool mCallToneIndicationsEnabled;
 	bool mAutoAnswerEnabled;

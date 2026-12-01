@@ -542,6 +542,17 @@ void SettingsModel::setDisplayNotificationContent(bool display) {
 	emit displayNotificationContentChanged(display);
 }
 
+bool SettingsModel::getShowMicSpeakerVuMeter() const {
+	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
+	return !!mConfig->getInt(UiSection, "display_notification_content", 1);
+}
+
+void SettingsModel::setShowMicSpeakerVuMeter(bool show) {
+	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
+	mConfig->setInt(UiSection, "show_mic_speaker_vu_meter", show);
+	emit showMicSpeakerVuMeterChanged(show);
+}
+
 QString SettingsModel::getOverriddenBZipPath() const {
 	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
 	return Utils::coreStringToAppString(mConfig->getString("misc", "bzip_download_path", ""));
