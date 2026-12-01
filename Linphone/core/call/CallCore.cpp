@@ -268,6 +268,9 @@ void CallCore::setSelf(QSharedPointer<CallCore> me) {
 	mCallModelConnection->makeConnectToModel(&CallModel::microphoneVolumeChanged, [this](float volume) {
 		mCallModelConnection->invokeToCore([this, volume]() { setMicrophoneVolume(volume); });
 	});
+	mCallModelConnection->makeConnectToModel(&CallModel::speakerVolumeChanged, [this](float volume) {
+		mCallModelConnection->invokeToCore([this, volume]() { setSpeakerVolume(volume); });
+	});
 	mCallModelConnection->makeConnectToModel(
 	    &CallModel::errorMessageChanged, [this](const QString &errorMessage) { setLastErrorMessage(errorMessage); });
 	mCallModelConnection->makeConnectToModel(
@@ -876,6 +879,16 @@ void CallCore::setMicrophoneVolume(float vol) {
 	if (mMicrophoneVolume != vol) {
 		mMicrophoneVolume = vol;
 		emit microphoneVolumeChanged();
+	}
+}
+
+float CallCore::getSpeakerVolume() const {
+	return mSpeakerVolume;
+}
+void CallCore::setSpeakerVolume(float vol) {
+	if (mSpeakerVolume != vol) {
+		mSpeakerVolume = vol;
+		emit speakerVolumeChanged();
 	}
 }
 

@@ -66,6 +66,7 @@ public:
 	void terminateAllCalls();
 
 	float getMicrophoneVolume() const;
+	float getSpeakerVolume() const;
 	std::string getRecordFile() const;
 	std::shared_ptr<const linphone::Address> getRemoteAddress();
 	bool getAuthenticationTokenVerified() const;
@@ -100,6 +101,7 @@ signals:
 	void durationChanged(int);
 	void qualityUpdated(float quality);
 	void microphoneVolumeChanged(float);
+	void speakerVolumeChanged(float);
 	void pausedChanged(bool paused);
 	void remoteVideoEnabledChanged(bool remoteVideoEnabled);
 	void cameraEnabledChanged(bool enalbed);

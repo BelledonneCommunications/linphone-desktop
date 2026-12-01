@@ -1736,6 +1736,47 @@ AbstractWindow {
                         onClicked: if (mainWindow.call?.core) mainWindow.call.core.lSetCameraEnabled(!mainWindow.call.core.cameraEnabled)
                     }
 
+                    component RoundSlider: Control.Slider {
+                        id: roundSlider
+                        enabled: false
+                        required property var buttonHeight
+                        required property var buttonWidth
+                        required property var gain
+                        background: Item{}
+                        handle: Item {
+                            anchors.fill: parent
+                            Item {
+                                id: progressRectangle
+                                visible: false
+                                anchors.fill: parent
+                                Rectangle {
+                                    color: "white"
+                                    height: gain * buttonHeight
+                                    width: parent.width
+                                    anchors.bottom: parent.bottom
+                                    opacity: 0.4
+                                }
+                            }
+                            Rectangle {
+                                id: mask
+                                visible: false
+                                width: buttonWidth
+                                height: buttonHeight
+                                layer.enabled: true
+                                layer.smooth: true
+                                radius: buttonHeight/2
+                            }
+                            MultiEffect {
+                                anchors.fill: parent
+                                source: progressRectangle
+                                maskThresholdMin: 0.5
+                                maskSpreadAtMin: 1.0
+                                maskEnabled: true
+                                maskSource: mask
+                            }
+                        }
+                    }
+
                     // Audio microphone button
                     CheckableButton {
                         id: audioMicrophoneButton
@@ -1762,11 +1803,62 @@ AbstractWindow {
                                 if (audioMicrophoneButton.keyboardFocus)
                                     return
                                 audioMicrophoneButton.Accessible.announce(mainWindow.call?.core?.microphoneMuted
+                                                                          //: Microphone muted
                                                                           ? qsTr("call_microphone_muted_announcement")
+                                                                          //: Microphone unmuted
                                                                           : qsTr("call_microphone_unmuted_announcement"))
                             }
                         }
+                        RoundSlider {
+                            visible: SettingsCpp.showMicSpeakerVuMeter
+                            anchors.fill: parent
+                            buttonHeight: audioMicrophoneButton.height
+                            buttonWidth: audioMicrophoneButton.width
+                            gain: mainWindow.call && mainWindow.call.core.microVolume || 0
+                        }
                     }
+
+                    // Audio speaker button
+                    CheckableButton {
+                        id: audioSpeakerButton
+                        iconUrl: AppIcons.speaker
+                        checkedIconUrl: AppIcons.speakerSlash
+                        ToolTip.text: mainWindow.call && mainWindow.call?.core?.speakerMuted
+                            //: "Activer le micro"
+                            ? qsTr("call_activate_speaker_hint")
+                            //: "Désactiver le micro"
+                            : qsTr("call_deactivate_speaker_hint")
+                        Accessible.name: mainWindow.call && mainWindow.call?.core?.speakerMuted ? qsTr("call_activate_speaker_hint") : qsTr("call_deactivate_speaker_hint")
+                        accessibleCheckedState: false
+                        checked: mainWindow.call && mainWindow.call?.core?.speakerMuted
+                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(55)
+                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(55)
+                        icon.width: Utils.getSizeWithScreenRatio(32)
+                        icon.height: Utils.getSizeWithScreenRatio(32)
+                        onClicked: mainWindow.call?.core?.lSetSpeakerMuted(
+                                       !mainWindow.call?.core?.speakerMuted)
+                        KeyNavigation.backtab: audioMicrophoneButton
+                        Connections {
+                            target: mainWindow.call ? mainWindow.call.core : null
+                            function onSpeakerMutedChanged() {
+                                if (audioSpeakerButton.keyboardFocus)
+                                    return
+                                audioSpeakerButton.Accessible.announce(mainWindow.call?.core?.speakerMuted
+                                                                          //: Speaker muted 
+                                                                          ? qsTr("call_speaker_muted_announcement")
+                                                                          //: Speaker unmuted
+                                                                          : qsTr("call_speaker_unmuted_announcement"))
+                            }
+                        }
+                        RoundSlider {
+                            visible: SettingsCpp.showMicSpeakerVuMeter
+                            anchors.fill: parent
+                            buttonWidth: audioSpeakerButton.width
+                            buttonHeight: audioSpeakerButton.height
+                            gain: mainWindow.call && mainWindow.call.core.speakerVolume || 0
+                        }
+                    }
+
 
                     CheckableButton {
                         id: dtmfPadButton
@@ -1789,6 +1881,7 @@ AbstractWindow {
                                 dtmfPadPopup.close()
                         }
                         onVisibleChanged: if (!visible) dtmfPadPopup.close()
+                        KeyNavigation.backtab: audioSpeakerButton
                         Connections {
                             target: mainWindow.call ? mainWindow.call.core : null
                             function onDtmfProcessed(key, sent) {

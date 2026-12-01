@@ -125,6 +125,7 @@ public:
 	Q_PROPERTY(bool remoteRecording READ getRemoteRecording WRITE setRemoteRecording NOTIFY remoteRecordingChanged)
 	Q_PROPERTY(bool recordable READ getRecordable WRITE setRecordable NOTIFY recordableChanged)
 	Q_PROPERTY(float microVolume READ getMicrophoneVolume WRITE setMicrophoneVolume NOTIFY microphoneVolumeChanged)
+	Q_PROPERTY(float speakerVolume READ getSpeakerVolume WRITE setSpeakerVolume NOTIFY speakerVolumeChanged)
 	Q_PROPERTY(LinphoneEnums::CallState transferState READ getTransferState NOTIFY transferStateChanged)
 	Q_PROPERTY(ConferenceGui *conference READ getConferenceGui NOTIFY conferenceChanged)
 	Q_PROPERTY(bool isConference READ isConference NOTIFY isConferenceChanged)
@@ -225,6 +226,9 @@ public:
 	float getMicrophoneVolume() const;
 	void setMicrophoneVolume(float vol);
 
+	float getSpeakerVolume() const;
+	void setSpeakerVolume(float vol);
+
 	QString getInputDeviceName() const;
 	void setInputDeviceName(const QString &id);
 
@@ -277,6 +281,7 @@ signals:
 	void remoteRecordingChanged();
 	void recordableChanged();
 	void microphoneVolumeChanged();
+	void speakerVolumeChanged();
 	void conferenceChanged();
 	void isConferenceChanged();
 	void conferenceVideoLayoutChanged();
@@ -364,6 +369,7 @@ private:
 	QString mLocalToken;
 	QStringList mRemoteTokens;
 	float mMicrophoneVolume;
+	float mSpeakerVolume;
 	QSharedPointer<SafeConnection<CallCore, CallModel>> mCallModelConnection;
 	ZrtpStats mZrtpStats;
 	AudioStats mAudioStats;

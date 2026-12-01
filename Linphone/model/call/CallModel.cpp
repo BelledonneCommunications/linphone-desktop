@@ -40,8 +40,10 @@ CallModel::CallModel(const std::shared_ptr<linphone::Call> &call, QObject *paren
 
 	mMicroVolumeTimer.setInterval(50);
 	mMicroVolumeTimer.setSingleShot(false);
-	connect(&mMicroVolumeTimer, &QTimer::timeout, this,
-	        [this]() { this->microphoneVolumeChanged(Utils::computeVu(mMonitor->getRecordVolume())); });
+	connect(&mMicroVolumeTimer, &QTimer::timeout, this, [this]() {
+		this->microphoneVolumeChanged(Utils::computeVu(mMonitor->getRecordVolume()));
+		this->speakerVolumeChanged(Utils::computeVu(mMonitor->getPlayVolume()));
+	});
 	mMicroVolumeTimer.start();
 
 	auto state = call->getState();
