@@ -947,65 +947,65 @@
         <translation>Recording has been saved in file : %1</translation>
     </message>
     <message>
-        <location filename="../../core/call/CallCore.cpp" line="460"/>
-        <location filename="../../core/call/CallCore.cpp" line="485"/>
+        <location filename="../../core/call/CallCore.cpp" line="463"/>
+        <location filename="../../core/call/CallCore.cpp" line="488"/>
         <source>call_stats_codec_label</source>
         <extracomment>&quot;Codec: %1 / %2 kHz&quot;</extracomment>
         <translation>Codec: %1 / %2 kHz</translation>
     </message>
     <message>
-        <location filename="../../core/call/CallCore.cpp" line="464"/>
-        <location filename="../../core/call/CallCore.cpp" line="488"/>
+        <location filename="../../core/call/CallCore.cpp" line="467"/>
+        <location filename="../../core/call/CallCore.cpp" line="491"/>
         <source>call_stats_bandwidth_label</source>
         <extracomment>&quot;Bande passante : %1 %2 kbits/s %3 %4 kbits/s&quot;</extracomment>
         <translation>Bandwidth : %1 %2 kbits/s %3 %4 kbits/s</translation>
     </message>
     <message>
-        <location filename="../../core/call/CallCore.cpp" line="470"/>
-        <location filename="../../core/call/CallCore.cpp" line="493"/>
+        <location filename="../../core/call/CallCore.cpp" line="473"/>
+        <location filename="../../core/call/CallCore.cpp" line="496"/>
         <source>call_stats_loss_rate_label</source>
         <extracomment>&quot;Taux de perte: %1% %2%&quot;</extracomment>
         <translation>Loss rate: %1% %2%</translation>
     </message>
     <message>
-        <location filename="../../core/call/CallCore.cpp" line="475"/>
+        <location filename="../../core/call/CallCore.cpp" line="478"/>
         <source>call_stats_jitter_buffer_label</source>
         <extracomment>&quot;Tampon de gigue: %1 ms&quot;</extracomment>
         <translation>Jitter buffer : %1 ms</translation>
     </message>
     <message>
-        <location filename="../../core/call/CallCore.cpp" line="502"/>
+        <location filename="../../core/call/CallCore.cpp" line="505"/>
         <source>call_stats_resolution_label</source>
         <extracomment>&quot;Définition vidéo : %1 %2 %3 %4&quot;</extracomment>
         <translation>Video resolution: %1 %2 %3 %4</translation>
     </message>
     <message>
-        <location filename="../../core/call/CallCore.cpp" line="508"/>
+        <location filename="../../core/call/CallCore.cpp" line="511"/>
         <source>call_stats_fps_label</source>
         <extracomment>&quot;FPS : %1 %2 %3 %4&quot;</extracomment>
         <translation>FPS : %1 %2 %3 %4</translation>
     </message>
     <message>
-        <location filename="../../core/call/CallCore.cpp" line="809"/>
+        <location filename="../../core/call/CallCore.cpp" line="812"/>
         <source>media_encryption_dtls</source>
         <extracomment>DTLS</extracomment>
         <translation>DTLS</translation>
     </message>
     <message>
-        <location filename="../../core/call/CallCore.cpp" line="812"/>
+        <location filename="../../core/call/CallCore.cpp" line="815"/>
         <source>media_encryption_none</source>
         <extracomment>None</extracomment>
         <translation>None</translation>
     </message>
     <message>
-        <location filename="../../core/call/CallCore.cpp" line="805"/>
-        <location filename="../../core/call/CallCore.cpp" line="815"/>
+        <location filename="../../core/call/CallCore.cpp" line="808"/>
+        <location filename="../../core/call/CallCore.cpp" line="818"/>
         <source>media_encryption_srtp</source>
         <extracomment>SRTP</extracomment>
         <translation>SRTP</translation>
     </message>
     <message>
-        <location filename="../../core/call/CallCore.cpp" line="818"/>
+        <location filename="../../core/call/CallCore.cpp" line="821"/>
         <source>media_encryption_post_quantum</source>
         <extracomment>&quot;ZRTP - Post quantique&quot;</extracomment>
         <translation>Post quantum ZRTP</translation>
@@ -1262,67 +1262,67 @@
 <context>
     <name>CallModel</name>
     <message>
-        <location filename="../../model/call/CallModel.cpp" line="449"/>
+        <location filename="../../model/call/CallModel.cpp" line="451"/>
         <source>call_error_no_response_toast</source>
         <extracomment>&quot;No response&quot;</extracomment>
         <translation>No response</translation>
     </message>
     <message>
-        <location filename="../../model/call/CallModel.cpp" line="453"/>
+        <location filename="../../model/call/CallModel.cpp" line="455"/>
         <source>call_error_forbidden_resource_toast</source>
         <extracomment>&quot;403 : Forbidden resource&quot;</extracomment>
         <translation>403 : Forbidden resource</translation>
     </message>
     <message>
-        <location filename="../../model/call/CallModel.cpp" line="457"/>
+        <location filename="../../model/call/CallModel.cpp" line="459"/>
         <source>call_error_not_answered_toast</source>
         <extracomment>&quot;Request timeout&quot;</extracomment>
         <translation>Request timeout</translation>
     </message>
     <message>
-        <location filename="../../model/call/CallModel.cpp" line="461"/>
+        <location filename="../../model/call/CallModel.cpp" line="463"/>
         <source>call_error_user_declined_toast</source>
         <extracomment>&quot;User declined the call&quot;</extracomment>
         <translation>User declined the call</translation>
     </message>
     <message>
-        <location filename="../../model/call/CallModel.cpp" line="465"/>
+        <location filename="../../model/call/CallModel.cpp" line="467"/>
         <source>call_error_user_not_found_toast</source>
         <extracomment>&quot;User was not found&quot;</extracomment>
         <translation>User was not found</translation>
     </message>
     <message>
-        <location filename="../../model/call/CallModel.cpp" line="469"/>
+        <location filename="../../model/call/CallModel.cpp" line="471"/>
         <source>call_error_user_busy_toast</source>
         <extracomment>&quot;User is busy&quot;</extracomment>
         <translation>User is busy</translation>
     </message>
     <message>
-        <location filename="../../model/call/CallModel.cpp" line="473"/>
+        <location filename="../../model/call/CallModel.cpp" line="475"/>
         <source>call_error_incompatible_media_params_toast</source>
         <extracomment>&quot;User can&amp;apos;t accept your call&quot;</extracomment>
         <translation>User can&apos;t accept your call</translation>
     </message>
     <message>
-        <location filename="../../model/call/CallModel.cpp" line="477"/>
+        <location filename="../../model/call/CallModel.cpp" line="479"/>
         <source>call_error_io_error_toast</source>
         <extracomment>&quot;Unavailable service or network error&quot;</extracomment>
         <translation>Unavailable service or network error</translation>
     </message>
     <message>
-        <location filename="../../model/call/CallModel.cpp" line="481"/>
+        <location filename="../../model/call/CallModel.cpp" line="483"/>
         <source>call_error_do_not_disturb_toast</source>
         <extracomment>&quot;Le correspondant ne peut être dérangé&quot;</extracomment>
         <translation>User cannot be disturbed</translation>
     </message>
     <message>
-        <location filename="../../model/call/CallModel.cpp" line="485"/>
+        <location filename="../../model/call/CallModel.cpp" line="487"/>
         <source>call_error_temporarily_unavailable_toast</source>
         <extracomment>&quot;Temporarily unavailable&quot;</extracomment>
         <translation>Temporarily unavailable</translation>
     </message>
     <message>
-        <location filename="../../model/call/CallModel.cpp" line="489"/>
+        <location filename="../../model/call/CallModel.cpp" line="491"/>
         <source>call_error_server_timeout_toast</source>
         <extracomment>&quot;Server timeout&quot;</extracomment>
         <translation>Server timeout</translation>
@@ -1593,83 +1593,89 @@
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="79"/>
+        <source>settings_calls_show_mic_speaker_vu_meter</source>
+        <extracomment>&quot;Enable record/playback volume vu meters while in call&quot;</extracomment>
+        <translation>Enable record/playback volume vu meters while in call</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="86"/>
         <source>settings_calls_auto_answer_title</source>
         <extracomment>&quot;Répondre automatiquement aux appels entrants&quot;</extracomment>
         <translation>Automatically answer incoming calls</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="81"/>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="88"/>
         <source>settings_calls_auto_answer_subtitle</source>
         <extracomment>&quot;Les appels entrants seront décrochés automatiquement&quot;</extracomment>
         <translation>Incoming calls will be answered automatically</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="88"/>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="95"/>
         <source>settings_calls_call_view_in_background_title</source>
         <extracomment>&quot;Afficher la vue d&apos;appel en arrière-plan&quot;</extracomment>
         <translation>Keep the call view in background</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="90"/>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="97"/>
         <source>settings_calls_call_view_in_background_subtitle</source>
         <extracomment>&quot;La fenêtre d&apos;appel ne passera pas au premier plan&quot;</extracomment>
         <translation>The call window will not be brought to the foreground</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="97"/>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="104"/>
         <source>settings_calls_hid_title</source>
         <extracomment>&quot;Décroché au casque via USB/HID&quot;</extracomment>
         <translation>Headset call control via USB/HID</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="99"/>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="106"/>
         <source>settings_calls_hid_subtitle</source>
         <extracomment>&quot;Permet de contrôler les appels (décrocher, raccrocher, couper le son) avec les boutons d&apos;un casque USB/HID&quot;</extracomment>
         <translation>Allow call control (answer, hang up, mute) using USB/HID headset buttons</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="105"/>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="112"/>
         <source>settings_call_enable_tones_title</source>
         <extracomment>Tonalités</extracomment>
         <translation>Tones</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="107"/>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="114"/>
         <source>settings_call_enable_tones_subtitle</source>
         <extracomment>Activer les tonalités</extracomment>
         <translation>Enable tones</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="114"/>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="121"/>
         <source>settings_calls_enable_video_title</source>
         <extracomment>&quot;Autoriser la vidéo&quot;</extracomment>
         <translation>Enable video</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="124"/>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="131"/>
         <source>settings_calls_command_line_title</source>
         <extracomment>Command line</extracomment>
         <translation>Command Line to run upon incoming call</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="125"/>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="132"/>
         <source>settings_calls_command_line_title_place_holder</source>
         <translation>command &quot;https://example.com/?phone=$1&amp;displayName=$2&quot;</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="133"/>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="140"/>
         <source>settings_calls_change_ringtone_title</source>
         <extracomment>&quot;Change ringtone&quot;</extracomment>
         <translation>Change ringtone</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="141"/>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="148"/>
         <source>settings_calls_current_ringtone_filename</source>
         <extracomment>Current ringtone :</extracomment>
         <translation>Current ringtone :</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="166"/>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="173"/>
         <source>choose_ringtone_file_accessible_name</source>
         <extracomment>Choose ringtone file</extracomment>
         <translation>Choose ringtone file</translation>
@@ -1897,8 +1903,8 @@
         <translation>New call</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1776"/>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1777"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1868"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1869"/>
         <source>call_action_show_dialer</source>
         <translation>Dialer</translation>
     </message>
@@ -1921,7 +1927,7 @@
     </message>
     <message>
         <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="985"/>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="2051"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="2144"/>
         <source>call_action_go_to_settings</source>
         <extracomment>&quot;Paramètres&quot;</extracomment>
         <translation>Settings</translation>
@@ -2088,110 +2094,132 @@
         <translation>Enable video</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1746"/>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1749"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1787"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1790"/>
         <source>call_activate_microphone</source>
         <extracomment>&quot;Activer le micro&quot;</extracomment>
         <translation>Activate microphone</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1748"/>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1749"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1789"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1790"/>
         <source>call_deactivate_microphone</source>
         <extracomment>&quot;Désactiver le micro&quot;</extracomment>
         <translation>Mute microphone</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1765"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1807"/>
         <source>call_microphone_muted_announcement</source>
+        <extracomment>Microphone muted</extracomment>
         <translation>Microphone muted</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1766"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1809"/>
         <source>call_microphone_unmuted_announcement</source>
+        <extracomment>Microphone unmuted</extracomment>
         <translation>Microphone unmuted</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1798"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1848"/>
+        <source>call_speaker_muted_announcement</source>
+        <extracomment>Speaker muted</extracomment>
+        <translation>Speaker muted</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1850"/>
+        <source>call_speaker_unmuted_announcement</source>
+        <extracomment>Speaker unmuted</extracomment>
+        <translation>Speaker unmuted</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1891"/>
         <source>dtmf_pad_key_failed_announcement</source>
         <translation>%1 not transmitted</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1813"/>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1814"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1906"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1907"/>
         <source>call_share_screen_hint</source>
         <extracomment>Partager l&apos;écran…</extracomment>
         <translation>Share screen…</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1836"/>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1837"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1929"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1930"/>
         <source>call_open_chat_hint</source>
         <extracomment>Open chat…</extracomment>
         <translation>Open conversation…</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1868"/>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1869"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1961"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1962"/>
         <source>call_rise_hand_hint</source>
         <extracomment>&quot;Lever la main&quot;</extracomment>
         <translation>Rise hand</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1882"/>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1883"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1975"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1976"/>
         <source>call_send_reaction_hint</source>
         <extracomment>&quot;Envoyer une réaction&quot;</extracomment>
         <translation>Send reaction</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1894"/>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1895"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1987"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1988"/>
         <source>call_manage_participants_hint</source>
         <extracomment>&quot;Gérer les participants&quot;</extracomment>
         <translation>Manage participants</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1917"/>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1918"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="2010"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="2011"/>
         <source>call_more_options_hint</source>
         <extracomment>&quot;Plus d&apos;options…&quot;</extracomment>
         <translation>More options…</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1949"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="2042"/>
         <source>call_action_change_conference_layout</source>
         <extracomment>&quot;Modifier la disposition&quot;</extracomment>
         <translation>Change layout</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1963"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="2056"/>
         <source>call_action_full_screen</source>
         <extracomment>&quot;Mode Plein écran&quot;</extracomment>
         <translation>Full screen mode</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="2001"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="2094"/>
         <source>call_action_stop_recording</source>
         <extracomment>&quot;Terminer l&apos;enregistrement&quot;</extracomment>
         <translation>End recording</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="2003"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="2096"/>
         <source>call_action_record</source>
         <extracomment>&quot;Enregistrer l&apos;appel&quot;</extracomment>
         <translation>Record call</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="2031"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1828"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1831"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="2124"/>
         <source>call_activate_speaker_hint</source>
-        <extracomment>&quot;Activer le son&quot;</extracomment>
+        <extracomment>&quot;Activer le micro&quot;
+----------
+&quot;Activer le son&quot;</extracomment>
         <translation>Activate speaker</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="2033"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1830"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1831"/>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="2126"/>
         <source>call_deactivate_speaker_hint</source>
-        <extracomment>&quot;Désactiver le son&quot;</extracomment>
+        <extracomment>&quot;Désactiver le micro&quot;
+----------
+&quot;Désactiver le son&quot;</extracomment>
         <translation>Mute speaker</translation>
     </message>
 </context>
@@ -6503,7 +6531,7 @@ Expiration : %1</translation>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="199"/>
         <source>back_previous_menu_accessible_name</source>
         <extracomment>Back to previous menu</extracomment>
-        <translation type="unfinished">Back to previous menu</translation>
+        <translation>Back to previous menu</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="245"/>
@@ -6515,7 +6543,7 @@ Expiration : %1</translation>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="260"/>
         <source>record_delete_confirmation_message</source>
         <extracomment>&quot;Supprimer cet enregistrement ?&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Delete this recording ?</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="272"/>
@@ -7238,7 +7266,7 @@ To enable them in a commercial project, please contact us.</translation>
 <context>
     <name>SettingsCore</name>
     <message>
-        <location filename="../../core/setting/SettingsCore.cpp" line="501"/>
+        <location filename="../../core/setting/SettingsCore.cpp" line="503"/>
         <source>info_popup_error_title</source>
         <translation>Error</translation>
     </message>
