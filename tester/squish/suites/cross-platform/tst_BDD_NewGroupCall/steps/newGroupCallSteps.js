@@ -8,8 +8,8 @@ import * as L from "squishlib.js";
 import {tr} from "translate.js";
 import {WelcomePage} from "welcomePage.js";
 
-Given("Linphone is showing the new group call form", function() {
-    App.launch();
+Given("Linphone is showing the new group call form", function(context) {
+    App.launchInstance("set-disable-info-popup-autoclose");
     WelcomePage.skipIfPresent();
     CallPage.open();
     if (!CallPage.newCallFormVisible(2000) && !CallPage.newGroupCallFormVisible(2000)) {
@@ -20,19 +20,20 @@ Given("Linphone is showing the new group call form", function() {
     test.verify(CallPage.newGroupCallFormVisible(), "New group call form is displayed");
 });
 
-When("the user starts a group call without a group name", function() {
+When("the user starts a group call without a group name", function(context) {
     var mainWindow = App.window(3000);
-    mainWindow.enableInfoPopupAutoClose = false;
     L.clickNamed("groupCallButton", 100);
+
+    context.userData = {};
+    context.userData.noNamePopupfound = waitFor(function() {
+        var popupDescription = L.waitForNamed("infoPopupDescription", 2000);
+        test.log("popup description is " + popupDescription.text);
+        return (popupDescription.text == tr("CallPage", "group_call_error_must_have_name"));
+    }, 5000);
 });
 
 Then("the user is informed that a name must be given to the group", function(context) {
-    var popupDescription = L.waitForNamed("infoPopupDescription", 3000);
-    test.log("popup description is " + popupDescription.text);
-    test.verify(popupDescription.text == tr("CallPage", "group_call_error_must_have_name"),
-                "Missing group name popup is displayed");
-    var mainWindow = App.window(10000);
-    mainWindow.enableInfoPopupAutoClose = true;
+    test.verify(context.userData.noNamePopupfound, "No participant popup has been displayed");
 });
 
 Step("the call is not launched", function(context) {
@@ -45,16 +46,21 @@ When("the user starts a group call without participants", function(context) {
     if (!groupName) {
         test.fatal("Group name field has not been found");
     } else {
-        groupName.text = "Group call";
+        L.fill(groupName, "Group call");
         var mainWindow = App.window(10000);
-        mainWindow.enableInfoPopupAutoClose = false;
         L.clickNamed("groupCallButton");
+        context.userData.noParticipantPopupFound = waitFor(function() {
+            var popupDescription = L.waitForNamed("infoPopupDescription", 5000);
+            var popupText = popupDescription.text;
+            test.log("popup description is " + popupText);
+            return (popupText == tr("CallPage", "group_call_error_no_participant"));
+        }, 5000);
     }
 });
 
 Then("the user is informed that at least one participant must be added to the group",
      function(context) {
-         var popupDescriptions = L.shownWithName("infoPopupDescription", 3000);
+         var popupDescriptions = L.shownWithName("infoPopupDescription", 1000);
          var found = false;
          for (var i = 0; i < popupDescriptions.length; ++i) {
              if (popupDescriptions[i].text == tr("CallPage", "group_call_error_no_participant")) {
@@ -65,7 +71,6 @@ Then("the user is informed that at least one participant must be added to the gr
          test.log("popup description found " + found);
          test.verify(found, "No participant popup is displayed");
          var mainWindow = App.window(10000);
-         mainWindow.enableInfoPopupAutoClose = true;
      });
 
 When("the user enter a filter in the contact list", function(context) {
@@ -94,7 +99,7 @@ Given("the user has selected at least one participant", function(context) {
     if (!contactList) {
         test.fatal("contact list not found");
     } else {
-        contactList.clickFirstContact();
+        CallPage.clickFirstContact();
     }
 });
 

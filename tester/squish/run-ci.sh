@@ -89,6 +89,7 @@ for LANG_CODE in $SQUISH_LANGS; do
     python3 tester/squish/tools/seed_setting.py set-hidden-menu --slot B --ui disable_chat_feature=1 --ui disable_meetings_feature=1 --ui hide_settings=1 --ui hide_account_settings=1 --ui disable_call_recordings_feature=1 --ui hide_sip_addresses=1
     python3 tester/squish/tools/seed_setting.py set-hidden-settings --slot B --ui hide_settings=0 --ui disable_call_forward=1 --ui disable_command_line=1
     python3 tester/squish/tools/seed_setting.py set-hidden-broadcast --slot B --ui disable_meetings_feature=0 --ui disable_broadcast_feature=1 --proxy audio_video_conference_factory_uri=sip:conference-factory@conf.example.org
+    python3 tester/squish/tools/seed_setting.py set-disable-info-popup-autoclose --slot B --ui information_popup_autoclose_enabled=0
     "$SQUISH_BIN_PATH/squishserver" --config removeAUT "$APPLICATION_NAME" >/dev/null 2>&1 || true
     "$SQUISH_BIN_PATH/squishserver" --config addAUT "$APPLICATION_NAME" "$AUT_DIR"
     "$SQUISH_BIN_PATH/squishserver" --daemon

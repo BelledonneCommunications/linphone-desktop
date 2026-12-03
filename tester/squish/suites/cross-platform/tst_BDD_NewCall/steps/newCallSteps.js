@@ -10,7 +10,7 @@ import {WelcomePage} from "welcomePage.js";
 Given("the new call page is displayed", function() {
     App.launch();
     WelcomePage.skipIfPresent();
-    MainPage.displayCallPage();
+    CallPage.open();
     L.clickNamed("newCallButton");
     test.verify(CallPage.newCallFormVisible(), "New call form is displayed");
 });
@@ -18,11 +18,9 @@ Given("the new call page is displayed", function() {
 When("the user calls a contact from the list", function(context) {
     var contactList = L.waitForNamed("contactList", 3000);
     test.verify(contactList.count != 0, "Contact list is not empty");
-    contactList.getFirstContactAddress();
-    var addressCalled = contactList.firstContactAddress;
-    // test.log("compare " + contactCalled);
+    var addressCalled = CallPage.getFirstContactAddress();
     test.log("Call address " + addressCalled);
-    contactList.clickFirstContact()
+    CallPage.clickFirstContact()
     context.userData["addressCalled"] = addressCalled;
 });
 

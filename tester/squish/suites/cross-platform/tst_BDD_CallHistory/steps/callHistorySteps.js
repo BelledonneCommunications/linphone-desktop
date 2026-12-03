@@ -13,14 +13,13 @@ Given("the call history is not displayed at the moment", function(scenarioContex
     if (!test.verify(MainPage.isVisible(3000), "Linphone is on main page")) {
         test.fatal("App must be on main page to start test, abort.");
     }
-    if (CallPage.isVisible()) {
-        MainPage.displayContactPage();
-        test.verify(ContactsPage.isVisible(30000), "Linphone is on contact page");
+    if (!CallPage.isVisible()) {
+        CallPage.open();
+        test.verify(CallPage.isVisible(30000), "Linphone is on call page");
     }
 });
 
-Step("the user navigates to the call history page",
-     function(context) { MainPage.displayCallPage(); });
+Step("the user navigates to the call history page", function(context) { CallPage.open(); });
 
 Then("the call history is displayed", function(context) {
     var callHistoryDisplayed =

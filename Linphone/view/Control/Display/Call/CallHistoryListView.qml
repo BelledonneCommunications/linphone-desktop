@@ -42,7 +42,7 @@ ListView {
     function isFilteredByAddress(address) {
         callHistoryFilteredByAddress = true
         for (var i = 0; i < count; ++i) {
-            if (!itemAtIndex(i).address.contains(address)) {
+            if (!itemAtIndex(i).address.includes(address)) {
                 callHistoryFilteredByAddress = false
                 break
             }

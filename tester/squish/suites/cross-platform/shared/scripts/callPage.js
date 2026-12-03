@@ -15,21 +15,13 @@ function tx(o) {
         return "";
     }
 }
-function ph(o) {
-    try {
-        return o.placeholderText ? String(o.placeholderText) : "";
-    } catch (e) {
-        return "";
-    }
-}
-
-function describe(o) {
-    var p = object.properties(o);
-    return "type=" + p["type"] + " objectName=" + p["objectName"] + " id=" + p["id"];
-}
 
 export var CallPage = {
     isVisible : function(t) { return L.waitForNamed("callPage", t);},
+    open : function() {
+        L.clickLabel(tr("MainLayout", "bottom_navigation_contacts_label"), 15000);
+        snooze(1.5);
+    },
     callHistoryVisible : function(t) { return L.waitForNamed("historyListItem", t);},
     newCallFormVisible : function(t) { return L.waitForNamed("newCallItem", t);},
     newGroupCallFormVisible : function(t) { return L.waitForNamed("groupCallItem", t);},
@@ -53,11 +45,21 @@ export var CallPage = {
     },
     callHistoryFilteredWith : function(address, t) {
         var history = L.waitForNamed("historyListView", t);
-        history.isFilteredByAddress(address);
-        var filtered = history.callHistoryFilteredByAddress;
-        test.log("history filtered by address " + address + " ? ");
-        test.log(filtered);
-        return filtered;
+        var rows = [];
+        waitFor(function() {
+            rows = L.findAllIn(
+                history, function(o) { return o.objectName == "callHistoryEntry" && o.visible; });
+            return rows.length > 0;
+        }, 10000);
+        for (var i = 0; i < rows.count; ++i) {
+            if (!rows[i].addressFromFilter.includes(address)) {
+                test.log("not filtered with address " + address);
+                return false
+            }
+        }
+
+        test.log("filtered with address " + address);
+        return true;
     },
     selectHistoryLine : function(index, t) {
         var history = L.waitForNamed("historyListView", t);
@@ -91,27 +93,62 @@ export var CallPage = {
     emptyNewCallListFilter : function() { L.clickNamed("newCallSearchBarClearTextButton");},
     newCallListIsFilteredWith : function(address) {
         var contactList = L.waitForNamed("contactList", 3000);
-        contactList.isFilteredByAddress(address)
-        var filtered = contactList.contactListFilteredByAddress;
-        test.log("resultat bis " + filtered);
-        return filtered;
+
+        var rows = [];
+        waitFor(function() {
+            rows = L.findAllIn(
+                contactList, function(o) { return o.objectName == "contactRowItem" && o.visible; });
+            return rows.length > 0;
+        }, 10000);
+
+        test.log("search " + address + " in " + rows.length + " rows");
+        for (var i = 0; i < rows.length; ++i) {
+            var item = rows[i];
+            test.log("row " + i + " is " + item.objectName + " | " + className(item));
+            test.log(item.addressFromFilter);
+            if (!item.addressFromFilter.contains(address)) {
+                test.log("not filtered with address " + address);
+                return false
+            }
+        }
+
+        test.log("filtered with address " + address);
+        return true;
+    },
+    getFirstContactRow : function() {
+        var contactList = L.waitForNamed("contactList", 3000);
+
+        var rows = [];
+        waitFor(function() {
+            rows = L.findAllIn(
+                contactList, function(o) { return o.objectName == "contactRowItem" && o.visible; });
+            return rows.length > 0;
+        }, 10000);
+
+        test.log("contact rows found = " + rows.length);
+        if (rows.length == 0)
+            return null;
+
+        return rows[0];
     },
     getFirstContactAddress : function() {
-        var contactList = L.waitForNamed("contactList", 3000);
-        var props = object.properties(contactList);
-        test.log("showFavorites=" + props["showFavorites"] + " testInt=" + props["testInt"] +
-                 " firstContactAddress=" + props["firstContactAddress"]);
-        test.verify(contactList != null && contactList.count > 0);
-        test.log("firstContactAddress" + contactList.firstContactAddress);
-        contactList.getFirstContactAddress();
-        return addr;
+        var firstRow = CallPage.getFirstContactRow();
+        if (!firstRow) {
+            test.fatal("First contact row not found");
+        }
+
+        var contactAddress = firstRow.addressFromFilter;
+        if (!contactAddress) {
+            test.log("NO ADDRESS, check default one")
+            contactAddress = firstRow.searchResultItem.core.defaultAddress;
+        }
+
+        test.verify(contactAddress, "Address of first contact row is not empty");
+        return String(contactAddress);
     },
     clickFirstContact : function() {
-        var contactList = L.waitForNamed("contactList", 3000);
-        test.verify(contactList.count != 0, "Contact list is not empty");
-        test.log("contact list count " + contactList.count);
-        var firstContact = contactList.getFirstContact();
-        firstContact.clicked(undefined);
+        var row = CallPage.getFirstContactRow();
+        mouseClick(row);
     },
     callAddress : function(address) {
         var row = L.waitFor(function(o) {

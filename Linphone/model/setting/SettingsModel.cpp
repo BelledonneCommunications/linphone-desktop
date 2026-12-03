@@ -1106,6 +1106,7 @@ void SettingsModel::setDownloadFolder(const QString &downloadFolder) {
 void SettingsModel::notifyConfigReady(){
 	DEFINE_NOTIFY_CONFIG_READY(disableChatFeature, DisableChatFeature)
 	DEFINE_NOTIFY_CONFIG_READY(hideNotificationCounter, HideNotificationCounter)
+	DEFINE_NOTIFY_CONFIG_READY(informationPopupAutoCloseEnabled, InformationPopupAutoCloseEnabled)
 	emit disableMeetingsFeatureChanged();
 	DEFINE_NOTIFY_CONFIG_READY(hideSettings,HideSettings)
 	DEFINE_NOTIFY_CONFIG_READY(hideAccountSettings, HideAccountSettings)
@@ -1138,6 +1139,7 @@ void SettingsModel::notifyConfigReady(){
 
 DEFINE_GETSET_CONFIG(SettingsModel, bool, Bool, disableChatFeature, DisableChatFeature, "disable_chat_feature", false)
 DEFINE_GETSET_CONFIG(SettingsModel, bool, Bool, hideNotificationCounter, HideNotificationCounter, "hide_systray_notification_counter", false)
+DEFINE_GETSET_CONFIG(SettingsModel, bool, Bool, informationPopupAutoCloseEnabled, InformationPopupAutoCloseEnabled, "information_popup_autoclose_enabled", true)
 DEFINE_GETSET_CONFIG(SettingsModel, bool, Bool, forceLocalConference, ForceLocalConference, "force_local_conference", false)
 DEFINE_GETSET_CONFIG(SettingsModel,
 						bool,

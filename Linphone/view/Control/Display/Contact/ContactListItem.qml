@@ -12,6 +12,7 @@ import "qrc:/qt/qml/Linphone/view/Control/Tool/Helper/utils.js" as Utils
 
 FocusScope {
     id: mainItem
+    objectName: "contactRowItem"
     Accessible.ignored: true
     Component.onCompleted: Qt.callLater(() => mainItem.Accessible.ignored = true)
     implicitHeight: visible ? Utils.getSizeWithScreenRatio(56) : 0
@@ -64,6 +65,27 @@ FocusScope {
     }
 
     MouseArea {
+        id: contactArea
+        objectName: "contactRow"
+        Accessible.onPressAction: contactArea.clicked(undefined)
+        enabled: mainItem.selectionEnabled
+        Accessible.role: Accessible.ListItem
+        Accessible.focusable: true
+        Accessible.name: mainItem.displayName
+        Accessible.selectable: true
+        Accessible.selected: mainItem.isSelected
+        Accessible.checkable: mainItem.multiSelectionEnabled
+        Accessible.checked: mainItem.multiSelectionEnabled && mainItem.selectedContacts.indexOf(mainItem.addressFromFilter) != -1
+        anchors.fill: parent
+        //height: mainItem.height
+        hoverEnabled: true
+        acceptedButtons: Qt.AllButtons
+        focus: !actionButtons.visible
+        activeFocusOnTab: mainItem.tabStop
+        property bool keyboardFocus: FocusHelper.keyboardFocus
+        onContainsMouseChanged: {
+            mainItem.containsMouseChanged(containsMouse)
+        }
         Text {
             id: initialText
             anchors.left: parent.left
@@ -116,6 +138,8 @@ FocusScope {
                     maximumLineCount: 1
                 }
                 Text {
+                    id: addressText
+                    objectName: "contactRowAddress"
                     Layout.topMargin: Utils.getSizeWithScreenRatio(2)
                     Layout.fillWidth: true
                     Layout.preferredHeight: visible ? implicitHeight: 0
@@ -292,28 +316,6 @@ FocusScope {
                     }
                 }
             }
-        }
-
-        id: contactArea
-        objectName: "contactRow"
-        Accessible.onPressAction: contactArea.clicked(undefined)
-        enabled: mainItem.selectionEnabled
-        Accessible.role: Accessible.ListItem
-        Accessible.focusable: true
-        Accessible.name: mainItem.displayName
-        Accessible.selectable: true
-        Accessible.selected: mainItem.isSelected
-        Accessible.checkable: mainItem.multiSelectionEnabled
-        Accessible.checked: mainItem.multiSelectionEnabled && mainItem.selectedContacts.indexOf(mainItem.addressFromFilter) != -1
-        anchors.fill: parent
-        //height: mainItem.height
-        hoverEnabled: true
-        acceptedButtons: Qt.AllButtons
-        focus: !actionButtons.visible
-        activeFocusOnTab: mainItem.tabStop
-        property bool keyboardFocus: FocusHelper.keyboardFocus
-        onContainsMouseChanged: {
-            mainItem.containsMouseChanged(containsMouse)
         }
         Rectangle {
             anchors.fill: contactArea

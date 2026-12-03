@@ -30,7 +30,7 @@ function nameOf(element) {
     }
 }
 
-function findAllIn(root, matches) {
+export function findAllIn(root, matches) {
     var found = [];
     function visit(element) {
         try {
@@ -93,7 +93,7 @@ function showingText(text) {
 }
 
 function looksLikeButton(element) {
-    return /BigButton|SmallButton|Button_QMLTYPE/.test(classOf(element));
+    return /BigButton|SmallButton|Button_QMLTYPE|AbstractButton_QMLTYPE/.test(classOf(element));
 }
 
 function enclosingButton(element) {

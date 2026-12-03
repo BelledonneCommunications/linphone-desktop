@@ -4,13 +4,9 @@ import {Utils} from "utils.js";
 import {WelcomePage} from "welcomePage.js";
 
 function ensureWelcomePageDisplay() {
-    var appContext = applicationContext("linphone");
     if (!WelcomePage.isVisible(10000)) {
-        mainWin = waitForObject("mainWindow", 10000);
-        mainWin.ensureFirstLaunch();
-        appContext.detach();
         snooze(2);
-        App.launch();
+        App.launchInstance("");
     }
 }
 

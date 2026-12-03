@@ -36,10 +36,6 @@ AbstractWindow {
 	// 	color: DefaultStyle.grey_100
 	// }
 
-	function ensureFirstLaunch() {
-		SettingsCpp.setFirstLaunch(true)
-	}
-
 	function openMainPage(connectionSucceed){
 		if (!mainStackViewLoader.item || !mainStackViewLoader.item.currentItem || mainStackViewLoader.item.currentItem.objectName !== "mainPage") mainStackViewLoader.item.replace(mainPage, StackView.Immediate)
         //: "Connexion réussie"

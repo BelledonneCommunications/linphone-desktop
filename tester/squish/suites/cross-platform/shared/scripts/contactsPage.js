@@ -125,6 +125,26 @@ export var ContactsPage = {
         L.clickLabel(tr("MainLayout", "bottom_navigation_contacts_label"), 15000);
         snooze(1.5);
     },
+    getFirstContactRow : function() {
+        var contactList = L.waitForNamed("contactList", 3000);
+
+        var rows = [];
+        waitFor(function() {
+            rows = L.findAllIn(
+                contactList, function(o) { return o.objectName == "contactRowItem" && o.visible; });
+            return rows.length > 0;
+        }, 10000);
+
+        test.log("contact rows found = " + rows.length);
+        if (rows.length == 0)
+            return null;
+
+        return rows[0];
+    },
+    clickFirstContact : function() {
+        var row = ContactsPage.getFirstContactRow();
+        mouseClick(row);
+    },
     openCreationPage : function() { L.clickNamed("createContactButton", 3000);},
     creationPageVisible : function() {
         var title = L.waitForNamed("titleText", 2000);
