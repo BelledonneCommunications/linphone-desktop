@@ -71,8 +71,13 @@ ChatMessageContentCore::ChatMessageContentCore(const std::shared_ptr<linphone::C
 			                    : nullptr;
 			setRichFormatText(ToolModel::encodeTextToQmlRichFormat(mUtf8Text, mSearchedTextPart, {}, chatroom));
 		});
-		mWasDownloaded = !mFilePath.isEmpty() && QFileInfo(mFilePath).isFile();
-		mThumbnail = mFilePath.isEmpty()
+		mMsgState = chatMessageModel ? LinphoneEnums::fromLinphone(chatMessageModel->getState())
+		                             : LinphoneEnums::ChatMessageState::StateIdle;
+		bool isOutgoing =
+		    chatMessageModel && chatMessageModel->getMonitor() && chatMessageModel->getMonitor()->isOutgoing();
+		bool isDownloading = !isOutgoing && mMsgState == LinphoneEnums::ChatMessageState::StateFileTransferInProgress;
+		mWasDownloaded = !isDownloading && !mIsFileTransfer && !mFilePath.isEmpty() && QFileInfo(mFilePath).isFile();
+		mThumbnail = (mFilePath.isEmpty() || isDownloading)
 		                 ? QUrl()
 		                 : QUrl(QString("image://%1/%2").arg(ThumbnailProvider::ProviderId).arg(mFilePath));
 		mChatMessageContentModel = Utils::makeQObject_ptr<ChatMessageContentModel>(content, chatMessageModel);
@@ -153,7 +158,7 @@ void ChatMessageContentCore::setSelf(QSharedPointer<ChatMessageContentCore> me) 
 	mChatMessageContentModelConnection->makeConnectToModel(
 	    &ChatMessageContentModel::messageStateChanged, [this](linphone::ChatMessage::State state) {
 		    mChatMessageContentModelConnection->invokeToCore(
-		        [this, msgState = LinphoneEnums::fromLinphone(state)] { emit msgStateChanged(msgState); });
+		        [this, msgState = LinphoneEnums::fromLinphone(state)] { setMsgState(msgState); });
 	    });
 
 	// Sync state from SDK in case the file was already downloaded before we registered as listener
@@ -277,6 +282,22 @@ void ChatMessageContentCore::setWasDownloaded(bool wasDownloaded) {
 		mWasDownloaded = wasDownloaded;
 		emit wasDownloadedChanged(wasDownloaded);
 	}
+}
+
+LinphoneEnums::ChatMessageState ChatMessageContentCore::getMsgState() const {
+	return mMsgState;
+}
+
+void ChatMessageContentCore::setMsgState(LinphoneEnums::ChatMessageState state) {
+	if (mMsgState != state) {
+		mMsgState = state;
+		emit msgStateChanged(state);
+	}
+}
+
+bool ChatMessageContentCore::isTransferring() const {
+	return mMsgState == LinphoneEnums::ChatMessageState::StateFileTransferInProgress ||
+	       mMsgState == LinphoneEnums::ChatMessageState::StateInProgress;
 }
 
 void ChatMessageContentCore::setRichFormatText(const QString &richFormatText) {

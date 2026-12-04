@@ -85,7 +85,7 @@ ColumnLayout {
 	ImageFileView {
 		id: singleImageFile
 		cache: false
-		visible: mainItem.filescontentProxy.count === 1 && source !== "" && UtilsCpp.isImage(contentGui.core.filePath)
+		visible: mainItem.filescontentProxy.count === 1 && contentGui && contentGui.core.wasDownloaded && source !== "" && UtilsCpp.isImage(contentGui.core.filePath)
 		contentGui: mainItem.filescontentProxy.count === 1
 			? mainItem.filescontentProxy.getChatMessageContentAtIndex(0)
 			: null
@@ -95,7 +95,7 @@ ColumnLayout {
 	}
 	AnimatedImageFileView {
 		id: singleAnimatedImageFile
-		visible: mainItem.filescontentProxy.count === 1 && source !== "" && UtilsCpp.isAnimatedImage(contentGui.core.filePath)
+		visible: mainItem.filescontentProxy.count === 1 && contentGui && contentGui.core.wasDownloaded && source !== "" && UtilsCpp.isAnimatedImage(contentGui.core.filePath)
 		contentGui: mainItem.filescontentProxy.count === 1
 			? mainItem.filescontentProxy.getChatMessageContentAtIndex(0)
 			: null
@@ -122,7 +122,7 @@ ColumnLayout {
 	}
 	VideoFileView {
 		id: singleVideoFile
-		visible: mainItem.filescontentProxy.count === 1 && UtilsCpp.isVideo(contentGui.core.filePath)
+		visible: mainItem.filescontentProxy.count === 1 && contentGui && contentGui.core.wasDownloaded && UtilsCpp.isVideo(contentGui.core.filePath)
 		contentGui: mainItem.filescontentProxy.count === 1
 			? mainItem.filescontentProxy.getChatMessageContentAtIndex(0)
 			: null

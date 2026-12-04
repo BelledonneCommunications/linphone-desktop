@@ -186,6 +186,7 @@ signals:
 	void ephemeralDurationChanged(int duration);
 	void isRetractedChanged();
 	void edited();
+	void contentListChanged();
 
 	void lDelete();
 	void deleted();
@@ -197,6 +198,8 @@ signals:
 	void lSend(bool firstTime = true);
 
 private:
+	void refreshContents(const std::shared_ptr<linphone::ChatMessage> &message);
+
 	DECLARE_ABSTRACT_OBJECT
 	QString mText;
 	QString mUtf8Text;

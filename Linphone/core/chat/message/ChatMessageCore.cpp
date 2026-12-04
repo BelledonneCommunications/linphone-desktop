@@ -317,21 +317,23 @@ void ChatMessageCore::setSelf(QSharedPointer<ChatMessageCore> me) {
 			    setMessageState(msgState);
 			    setTimestamp(timestamp);
 		    });
+		    if (state == linphone::ChatMessage::State::FileTransferDone && !message->isOutgoing()) {
+			    refreshContents(message);
+		    }
 	    });
 	mChatMessageModelConnection->makeConnectToModel(
 	    &ChatMessageModel::fileTransferProgressIndication,
 	    [this](const std::shared_ptr<linphone::ChatMessage> &message, const std::shared_ptr<linphone::Content> &content,
 	           size_t offset, size_t total) {
 		    try {
-			    mChatMessageModelConnection->invokeToCore([this, content, offset, total] {
-				    auto it =
-				        std::find_if(mChatMessageContentList.begin(), mChatMessageContentList.end(),
-				                     [content](QSharedPointer<ChatMessageContentCore> item) {
-					                     return item->getContentModel()->getContent()->getName() == content->getName();
-				                     });
+			    QString contentName = content ? Utils::coreStringToAppString(content->getName()) : QString();
+			    mChatMessageModelConnection->invokeToCore([this, contentName, offset, total] {
+				    auto it = std::find_if(mChatMessageContentList.begin(), mChatMessageContentList.end(),
+				                           [contentName](QSharedPointer<ChatMessageContentCore> item) {
+					                           return item->getName() == contentName;
+				                           });
 				    if (it != mChatMessageContentList.end()) {
-					    auto contentCore =
-					        mChatMessageContentList.at(std::distance(mChatMessageContentList.begin(), it));
+					    auto contentCore = *it;
 					    assert(contentCore);
 					    contentCore->setFileOffset(offset);
 				    }
@@ -343,22 +345,13 @@ void ChatMessageCore::setSelf(QSharedPointer<ChatMessageCore> me) {
 		    }
 	    });
 
-	mChatMessageModelConnection->makeConnectToModel(
-	    &ChatMessageModel::fileTransferTerminated, [this](const std::shared_ptr<linphone::ChatMessage> &message,
-	                                                      const std::shared_ptr<linphone::Content> &content) {
-		    mChatMessageModelConnection->invokeToCore([this, content] {
-			    auto it =
-			        std::find_if(mChatMessageContentList.begin(), mChatMessageContentList.end(),
-			                     [content](QSharedPointer<ChatMessageContentCore> item) {
-				                     return item->getContentModel()->getContent()->getName() == content->getName();
-			                     });
-			    if (it != mChatMessageContentList.end()) {
-				    auto contentCore = mChatMessageContentList.at(std::distance(mChatMessageContentList.begin(), it));
-				    assert(contentCore);
-				    contentCore->setWasDownloaded(true);
-			    }
-		    });
-	    });
+	mChatMessageModelConnection->makeConnectToModel(&ChatMessageModel::fileTransferTerminated,
+	                                                [this](const std::shared_ptr<linphone::ChatMessage> &message,
+	                                                       const std::shared_ptr<linphone::Content> &content) {
+		                                                if (message && !message->isOutgoing()) {
+			                                                refreshContents(message);
+		                                                }
+	                                                });
 	mChatMessageModelConnection->makeConnectToModel(
 	    &ChatMessageModel::fileTransferRecv,
 	    [this](const std::shared_ptr<linphone::ChatMessage> &message, const std::shared_ptr<linphone::Content> &content,
@@ -402,6 +395,24 @@ void ChatMessageCore::setSelf(QSharedPointer<ChatMessageCore> me) {
 			                                                emit edited();
 		                                                });
 	                                                });
+}
+
+void ChatMessageCore::refreshContents(const std::shared_ptr<linphone::ChatMessage> &message) {
+	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
+	QList<QSharedPointer<ChatMessageContentCore>> newContents;
+	QSharedPointer<ChatMessageContentCore> voiceContent;
+	for (auto &c : message->getContents()) {
+		auto contentCore = ChatMessageContentCore::create(c, mChatMessageModel);
+		newContents.push_back(contentCore);
+		if (c->isVoiceRecording()) {
+			voiceContent = contentCore;
+		}
+	}
+	mChatMessageModelConnection->invokeToCore([this, newContents, voiceContent] {
+		mChatMessageContentList = newContents;
+		if (voiceContent) mVoiceRecordingContent = voiceContent;
+		emit contentListChanged();
+	});
 }
 
 QList<ImdnStatus> ChatMessageCore::computeDeliveryStatus(const std::shared_ptr<linphone::ChatMessage> &message) {
