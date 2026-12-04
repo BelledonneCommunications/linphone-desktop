@@ -60,10 +60,11 @@ QSharedPointer<ChatMessageCore> ChatMessageContentList::getChatMessageCore() con
 
 void ChatMessageContentList::setChatMessageCore(QSharedPointer<ChatMessageCore> core) {
 	if (mChatMessageCore != core) {
-		// if (mChatMessageCore) disconnect(mChatMessageCore.get(), &ChatCore::, this, nullptr);
+		if (mChatMessageCore) disconnect(mChatMessageCore.get(), &ChatMessageCore::contentListChanged, this, nullptr);
 		mChatMessageCore = core;
-		// if (mChatMessageCore)
-		// connect(mChatMessageCore.get(), &ChatCore::messageListChanged, this, &ChatMessageContentList::lUpdate);
+		if (mChatMessageCore)
+			connect(mChatMessageCore.get(), &ChatMessageCore::contentListChanged, this,
+			        &ChatMessageContentList::lUpdate);
 		emit chatMessageChanged();
 		lUpdate();
 	}

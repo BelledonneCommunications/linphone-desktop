@@ -18,9 +18,9 @@ Item {
 	property string filePath: contentGui && contentGui.core.filePath
 	property bool wasDownloaded: contentGui && contentGui.core.wasDownloaded
 	property bool isAnimatedImage : contentGui && contentGui.core.wasDownloaded && UtilsCpp.isAnimatedImage(filePath)
-	property bool haveThumbnail: contentGui && UtilsCpp.canHaveThumbnail(filePath) && UtilsCpp.fileExists(filePath)
+	property bool haveThumbnail: contentGui && contentGui.core.wasDownloaded && UtilsCpp.canHaveThumbnail(filePath) && UtilsCpp.fileExists(filePath)
 	property int fileSize: contentGui ? contentGui.core.fileSize : 0
-	property bool isTransferring
+	property bool isTransferring: contentGui ? contentGui.core.isTransferring : false
 	property bool isVideo: UtilsCpp.isVideo(filePath)
 	property bool isImage: UtilsCpp.isImage(filePath)
 	property bool isPdf: UtilsCpp.isPdf(filePath)
@@ -38,15 +38,6 @@ Item {
 					: AppIcons.file
 		: ''
 	property var thumbnailFillMode: Image.PreserveAspectCrop
-	
-	Connections {
-		enabled: contentGui
-		target: contentGui ? contentGui.core : null
-		function onMsgStateChanged(state) {
-			mainItem.isTransferring = state === LinphoneEnums.ChatMessageState.StateFileTransferInProgress 
-			|| state === LinphoneEnums.ChatMessageState.StateInProgress
-		}
-	}
 
 	// property bool isHovering: thumbnailProvider.state == 'hovered'
 	property bool isOutgoing: false
@@ -212,7 +203,7 @@ Item {
 					anchors.centerIn: parent
 					to: 100
 					value: mainItem.contentGui ? (mainItem.fileSize>0 ? Math.floor(100 * mainItem.contentGui.core.fileOffset / mainItem.fileSize) : 0) : to
-					visible: mainItem.isTransferring && value != 0
+					visible: mainItem.isTransferring
 					/* Change format? Current is %
 					text: if(mainRow.contentGui){
 								var mainItem.fileSize = Utils.formatSize(mainRow.contentGui.core.mainItem.fileSize)

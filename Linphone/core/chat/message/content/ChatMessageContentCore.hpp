@@ -53,6 +53,8 @@ class ChatMessageContentCore : public QObject, public AbstractObject {
 	Q_PROPERTY(bool isVoiceRecording READ isVoiceRecording CONSTANT)
 	Q_PROPERTY(int fileDuration READ getFileDuration CONSTANT)
 	Q_PROPERTY(quint64 fileSize READ getFileSize CONSTANT)
+	Q_PROPERTY(LinphoneEnums::ChatMessageState msgState READ getMsgState WRITE setMsgState NOTIFY msgStateChanged)
+	Q_PROPERTY(bool isTransferring READ isTransferring NOTIFY msgStateChanged)
 
 public:
 	static QSharedPointer<ChatMessageContentCore> create(const std::shared_ptr<linphone::Content> &content,
@@ -90,6 +92,10 @@ public:
 
 	bool wasDownloaded() const;
 	void setWasDownloaded(bool downloaded);
+
+	LinphoneEnums::ChatMessageState getMsgState() const;
+	void setMsgState(LinphoneEnums::ChatMessageState state);
+	bool isTransferring() const;
 
 	void setRichFormatText(const QString &richFormatText);
 	Q_INVOKABLE void setSearchedTextPart(const QString &searchedTextPart);
@@ -137,6 +143,7 @@ private:
 	quint64 mFileSize;
 	quint64 mFileOffset;
 	bool mWasDownloaded;
+	LinphoneEnums::ChatMessageState mMsgState = LinphoneEnums::ChatMessageState::StateIdle;
 	QSharedPointer<ConferenceInfoCore> mConferenceInfo = nullptr;
 
 	std::shared_ptr<ChatMessageContentModel> mChatMessageContentModel;

@@ -65,8 +65,12 @@ std::shared_ptr<ChatMessageModel> ChatMessageContentModel::getChatMessageModel()
 void ChatMessageContentModel::createThumbnail() {
 	auto path = Utils::coreStringToAppString(mContent->getFilePath());
 	if (!path.isEmpty()) {
-		auto isVideo = Utils::isVideo(path);
-		emit wasDownloadedChanged(mContent, QFileInfo(path).isFile());
+		bool isOutgoing =
+		    mChatMessageModel && mChatMessageModel->getMonitor() && mChatMessageModel->getMonitor()->isOutgoing();
+		bool isDownloading = !isOutgoing && mChatMessageModel &&
+		                     mChatMessageModel->getState() == linphone::ChatMessage::State::FileTransferInProgress;
+		if (isDownloading) return;
+		emit wasDownloadedChanged(mContent, !mContent->isFileTransfer() && QFileInfo(path).isFile());
 		emit thumbnailChanged(QStringLiteral("image://%1/%2").arg(ThumbnailProvider::ProviderId).arg(path));
 		emit filePathChanged(mContent, path);
 	}
