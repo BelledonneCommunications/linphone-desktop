@@ -225,9 +225,12 @@ Flickable {
 
     Connections {
         target: SettingsCpp
-        onLdapConfigChanged: {
+        function onLdapConfigChanged() {
             if (SettingsCpp.syncLdapContacts)
                 magicSearchProxy.forceUpdate()
+        }
+        function onCardDAVAddressBookSynchronized() {
+            magicSearchProxy.forceUpdate()
         }
     }
 
