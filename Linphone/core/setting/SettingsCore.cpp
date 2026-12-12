@@ -765,6 +765,7 @@ void SettingsCore::reset(const SettingsCore &settingsCore) {
 	setRingerDevices(settingsCore.mRingerDevices);
 	setCaptureDevice(settingsCore.mCaptureDevice);
 	setPlaybackDevice(settingsCore.mPlaybackDevice);
+	setRingerDevice(settingsCore.mRingerDevice);
 
 	setConferenceLayouts(settingsCore.mConferenceLayouts);
 	setConferenceLayout(settingsCore.mConferenceLayout);
@@ -1007,7 +1008,7 @@ QVariantList SettingsCore::getRingerDevices() const {
 
 void SettingsCore::setRingerDevices(QVariantList devices) {
 	mRingerDevices = devices;
-	emit captureDevicesChanged(devices);
+	emit ringerDevicesChanged(devices);
 }
 
 QVariantList SettingsCore::getConferenceLayouts() const {

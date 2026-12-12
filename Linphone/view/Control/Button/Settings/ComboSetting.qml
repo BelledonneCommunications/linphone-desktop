@@ -13,24 +13,23 @@ ComboBox {
 	property var propertyOwnerGui
 	property alias entries: mainItem.model
 	oneLine: true
-	currentIndex: Utils.findIndex(model, function (entry) {
-		if(propertyOwnerGui)
-			return Utils.equalObject(entry,propertyOwnerGui.core[propertyName])
-		else
-			return Utils.equalObject(entry,propertyOwner[propertyName])
-	})
-	onCurrentValueChanged: {
-		if(propertyOwnerGui) {
-			binding.when = !Utils.equalObject(currentValue,propertyOwnerGui.core[propertyName])
-		}else{
-			binding.when = !Utils.equalObject(currentValue,propertyOwner[propertyName])
-		}
-	}
 	Binding {
-		id: binding
-		target: propertyOwnerGui ? propertyOwnerGui.core : propertyOwner
-		property: propertyName
-		value: mainItem.currentValue
-		when: false
+		target: mainItem
+		property: "currentIndex"
+		value: {
+			var owner = mainItem.propertyOwnerGui ? mainItem.propertyOwnerGui.core : mainItem.propertyOwner
+			if (!owner || !mainItem.model) return -1
+			return Utils.findIndex(mainItem.model, function (entry) {
+				return Utils.equalObject(entry, owner[mainItem.propertyName])
+			})
+		}
+		restoreMode: Binding.RestoreNone
+	}
+	onActivated: (index) => {
+		var owner = mainItem.propertyOwnerGui ? mainItem.propertyOwnerGui.core : mainItem.propertyOwner
+		if (!owner) return
+		if (!Utils.equalObject(mainItem.currentValue, owner[mainItem.propertyName])) {
+			owner[mainItem.propertyName] = mainItem.currentValue
+		}
 	}
 }
