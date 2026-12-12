@@ -74,9 +74,9 @@ void MagicSearchProxy::setList(QSharedPointer<MagicSearchList> newList) {
 		sortFilterList->mHideListProxy = oldModel->mHideListProxy;
 		if (sortFilterList->mHideListProxy) {
 			connect(sortFilterList->mHideListProxy, &MagicSearchProxy::countChanged, sortFilterList,
-			        [this, sortFilterList]() { sortFilterList->invalidate(); });
-			connect(sortFilterList, &MagicSearchProxy::modelReset, sortFilterList,
-			        [this, sortFilterList]() { sortFilterList->invalidate(); });
+			        [this, sortFilterList]() { sortFilterList->invalidateFilter(); });
+			connect(sortFilterList->mHideListProxy, &MagicSearchProxy::modelReset, sortFilterList,
+			        [this, sortFilterList]() { sortFilterList->invalidateFilter(); });
 		}
 	}
 	connect(
