@@ -45,7 +45,7 @@ Loader{
 	// To get the secured property for a friend using an address to find it,
 	// override it as secured: friendSecurityLevel === LinphoneEnums.SecurityLevel.EndToEndEncryptedAndVerified
 	property var friendSecurityLevelObj: UtilsCpp.getFriendSecurityLevel(_address)
-	property var friendSecurityLevel: friendSecurityLevelObj ? securityLevelObj.value : LinphoneEnums.SecurityLevel.None
+	property var friendSecurityLevel: friendSecurityLevelObj ? friendSecurityLevelObj.value : LinphoneEnums.SecurityLevel.None
 	
 	// To get the secured property for a specific address,
 	// override it as secured: securityLevel === LinphoneEnums.SecurityLevel.EndToEndEncryptedAndVerified
@@ -82,10 +82,11 @@ Loader{
 				initialItem: mainItem.haveAvatar ? avatar : initials
 				anchors.fill: parent
 				
-				Connections{
+				Connections {
 					target: mainItem
-					onHaveAvatarChanged: {
-						stackView.replace(mainItem.haveAvatar ? avatar : initials, StackView.Immediate)}
+					function onHaveAvatarChanged() {
+						stackView.replace(mainItem.haveAvatar ? avatar : initials, StackView.Immediate)
+					}
 				}
 				
 				Rectangle {
