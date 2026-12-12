@@ -81,7 +81,7 @@ signals:
 	void showMeChanged(bool showMe);
 	void onlyShowLinphoneContactsChanged(bool show);
 
-	void friendCreated(int index, FriendGui *data);
+	void friendCreated(int index, QSharedPointer<FriendCore> data);
 	void friendStarredChanged();
 
 	void resultsProcessed();
