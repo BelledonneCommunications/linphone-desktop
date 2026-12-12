@@ -128,9 +128,7 @@ void LoggerModel::applyConfig(const std::shared_ptr<linphone::Config> &config) {
 	const QString folder = SettingsModel::getLogsFolder(config);
 	linphone::Core::setLogCollectionPath(Utils::appStringToCoreString(folder));
 	enableFullLogs(SettingsModel::getFullLogsEnabled(config));
-	// TODO : uncomment when it is possible to change the config from settings
-	// enable(SettingsModel::getLogsEnabled(config));
-	enable(true);
+	enable(SettingsModel::getLogsEnabled(config));
 }
 
 void LoggerModel::init() {
