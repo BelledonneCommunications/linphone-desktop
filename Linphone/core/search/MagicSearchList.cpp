@@ -54,22 +54,22 @@ void MagicSearchList::setSelf(const QSharedPointer<MagicSearchList> &me) {
 	mCoreModelConnection->makeConnectToModel(
 	    &CoreModel::friendCreated, [this](const std::shared_ptr<linphone::Friend> &f) {
 		    auto friendCore = FriendCore::create(f);
-		    auto haveContact =
-		        std::find_if(mList.begin(), mList.end(), [friendCore](const QSharedPointer<QObject> &item) {
-			        auto itemCore = item.objectCast<FriendCore>();
-			        auto itemModel = itemCore->getModel();
-			        auto friendModel = friendCore->getModel();
-			        return itemCore->getDefaultAddress().length() > 0 &&
-			                   itemCore->getDefaultAddress() == friendCore->getDefaultAddress() ||
-			               itemModel && friendModel && itemModel->getFriend() == friendModel->getFriend() &&
-			                   itemModel->getFriend()->getFriendList()->getDisplayName() ==
-			                       friendModel->getFriend()->getFriendList()->getDisplayName();
-		        });
-		    if (haveContact == mList.end()) {
-			    connect(friendCore.get(), &FriendCore::removed, this, qOverload<QObject *>(&MagicSearchList::remove));
-			    add(friendCore);
-			    emit friendCreated(getCount() - 1, new FriendGui(friendCore));
-		    }
+		    mCoreModelConnection->invokeToCore([this, friendCore]() {
+			    auto haveContact =
+			        std::find_if(mList.begin(), mList.end(), [friendCore](const QSharedPointer<QObject> &item) {
+				        auto itemCore = item.objectCast<FriendCore>();
+				        if (!itemCore) return false;
+				        auto itemModel = itemCore->getModel();
+				        auto friendModel = friendCore->getModel();
+				        return (itemCore->getDefaultAddress().length() > 0 &&
+				                itemCore->getDefaultAddress() == friendCore->getDefaultAddress()) ||
+				               (itemModel && friendModel && itemModel->getFriend() == friendModel->getFriend());
+			        });
+			    if (haveContact == mList.end()) {
+				    add(friendCore);
+				    emit friendCreated(getCount() - 1, friendCore);
+			    }
+		    });
 	    });
 	mCoreModelConnection->invokeToModel([this] {
 		auto linphoneSearch = CoreModel::getInstance()->getCore()->createMagicSearch();

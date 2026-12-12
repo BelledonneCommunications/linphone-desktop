@@ -51,19 +51,14 @@ void MagicSearchProxy::setList(QSharedPointer<MagicSearchList> newList) {
 		connect(mList.get(), &MagicSearchList::aggregationFlagChanged, this, &MagicSearchProxy::aggregationFlagChanged,
 		        Qt::QueuedConnection);
 
-		connect(
-		    mList.get(), &MagicSearchList::friendCreated, this,
-		    [this](int index, FriendGui *data) {
-			    auto sortModel = dynamic_cast<SortFilterList *>(sourceModel());
-			    sortModel->invalidate();
-			    if (!data->mCore->isLdap() && !data->mCore->isCardDAV()) {
-				    auto proxyIndex = sortModel->mapFromSource(mList->index(index, 0)).row();
-				    // auto proxyIndex = mapFromSource(sourceModel()->index(index, 0)); // OLD (keep for checking new
-				    // proxy behavior)
-				    emit localFriendCreated(proxyIndex);
-			    }
-		    },
-		    Qt::QueuedConnection);
+		connect(mList.get(), &MagicSearchList::friendCreated, this,
+		        [this](int index, QSharedPointer<FriendCore> data) {
+			        auto sortModel = dynamic_cast<SortFilterList *>(sourceModel());
+			        if (sortModel && data && !data->isLdap() && !data->isCardDAV()) {
+				        auto proxyIndex = sortModel->mapFromSource(mList->index(index, 0)).row();
+				        if (proxyIndex != -1) emit localFriendCreated(proxyIndex);
+			        }
+		        });
 		connect(
 		    mList.get(), &MagicSearchList::initialized, this, [this, newList = mList.get()] { emit initialized(); },
 		    Qt::QueuedConnection);

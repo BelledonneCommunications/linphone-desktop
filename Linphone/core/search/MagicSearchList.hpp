@@ -74,7 +74,7 @@ signals:
 	void maxResultsChanged(int maxResults);
 	void showMeChanged(bool showMe);
 
-	void friendCreated(int index, FriendGui *data);
+	void friendCreated(int index, QSharedPointer<FriendCore> data);
 	void friendStarredChanged();
 
 	void resultsProcessed();
