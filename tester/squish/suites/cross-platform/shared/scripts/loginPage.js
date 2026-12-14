@@ -6,6 +6,10 @@ export var LoginPage = {
     openThirdPartySipAccount : function() {
         L.click(tr("LoginPage", "assistant_login_third_party_sip_account_title"), 20000);
     },
+    enterCredentials : function(username, password) {
+        type(L.waitForNamed("usernameEdit", 5000), username);
+        type(L.waitForNamed("passwordEdit", 5000), password);
+    },
     signIn : function() { L.clickNamed("connectionButton", 2000);},
     canSignIn : function() {
         var button = L.waitForNamed("connectionButton", 5000);

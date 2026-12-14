@@ -2,14 +2,19 @@ import {App} from "app.js";
 import {CallPage} from "callPage.js";
 import {CallWindow} from "callWindow.js";
 import {DialerPage} from "dialerPage.js";
+import {LoginPage} from "loginPage.js";
 import {MainPage} from "mainPage.js";
 import {provisionedAccount} from "serverAccount.js";
 import * as L from "squishlib.js";
 import {WelcomePage} from "welcomePage.js";
 
 Given("the new call page is displayed", function() {
-    App.launch();
+    // var accountTest = provisionedAccount("TEST");
+    var ctxTest = App.launchInstance("test");
     WelcomePage.skipIfPresent();
+    // LoginPage.enterCredentials("desktop", "secret");
+    App.withInstance(ctxTest,
+                     function() { test.verify(MainPage.waitLoaded(), "Test user ready"); });
     CallPage.open();
     L.clickNamed("newCallButton");
     test.verify(CallPage.newCallFormVisible(), "New call form is displayed");

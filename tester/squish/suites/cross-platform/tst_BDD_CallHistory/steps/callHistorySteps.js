@@ -8,8 +8,11 @@ import * as L from "squishlib.js";
 import {WelcomePage} from "welcomePage.js";
 
 Given("the call history is not displayed at the moment", function(scenarioContext) {
-    App.launch();
+    var accountTest = provisionedAccount("TEST");
+    var ctxTest = App.launchInstance("test");
     WelcomePage.skipIfPresent();
+    App.withInstance(ctxTest,
+                     function() { test.verify(MainPage.waitLoaded(), "Test user ready"); });
     if (!test.verify(MainPage.isVisible(3000), "Linphone is on main page")) {
         test.fatal("App must be on main page to start test, abort.");
     }

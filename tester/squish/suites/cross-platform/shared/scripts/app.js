@@ -1,6 +1,6 @@
 export var App = {
     window : function(t) {
-        var end = Date.now() + (t || 30000);
+        var end = Date.now() + (t || 5000);
         do {
             var r = findAllObjects({"type" : "QQuickApplicationWindow"});
             if (r && r.length)
