@@ -77,7 +77,7 @@ std::shared_ptr<linphone::CallParams> CallModel::createAcceptParams(const std::s
 		}
 	}
 	activateLocalVideo(params, withVideo);
-	params->enableCamera(withVideo);
+	params->enableSendingCameraStream(withVideo);
 	return params;
 }
 
@@ -87,10 +87,10 @@ void CallModel::accept(bool withVideo) {
 	lInfo() << log()
 	               .arg("Accept call with params : enableVideo = %1 | enableCamera = %2")
 	               .arg(params->videoEnabled())
-	               .arg(params->cameraEnabled());
+	               .arg(params->sendingCameraStreamEnabled());
 	mMonitor->acceptWithParams(params);
 	emit localVideoEnabledChanged(withVideo);
-	emit cameraEnabledChanged(withVideo && params->cameraEnabled());
+	emit cameraEnabledChanged(withVideo && params->sendingCameraStreamEnabled());
 }
 
 void CallModel::decline() {
@@ -196,7 +196,7 @@ void CallModel::setCameraEnabled(bool enabled) {
 	auto params = CoreModel::getInstance()->getCore()->createCallParams(mMonitor);
 	activateLocalVideo(params, enabled);
 	lInfo() << log().arg("Enable camera :") << enabled;
-	params->enableCamera(enabled);
+	params->enableSendingCameraStream(enabled);
 	mMonitor->update(params);
 }
 
@@ -334,7 +334,7 @@ void CallModel::changeConferenceVideoLayout(LinphoneEnums::ConferenceLayout layo
 	auto params = coreManager->getCore()->createCallParams(mMonitor);
 	params->setConferenceVideoLayout(LinphoneEnums::toLinphone(layout));
 	params->enableVideo(layout != LinphoneEnums::ConferenceLayout::AudioOnly);
-	params->enableCamera(layout != LinphoneEnums::ConferenceLayout::AudioOnly);
+	params->enableSendingCameraStream(layout != LinphoneEnums::ConferenceLayout::AudioOnly);
 	if (!params->videoEnabled() && params->screenSharingEnabled()) {
 		params->enableScreenSharing(false); // Deactivate screensharing if going to audio only.
 	}
@@ -537,13 +537,13 @@ void CallModel::onStateChanged(const std::shared_ptr<linphone::Call> &call,
 		auto params = call->getParams();
 		auto videoDirection = params->getVideoDirection();
 		auto remoteVideoDirection = call->getRemoteParams()->getVideoDirection();
-		lInfo() << log().arg("State changed, camera enabled =") << params->cameraEnabled()
+		lInfo() << log().arg("State changed, camera enabled =") << params->sendingCameraStreamEnabled()
 		        << "| video direction =" << (int)videoDirection;
 		emit localVideoEnabledChanged(videoDirection == linphone::MediaDirection::SendOnly ||
 		                              videoDirection == linphone::MediaDirection::SendRecv);
 		emit cameraEnabledChanged((videoDirection == linphone::MediaDirection::SendOnly ||
 		                           videoDirection == linphone::MediaDirection::SendRecv) &&
-		                          params->cameraEnabled());
+		                          params->sendingCameraStreamEnabled());
 		emit remoteVideoEnabledChanged(remoteVideoDirection == linphone::MediaDirection::SendOnly ||
 		                               remoteVideoDirection == linphone::MediaDirection::SendRecv);
 		updateConferenceVideoLayout();

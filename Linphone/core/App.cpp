@@ -728,6 +728,21 @@ void App::initCore() {
 		    ToolModel::updateCodecs(); // removing codec updates suffic (.in) before the core is created.
 		    lInfo() << log().arg("Starting Core");
 		    CoreModel::getInstance()->start();
+		    if (isTestInstance()) {
+			    lInfo() << "Launching test instance, add tests dns entries";
+			    auto core = CoreModel::getInstance()->getCore();
+			    core->addDnsAEntry("apps-tests1.linphone.org", Constants::TEST_SERVER_IPv4, 0);
+			    core->addDnsAEntry("sip.linphone.org", Constants::TEST_SERVER_IPv4, 0);
+			    core->addDnsAEntry("lime.linphone.org", Constants::TEST_SERVER_IPv4, 0);
+			    core->addDnsAEntry("subscribe.linphone.org", Constants::TEST_SERVER_IPv4, 0);
+			    core->addDnsAaaaEntry("apps-tests1.linphone.org", Constants::TEST_SERVER_IPv6, 0);
+			    core->addDnsAaaaEntry("sip.linphone.org", Constants::TEST_SERVER_IPv6, 0);
+			    core->addDnsAaaaEntry("lime.linphone.org", Constants::TEST_SERVER_IPv6, 0);
+			    core->addDnsAaaaEntry("subscribe.linphone.org", Constants::TEST_SERVER_IPv6, 0);
+			    core->addDnsSrvEntry("sip", "udp", "sip.linphone.org", Constants::TEST_SERVER_HOST, 5060, 0, 0, 0);
+			    core->addDnsSrvEntry("sip", "tcp", "sip.linphone.org", Constants::TEST_SERVER_HOST, 5060, 0, 0, 0);
+			    core->addDnsSrvEntry("sip", "tls", "sip.linphone.org", Constants::TEST_SERVER_HOST, 5061, 0, 0, 0);
+		    }
 		    ToolModel::loadDownloadedCodecs();
 		    if (!settings) {
 			    lDebug() << log().arg("Creating SettingsModel");
@@ -1207,6 +1222,10 @@ void App::clean() {
 		CloseHandle(event);
 	}
 #endif
+	if (isTestInstance()) {
+		lInfo() << "App is test instance, clear custom dns entries";
+		CoreModel::getInstance()->getCore()->clearCustomDnsEntries();
+	}
 	if (mEngine) {
 		mEngine->clearComponentCache();
 		mEngine->clearSingletons();
