@@ -40,6 +40,11 @@
 <context>
     <name>AbstractWindow</name>
     <message>
+        <location filename="../../view/Page/Window/AbstractWindow.qml" line="65"/>
+        <source>dialog_ok</source>
+        <translation>Ok</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Window/AbstractWindow.qml" line="97"/>
         <source>close_accessible_name</source>
         <translation>Fermer</translation>
@@ -4797,6 +4802,29 @@ Expiration : %1</translation>
         <location filename="../../view/Control/Popup/InformationPopup.qml" line="130"/>
         <source>close_accessible_name</source>
         <translation>Fermer</translation>
+    </message>
+</context>
+<context>
+    <name>KeyboardShortcuts</name>
+    <message>
+        <location filename="../../tool/accessibility/KeyboardShortcuts.cpp" line="139"/>
+        <source>global_shortcuts_already_used_message</source>
+        <translation>Les raccourcis %1 (répondre) et %2 (décliner) ne fonctionneront que dans la fenêtre de Linphone, car une autre application les utilise déjà.</translation>
+    </message>
+    <message>
+        <location filename="../../tool/accessibility/KeyboardShortcuts.cpp" line="141"/>
+        <source>global_shortcuts_unavailable_message</source>
+        <translation>Linphone n&apos;a pas réussi à enregistrer les raccourcis %1 (répondre) et %2 (décliner) auprès de votre système : ils ne fonctionneront que dans la fenêtre de Linphone.</translation>
+    </message>
+    <message>
+        <location filename="../../tool/accessibility/KeyboardShortcuts.cpp" line="145"/>
+        <source>global_shortcuts_unavailable_title</source>
+        <translation>Raccourcis clavier</translation>
+    </message>
+    <message>
+        <location filename="../../tool/accessibility/KeyboardShortcuts.cpp" line="140"/>
+        <source>global_shortcuts_wayland_message</source>
+        <translation>Les raccourcis %1 (répondre) et %2 (décliner) ne fonctionneront que dans la fenêtre de Linphone, car votre session Wayland ne permet pas les raccourcis globaux.</translation>
     </message>
 </context>
 <context>

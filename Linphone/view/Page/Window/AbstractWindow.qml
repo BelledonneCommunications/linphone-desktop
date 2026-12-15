@@ -59,6 +59,16 @@ ApplicationWindow {
     }
 
     Component {
+        id: messageDialogComp
+        Dialog {
+            width: Utils.getSizeWithScreenRatio(637)
+            firstButtonText: qsTr("dialog_ok")
+            Component.onCompleted: secondButton.visible = false
+            onOpened: firstButton.forceActiveFocus()
+        }
+    }
+
+    Component {
         id: addressChooserPopupComp
         Popup {
             id: addressChooserPopup
@@ -257,6 +267,9 @@ ApplicationWindow {
         popupLayout.popupList.push(infoPopup)
         infoPopup.open()
         infoPopup.closePopup.connect(removeFromPopupLayout)
+    }
+    function showMessageDialog(title, text) {
+        messageDialogComp.createObject(popupLayout, {"title": title, "text": text}).open()
     }
     function showLoadingPopup(text, cancelButtonVisible, callback) {
         if (cancelButtonVisible == undefined) cancelButtonVisible = false

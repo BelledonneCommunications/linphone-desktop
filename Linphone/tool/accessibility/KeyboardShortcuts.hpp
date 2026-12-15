@@ -18,12 +18,16 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include "GlobalShortcut.hpp"
 #include "tool/AbstractObject.hpp"
 #include <QObject>
+#include <QPointer>
 #include <QQuickWindow>
 #include <QSharedPointer>
 #include <QShortcut>
 #include <linphone++/linphone.hh>
+
+class CallList;
 
 #ifndef KEYBOARD_SHORTCUTS_H_
 #define KEYBOARD_SHORTCUTS_H_
@@ -49,12 +53,19 @@ private:
 	QShortcut *mNextWindowShortcut;
 	QShortcut *mPreviousWindowShortcut;
 	QShortcut *mContextMenuShortcut = nullptr;
+	GlobalShortcut *mGlobalAcceptCallShortcut;
+	GlobalShortcut *mGlobalDeclineCallShortcut;
+	QPointer<CallList> mCallList;
+	bool mRinging = false;
 
 	// Actions callable with the shortcuts
 	static void onAcceptCallShortcut();
 	static void onDeclineCallShortcut();
 	static void focusSiblingWindow(int step);
 	void forwardContextMenuKey();
+	void checkGlobalShortcuts();
+	void watchCallList();
+	void updateGlobalShortcuts();
 
 	DECLARE_ABSTRACT_OBJECT
 };
