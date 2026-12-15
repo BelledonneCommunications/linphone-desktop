@@ -8,7 +8,6 @@ import * as L from "squishlib.js";
 import {WelcomePage} from "welcomePage.js";
 
 Given("the call history is not displayed at the moment", function(scenarioContext) {
-    var accountTest = provisionedAccount("TEST");
     var ctxTest = App.launchInstance("test");
     WelcomePage.skipIfPresent();
     App.withInstance(ctxTest,
@@ -72,7 +71,7 @@ Step("the call history with a person is displayed", function(context) {
     context.userData['selectedAddress'] = historyLineAddress;
 });
 When("the user deletes the call history with this person", function(context) {
-    L.clickNamed("detailOptions");
+    L.clickNamed("callHistoryOptionsButton");
     L.clickNamed("deleteHistoryButton");
     L.clickNamed("firstButton");
     snooze(2);

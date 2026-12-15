@@ -58,8 +58,8 @@ Step("the user is not logged in",
 Given("the user provides valid Linphone account credentials",
       function(scenarioContext, providedFields) {
           clearFormFields();
-          type(L.waitForNamed("usernameEdit", 10000), "gaelletest2");
-          type(L.waitForNamed("passwordEdit", 10000), "azertyuiop");
+          type(L.waitForNamed("usernameEdit", 10000), "desktop");
+          type(L.waitForNamed("passwordEdit", 10000), "secret");
       });
 
 Then("the user is logged in with the Linphone account",

@@ -105,6 +105,7 @@ ColumnLayout {
 					
 					PopupButton {
 						id: detailOptions
+						objectName: "detailOptions"
 						popUpTitle: qsTr("participant_options_accessible_name").arg(modelData.core.displayName)
 						popup.x: width
 						popup.contentItem: FocusScope {
