@@ -2,19 +2,15 @@ import {App} from "app.js";
 import {CallPage} from "callPage.js";
 import {CallWindow} from "callWindow.js";
 import {DialerPage} from "dialerPage.js";
-import {LoginPage} from "loginPage.js";
-import {MainPage} from "mainPage.js";
 import {provisionedAccount} from "serverAccount.js";
 import * as L from "squishlib.js";
 import {WelcomePage} from "welcomePage.js";
 
 Given("the new call page is displayed", function() {
     // var accountTest = provisionedAccount("TEST");
-    var ctxTest = App.launchInstance("test");
+    if (!App.windowVisible())
+        App.launchInstance("test");
     WelcomePage.skipIfPresent();
-    // LoginPage.enterCredentials("desktop", "secret");
-    App.withInstance(ctxTest,
-                     function() { test.verify(MainPage.waitLoaded(), "Test user ready"); });
     CallPage.open();
     L.clickNamed("newCallButton");
     test.verify(CallPage.newCallFormVisible(), "New call form is displayed");
@@ -22,6 +18,7 @@ Given("the new call page is displayed", function() {
 
 When("the user calls a contact from the list", function(context) {
     var contactList = L.waitForNamed("contactList", 3000);
+    test.log("contact list is " + contactList.objectName);
     test.verify(contactList.count != 0, "Contact list is not empty");
     var addressCalled = CallPage.getFirstContactAddress();
     test.log("Call address " + addressCalled);

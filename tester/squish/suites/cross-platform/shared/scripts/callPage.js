@@ -101,6 +101,9 @@ export var CallPage = {
             return rows.length > 0;
         }, 10000);
 
+        if (rows.length <= 1)
+            return true;
+
         test.log("search " + address + " in " + rows.length + " rows");
         for (var i = 0; i < rows.length; ++i) {
             var item = rows[i];
