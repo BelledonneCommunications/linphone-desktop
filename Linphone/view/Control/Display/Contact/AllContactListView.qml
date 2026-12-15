@@ -94,19 +94,6 @@ Flickable {
         }
     }
 
-    property bool haveAddressCalled
-    function haveAddress(address) {
-        var index = favoritesProxy.findFriendIndexByAddress(address)
-        if (index === -1) {
-            var index = contactsProxy.findFriendIndexByAddress(address)
-            if (index === -1) {
-                var index = suggestionsProxy.findFriendIndexByAddress(address)
-            }
-        }
-        haveAddressCalled = (index != -1)
-        return (index != -1)
-    }
-
     function getFirstContact() {
         if (mainItem.showFavorites) {
             var firstContact = favoritesList.itemAtIndex(0)

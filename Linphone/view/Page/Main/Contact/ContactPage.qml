@@ -260,6 +260,7 @@ AbstractMainPage {
             }
             PopupButton {
                 id: contactFilterButton
+                objectName: "contactFilterButton"
                 style: ButtonStyle.noBackground
                 focus: true
                 icon.source: AppIcons.funnel
@@ -272,6 +273,7 @@ AbstractMainPage {
                     RadioButton {
                         //: All contacts
                         text: qsTr("contact_filter_all_contacts_button")
+                        objectName: "allContactsFilterButton"
                         checked: !contactList.onlyShowLinphoneContacts
                         indicator: EffectImage {
                             visible: parent.checked
@@ -288,6 +290,7 @@ AbstractMainPage {
                     RadioButton {
                         //: Linphone contacts
                         text: qsTr("contact_filter_linphone_contacts_button")
+                        objectName: "linphoneContactsFilterButton"
                         checked: contactList.onlyShowLinphoneContacts
                         indicator: EffectImage {
                             visible: parent.checked

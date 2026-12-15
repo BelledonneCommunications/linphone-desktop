@@ -164,7 +164,7 @@ export var ContactsPage = {
             test.fatal("Contact editor: first-name field not found");
         L.fill(nameField, name);
     },
-    setContactLaststName : function(name) {
+    setContactLastName : function(name) {
         var nameField = L.waitForNamed("contactEditionLastName", 3000);
         if (!nameField)
             test.fatal("Contact editor: last-name field not found");
@@ -183,16 +183,34 @@ export var ContactsPage = {
         L.fill(addressField, address);
     },
     saveContact : function() { L.clickNamed("contactEditionSaveButton", 3000);},
-    listContainsContact : function(address) {
+    listContainsContact : function(filter) {
+        test.log("click all contacts filter");
+        L.clickNamed("contactFilterButton", 3000);
+        L.clickNamed("allContactsFilterButton", 3000);
+
         var contactList = L.waitForNamed("contactList");
-        if (!contactList) {
-            test.fatal("contact list not found");
-            return false;
-        } else {
-            var have = contactList.haveAddress(address);
-            test.log("have address = " + contactList.haveAddressCalled);
-            return contactList.haveAddressCalled;
+        var contactList = L.waitForNamed("contactList", 3000);
+
+        var rows = [];
+        waitFor(function() {
+            rows = L.findAllIn(
+                contactList, function(o) { return o.objectName == "contactRowItem" && o.visible; });
+            return rows.length > 0;
+        }, 10000);
+
+        test.log("search " + filter + " in " + rows.length + " rows");
+        for (var i = 0; i < rows.length; ++i) {
+            var item = rows[i];
+            test.log("row " + i + " is " + item.objectName + " | " + className(item));
+            test.log(item.addressFromFilter);
+            if (!item.addressFromFilter.contains(filter) && !item.displayName.contains(filter)) {
+                test.log("not filtered with address or name" + filter);
+                return false
+            }
         }
+
+        test.log("filtered with address or name" + filter);
+        return true;
     },
     create : function(name, address) {
         L.clickNamed("createContactButton", 15000);

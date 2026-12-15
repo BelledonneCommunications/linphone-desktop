@@ -95,9 +95,9 @@ MainRightPanel {
 			id: saveDelay
 			interval: 200
 			onTriggered: {
-				//: "Veuillez saisir un prénom ou un nom d'entreprise"
-				if (mainItem.contact.core.givenName.length === 0 && mainItem.contact.core.organization.length === 0) {
-					givenName.errorMessage = qsTr("contact_editor_mandatory_first_name_or_company_not_filled")
+				//: "Veuillez saisir un prénom, un nom de famille ou un nom d'entreprise"
+				if (mainItem.contact.core.givenName.length === 0 && mainItem.contact.core.familyName.length === 0 && mainItem.contact.core.organization.length === 0) {
+					givenName.errorMessage = qsTr("contact_editor_mandatory_first_name_last_name_or_company_not_filled")
 					return
 				} else if (mainItem.hasInvalidAddress) {
 					//: Please enter a valid sip address

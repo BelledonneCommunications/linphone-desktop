@@ -1,0 +1,126 @@
+import {App} from "app.js";
+import {CallPage} from "callPage.js";
+import {CallWindow} from "callWindow.js";
+import {DialerPage} from "dialerPage.js";
+import {MainPage} from "mainPage.js";
+import {provisionedAccount} from "serverAccount.js";
+import * as L from "squishlib.js";
+import {tr} from "translate.js";
+import {WelcomePage} from "welcomePage.js";
+
+Given("Linphone is showing the new group call form", function() {
+    App.launch();
+    WelcomePage.skipIfPresent();
+    CallPage.open();
+    if (!CallPage.newCallFormVisible(2000) && !CallPage.newGroupCallFormVisible(2000)) {
+        if (!CallPage.newCallFormVisible(2000))
+            L.clickNamed("newCallButton", 3000);
+        L.clickNamed("groupCreationButton", 3000);
+    }
+    test.verify(CallPage.newGroupCallFormVisible(), "New group call form is displayed");
+});
+
+When("the user starts a group call without a group name", function() {
+    var mainWindow = App.window(3000);
+    mainWindow.enableInfoPopupAutoClose = false;
+    L.clickNamed("groupCallButton", 100);
+});
+
+Then("the user is informed that a name must be given to the group", function(context) {
+    var popupDescription = L.waitForNamed("infoPopupDescription", 3000);
+    test.log("popup description is " + popupDescription.text);
+    test.verify(popupDescription.text == tr("CallPage", "group_call_error_must_have_name"),
+                "Missing group name popup is displayed");
+    var mainWindow = App.window(10000);
+    mainWindow.enableInfoPopupAutoClose = true;
+});
+
+Step("the call is not launched", function(context) {
+    callsWin = L.waitForNamed("callsWindow", 5000);
+    test.verify(callsWin == null, "Calls window did not appear");
+});
+
+When("the user starts a group call without participants", function(context) {
+    var groupName = L.waitForNamed("groupName");
+    if (!groupName) {
+        test.fatal("Group name field has not been found");
+    } else {
+        groupName.text = "Group call";
+        var mainWindow = App.window(10000);
+        mainWindow.enableInfoPopupAutoClose = false;
+        L.clickNamed("groupCallButton");
+    }
+});
+
+Then("the user is informed that at least one participant must be added to the group",
+     function(context) {
+         var popupDescriptions = L.shownWithName("infoPopupDescription", 3000);
+         var found = false;
+         for (var i = 0; i < popupDescriptions.length; ++i) {
+             if (popupDescriptions[i].text == tr("CallPage", "group_call_error_no_participant")) {
+                 found = true;
+                 break;
+             }
+         }
+         test.log("popup description found " + found);
+         test.verify(found, "No participant popup is displayed");
+         var mainWindow = App.window(10000);
+         mainWindow.enableInfoPopupAutoClose = true;
+     });
+
+When("the user enter a filter in the contact list", function(context) {
+    var contactList = L.waitForNamed("contactList");
+    if (!contactList) {
+        test.fatal("contact list not found");
+    } else {
+        var contactList = L.waitForNamed("contactList", 3000);
+        test.verify(contactList.count != 0, "Contact list is not empty");
+        CallPage.getFirstContactAddress();
+        var addressCalled = contactList.firstContactAddress;
+        test.log("Address to filter " + addressCalled);
+        CallPage.filterNewGroupCallList(addressCalled);
+        context.userData["addressCalled"] = addressCalled;
+    }
+});
+
+Then("the contact list only shows the contacts corresponding to the filter", function(context) {
+    var addressCalled = context.userData["addressCalled"];
+    test.log("List filtered with " + addressCalled);
+    var isFiltered = CallPage.newCallListIsFilteredWith(addressCalled);
+    test.verify(isFiltered, "Contact list filtered");
+});
+
+Given("the user has selected at least one participant", function(context) {
+    var contactList = L.waitForNamed("contactList");
+    if (!contactList) {
+        test.fatal("contact list not found");
+    } else {
+        contactList.clickFirstContact();
+    }
+});
+
+When("the user enters a name for the group call", function(context) {
+    var groupName = L.waitForNamed("groupName");
+    if (!groupName) {
+        test.fatal("Group name field has not been found");
+    } else {
+        groupName.text = "Group call with 1 participant";
+        test.verify(groupName.text != "", "Group name has been defined");
+        context.userData["groupName"] = groupName.text;
+    }
+});
+
+Step("the user starts the call", function(context) { L.clickNamed("groupCallButton"); });
+
+Then("a group call starts with the name given by the user", function(context) {
+    var groupName = context.userData["groupName"];
+    callsWin = waitForObject("callsWindow", 5000);
+    if (!callsWin)
+        test.fatal("Calls window has not been open");
+    else {
+        var title = CallWindow.getConferenceTitle();
+        test.verify(callsWin != null && groupName == title,
+                    "A group call has started with title " + title);
+        CallWindow.endCallIfAny();
+    }
+});

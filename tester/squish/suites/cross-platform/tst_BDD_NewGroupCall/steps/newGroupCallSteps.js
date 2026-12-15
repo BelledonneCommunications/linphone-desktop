@@ -79,7 +79,7 @@ When("the user enter a filter in the contact list", function(context) {
         test.fatal("contact list not found");
     } else {
         test.verify(contactList.count != 0, "Contact list is not empty");
-        contactList.getFirstContactAddress();
+        CallPage.getFirstContactAddress();
         var addressCalled = contactList.firstContactAddress;
         test.log("Address to filter " + addressCalled);
         CallPage.filterNewGroupCallList(addressCalled);
