@@ -21,6 +21,8 @@
 #include "KeyboardShortcuts.hpp"
 #include "core/App.hpp"
 #include "core/call/CallList.hpp"
+#include "model/core/CoreModel.hpp"
+#include "model/setting/SettingsModel.hpp"
 #include "tool/Utils.hpp"
 #include <QGuiApplication>
 #include <QKeyEvent>
@@ -54,6 +56,20 @@ KeyboardShortcuts::KeyboardShortcuts(QQuickWindow *window) {
 	QObject::connect(mDeclineCallShortcut, &QShortcut::activated, this, &KeyboardShortcuts::onDeclineCallShortcut);
 	QObject::connect(mNextWindowShortcut, &QShortcut::activated, this, [] { focusSiblingWindow(1); });
 	QObject::connect(mPreviousWindowShortcut, &QShortcut::activated, this, [] { focusSiblingWindow(-1); });
+
+	mGlobalAcceptCallShortcut = new GlobalShortcut(Qt::Key_A, Qt::ControlModifier | Qt::ShiftModifier, this);
+	mGlobalDeclineCallShortcut = new GlobalShortcut(Qt::Key_D, Qt::ControlModifier | Qt::ShiftModifier, this);
+	QObject::connect(mGlobalAcceptCallShortcut, &GlobalShortcut::activated, this,
+	                 &KeyboardShortcuts::onAcceptCallShortcut);
+	QObject::connect(mGlobalDeclineCallShortcut, &GlobalShortcut::activated, this,
+	                 &KeyboardShortcuts::onDeclineCallShortcut);
+	QObject::connect(qApp, &QCoreApplication::aboutToQuit, this, [this] {
+		mGlobalAcceptCallShortcut->setRegistered(false);
+		mGlobalDeclineCallShortcut->setRegistered(false);
+	});
+	checkGlobalShortcuts();
+	QObject::connect(App::getInstance(), &App::callsChanged, this, &KeyboardShortcuts::watchCallList);
+	watchCallList();
 
 #ifdef Q_OS_WIN
 	mContextMenuShortcut = new QShortcut(QKeySequence(Qt::SHIFT | Qt::Key_F10), mWindow);
@@ -100,6 +116,57 @@ void KeyboardShortcuts::onDeclineCallShortcut() {
 		lInfo() << "Decline call with shortcut :" << currentPendingCall;
 		currentPendingCall->lDecline();
 	}
+}
+
+void KeyboardShortcuts::checkGlobalShortcuts() {
+	auto error = mGlobalAcceptCallShortcut->setRegistered(true);
+	if (error.isEmpty()) error = mGlobalDeclineCallShortcut->setRegistered(true);
+	mGlobalAcceptCallShortcut->setRegistered(false);
+	mGlobalDeclineCallShortcut->setRegistered(false);
+	App::postModelAsync([error]() {
+		auto core = CoreModel::getInstance()->getCore();
+		if (!core) return;
+		auto config = core->getConfig();
+		auto reportedError = Utils::coreStringToAppString(
+		    config->getString(SettingsModel::UiSection, "global_shortcuts_reported_error", ""));
+		if (reportedError == error) return;
+		config->setString(SettingsModel::UiSection, "global_shortcuts_reported_error",
+		                  Utils::appStringToCoreString(error));
+		if (error.isEmpty()) return;
+		App::postCoreAsync([error]() {
+			auto window = App::getInstance()->getMainWindow();
+			if (!window) return;
+			QString message = error == GlobalShortcut::AlreadyUsedError ? tr("global_shortcuts_already_used_message")
+			                  : error == GlobalShortcut::WaylandError   ? tr("global_shortcuts_wayland_message")
+			                                                            : tr("global_shortcuts_unavailable_message");
+			QKeySequence accept(Qt::CTRL | Qt::SHIFT | Qt::Key_A);
+			QKeySequence decline(Qt::CTRL | Qt::SHIFT | Qt::Key_D);
+			QMetaObject::invokeMethod(window, "showMessageDialog",
+			                          Q_ARG(QVariant, tr("global_shortcuts_unavailable_title")),
+			                          Q_ARG(QVariant, message.arg(accept.toString(QKeySequence::NativeText))
+			                                              .arg(decline.toString(QKeySequence::NativeText))));
+		});
+	});
+}
+
+void KeyboardShortcuts::watchCallList() {
+	if (mCallList) mCallList->disconnect(this);
+	mCallList = App::getInstance()->getCalls();
+	if (mCallList) {
+		QObject::connect(mCallList, &CallList::rowsInserted, this, &KeyboardShortcuts::updateGlobalShortcuts);
+		QObject::connect(mCallList, &CallList::rowsRemoved, this, &KeyboardShortcuts::updateGlobalShortcuts);
+		QObject::connect(mCallList, &CallList::modelReset, this, &KeyboardShortcuts::updateGlobalShortcuts);
+		QObject::connect(mCallList, &CallList::callStateChanged, this, &KeyboardShortcuts::updateGlobalShortcuts);
+	}
+	updateGlobalShortcuts();
+}
+
+void KeyboardShortcuts::updateGlobalShortcuts() {
+	bool ringing = mCallList && !mCallList->getFirstIncommingPendingCall().isNull();
+	if (ringing == mRinging) return;
+	mRinging = ringing;
+	mGlobalAcceptCallShortcut->setRegistered(ringing);
+	mGlobalDeclineCallShortcut->setRegistered(ringing);
 }
 
 void KeyboardShortcuts::forwardContextMenuKey() {

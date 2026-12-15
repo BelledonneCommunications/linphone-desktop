@@ -40,6 +40,11 @@
 <context>
     <name>AbstractWindow</name>
     <message>
+        <location filename="../../view/Page/Window/AbstractWindow.qml" line="65"/>
+        <source>dialog_ok</source>
+        <translation>Ok</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Window/AbstractWindow.qml" line="97"/>
         <source>close_accessible_name</source>
         <translation>Close</translation>
@@ -4774,6 +4779,29 @@ Expiration : %1</translation>
         <location filename="../../view/Control/Popup/InformationPopup.qml" line="130"/>
         <source>close_accessible_name</source>
         <translation>Close</translation>
+    </message>
+</context>
+<context>
+    <name>KeyboardShortcuts</name>
+    <message>
+        <location filename="../../tool/accessibility/KeyboardShortcuts.cpp" line="139"/>
+        <source>global_shortcuts_already_used_message</source>
+        <translation>The %1 (answer) and %2 (decline) shortcuts will only work in the Linphone window, because another application already uses them.</translation>
+    </message>
+    <message>
+        <location filename="../../tool/accessibility/KeyboardShortcuts.cpp" line="141"/>
+        <source>global_shortcuts_unavailable_message</source>
+        <translation>Linphone could not register the %1 (answer) and %2 (decline) shortcuts with your system: they will only work in the Linphone window.</translation>
+    </message>
+    <message>
+        <location filename="../../tool/accessibility/KeyboardShortcuts.cpp" line="145"/>
+        <source>global_shortcuts_unavailable_title</source>
+        <translation>Keyboard shortcuts</translation>
+    </message>
+    <message>
+        <location filename="../../tool/accessibility/KeyboardShortcuts.cpp" line="140"/>
+        <source>global_shortcuts_wayland_message</source>
+        <translation>The %1 (answer) and %2 (decline) shortcuts will only work in the Linphone window, because your Wayland session does not allow global shortcuts.</translation>
     </message>
 </context>
 <context>

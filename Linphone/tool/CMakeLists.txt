@@ -31,6 +31,7 @@ list(APPEND _LINPHONEAPP_SOURCES
 
 	tool/accessibility/AccessibilityHelper.cpp
 	tool/accessibility/KeyboardShortcuts.cpp
+	tool/accessibility/GlobalShortcut.cpp
 	tool/accessibility/FocusHelper.cpp
 	tool/accessibility/EnterKeyActivator.cpp
 	tool/accessibility/FocusTrap.cpp
@@ -39,6 +40,7 @@ list(APPEND _LINPHONEAPP_SOURCES
 
 if (APPLE)
 	list(APPEND _LINPHONEAPP_SOURCES
+		tool/accessibility/GlobalShortcutMacOs.cpp
 		tool/native/DesktopToolsMacOs.cpp
 		tool/native/DesktopToolsMacOsNative.mm
 		tool/native/screen-saver/ScreenSaverMacOs.m
@@ -46,10 +48,12 @@ if (APPLE)
 		)
 elseif (WIN32)
 	list(APPEND _LINPHONEAPP_SOURCES
+		tool/accessibility/GlobalShortcutWindows.cpp
 		tool/native/DesktopToolsWindows.cpp
 		)
 else ()
 	list(APPEND _LINPHONEAPP_SOURCES
+		tool/accessibility/GlobalShortcutLinux.cpp
 		tool/native/DesktopToolsLinux.cpp
 		tool/native/screen-saver/ScreenSaverDBus.cpp
 		tool/native/screen-saver/ScreenSaverXdg.cpp

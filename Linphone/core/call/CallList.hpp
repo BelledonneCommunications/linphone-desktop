@@ -70,6 +70,7 @@ signals:
 	void haveCallChanged();
 	void haveNonAdminMeetingChanged();
 	void currentCallChanged();
+	void callStateChanged();
 
 private:
 	// Check the state from CallCore: sender() must be a CallCore.

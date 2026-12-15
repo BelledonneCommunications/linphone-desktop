@@ -236,7 +236,7 @@ if(WIN32)
 		target_link_libraries(${TARGET_NAME} PUBLIC Dwmapi)
 	endif()
 elseif (APPLE)
-	target_link_libraries(${TARGET_NAME} PUBLIC "-framework Cocoa" "-framework IOKit" "-framework AVFoundation" "-framework ScreenCaptureKit")
+	target_link_libraries(${TARGET_NAME} PUBLIC "-framework Cocoa" "-framework IOKit" "-framework AVFoundation" "-framework ScreenCaptureKit" "-framework Carbon")
 endif()
 
 
