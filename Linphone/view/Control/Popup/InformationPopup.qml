@@ -13,9 +13,6 @@ Popup {
 	signal closePopup(int index)
 	property string accessibleMessage: [title, description].map(part => part ? part.replace(/<[^>]*>/g, "").trim() : "").filter(part => part.length > 0).join(", ")
 	property bool announcementPending: false
-	// Used for auto testing app so the popup do not
-	// close while checking its presence
-	property bool autoCloseEnabled: true
 	function announceMessage() {
 		if (accessibleMessage.length > 0)
 			contentItem.Accessible.announce(accessibleMessage, isSuccess ? Accessible.Polite : Accessible.Assertive)
