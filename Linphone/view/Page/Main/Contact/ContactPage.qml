@@ -147,7 +147,7 @@ AbstractMainPage {
         title: qsTr("contact_dialog_devices_trust_popup_title")
         //: "Pour augmenter le niveau de confiance vous devez appeler les différents appareils de votre contact et valider un code.
         // Vous êtes sur le point d’appeler “%1” voulez vous continuer ?"
-        text: qsTr("contact_dialog_devices_trust_popup_message").arg(verifyDevicePopup.deviceName)
+        description: qsTr("contact_dialog_devices_trust_popup_message").arg(verifyDevicePopup.deviceName)
         buttons: RowLayout {
             RowLayout {
                 spacing: Utils.getSizeWithScreenRatio(7)
@@ -197,7 +197,7 @@ AbstractMainPage {
         //: "Niveau de confiance"
         title: qsTr("contact_dialog_devices_trust_help_title")
         //: "Vérifiez les appareils de votre contact pour confirmer que vos communications seront sécurisées et sans compromission. <br>Quand tous seront vérifiés, vous atteindrez le niveau de confiance maximal."
-        text: qsTr("contact_dialog_devices_trust_help_message")
+        description: qsTr("contact_dialog_devices_trust_help_message")
         content: RowLayout {
             spacing: Utils.getSizeWithScreenRatio(50)
             Avatar {

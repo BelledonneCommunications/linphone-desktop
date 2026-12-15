@@ -12,6 +12,13 @@ Control.Popup{
     property real radius: Utils.getSizeWithScreenRatio(16)
 	property bool hovered: mouseArea.containsMouse
 	property bool keyboardFocus: FocusHelper.keyboardFocus
+	property string title
+	property string description
+	property string accessibleMessage: [title, description].map(part => part ? part.replace(/<[^>]*>/g, "").trim() : "").filter(part => part.length > 0).join(", ")
+	function announceMessage() {
+		if (accessibleMessage.length > 0)
+			contentItem.Accessible.announce(accessibleMessage, isSuccess ? Accessible.Polite : Accessible.Assertive)
+	}
 
 	background: Item{
 		Rectangle {

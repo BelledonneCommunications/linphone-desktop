@@ -341,7 +341,7 @@ AbstractWindow {
         //: "Terminer tous les appels en cours ?"
         title: qsTr("call_close_window_dialog_title")
         //: "La fenêtre est sur le point d'être fermée. Cela terminera tous les appels en cours."
-        text: qsTr("call_close_window_dialog_message")
+        description: qsTr("call_close_window_dialog_message")
     }
 
     CallProxy {

@@ -8,8 +8,6 @@ import "qrc:/qt/qml/Linphone/view/Control/Tool/Helper/utils.js" as Utils
 Popup {
 	id: mainItem
 	property bool isSuccess: true
-	property string title
-	property string description
 	property int index
 	signal closePopup(int index)
 	property string accessibleMessage: [title, description].map(part => part ? part.replace(/<[^>]*>/g, "").trim() : "").filter(part => part.length > 0).join(", ")
@@ -18,6 +16,9 @@ Popup {
 		if (accessibleMessage.length > 0)
 			contentItem.Accessible.announce(accessibleMessage, isSuccess ? Accessible.Polite : Accessible.Assertive)
 	}
+	// Used for auto testing app so the popup do not
+	// close while checking its presence
+	property bool autoCloseEnabled: true
 	onAboutToShow: {
 		autoClosePopup.restart()
 	}

@@ -88,7 +88,7 @@ AbstractMainPage {
 		signal cancelRequested()
         // width: Utils.getSizeWithScreenRatio(278)
         //: "Souhaitez-vous annuler cette réunion et envoyer une notification aux participants ?"
-        text: cancel ? qsTr("meeting_schedule_cancel_dialog_message")
+        description: cancel ? qsTr("meeting_schedule_cancel_dialog_message")
                        //: Souhaitez-vous supprimer cette réunion ?
                      : qsTr("meeting_schedule_delete_dialog_message")
 

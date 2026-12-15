@@ -40,7 +40,7 @@ MainRightPanel {
 		}
         width: Utils.getSizeWithScreenRatio(278)
         //: "Les changements seront annulés. Souhaitez-vous continuer ?"
-        text: qsTr("contact_editor_dialog_cancel_change_message")
+        description: qsTr("contact_editor_dialog_cancel_change_message")
 	}
 
 	headerContentItem: RowLayout {

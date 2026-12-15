@@ -19,9 +19,7 @@ Popup {
     bottomPadding: Utils.getSizeWithScreenRatio(title.length === 0 ? 10 : 37)
 	underlineColor: DefaultStyle.main1_500_main
     radius: title.length === 0 ? Utils.getSizeWithScreenRatio(16) : 0
-	property string title
 	property var titleColor: DefaultStyle.main1_500_main
-	property string text
 	property string details
     //: "Confirmer"
     property string firstButtonText: firstButtonAccept ? qsTr("dialog_confirm")
@@ -35,7 +33,7 @@ Popup {
 	property alias secondButton: secondButtonId
 	property bool firstButtonAccept: true
 	property bool secondButtonAccept: false
-	property string accessibleMessage: [title, text, details].filter(function (part) { return part && part.length > 0 }).join(", ")
+	accessibleMessage: [title, description, details].filter(function (part) { return part && part.length > 0 }).join(", ")
 	readonly property bool messageOnDialog: Qt.platform.os === "windows"
 
 	signal accepted()
@@ -76,7 +74,7 @@ Popup {
 
 	contentItem: FocusScope {
 		Accessible.role: Accessible.Dialog
-		Accessible.name: mainItem.messageOnDialog ? mainItem.accessibleMessage : mainItem.title.length > 0 ? mainItem.title : mainItem.text
+		Accessible.name: mainItem.messageOnDialog ? mainItem.accessibleMessage : mainItem.title.length > 0 ? mainItem.title : mainItem.description
 		Accessible.description: mainItem.messageOnDialog ? "" : mainItem.details
 		onParentChanged: if (parent) parent.Accessible.ignored = true
 		implicitWidth: child.implicitWidth
@@ -125,7 +123,7 @@ Popup {
 				visible: text.length != 0
 				Layout.fillWidth: true
 				Layout.alignment: Qt.AlignCenter
-				text: mainItem.text
+				text: mainItem.description
 				font {
                     pixelSize: Typography.p1.pixelSize
                     weight: Typography.p1.weight

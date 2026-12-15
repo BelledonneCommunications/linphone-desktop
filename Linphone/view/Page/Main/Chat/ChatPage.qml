@@ -112,7 +112,7 @@ AbstractMainPage {
         //: Supprimer la conversation ?
         title: qsTr("chat_dialog_delete_chat_title")
         //: "La conversation et tous ses messages seront supprimés."
-        text: qsTr("chat_dialog_delete_chat_message")
+        description: qsTr("chat_dialog_delete_chat_message")
     }
 
     leftPanelContent: Control.StackView {

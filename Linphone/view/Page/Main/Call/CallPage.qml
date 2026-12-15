@@ -93,7 +93,7 @@ AbstractMainPage {
         //: Supprimer l\'historique d\'appels ?
         title: qsTr("history_dialog_delete_all_call_logs_title")
         //: "L'ensemble de votre historique d'appels sera définitivement supprimé."
-        text: qsTr("history_dialog_delete_all_call_logs_message")
+        description: qsTr("history_dialog_delete_all_call_logs_message")
     }
     Dialog {
         id: deleteForUserPopup
@@ -101,7 +101,7 @@ AbstractMainPage {
         //: Supprimer l'historique d\'appels ?
         title: qsTr("history_dialog_delete_call_logs_title")
         //: "L\'ensemble de votre historique d\'appels avec ce correspondant sera définitivement supprimé."
-        text: qsTr("history_dialog_delete_call_logs_message")
+        description: qsTr("history_dialog_delete_call_logs_message")
     }
 
     leftPanelContent: Item {

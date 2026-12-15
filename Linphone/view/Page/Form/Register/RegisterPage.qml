@@ -23,7 +23,7 @@ LoginLayout {
 		//: Phone number validation not available
 		title: qsTr("phone_number_validation_not_available_title")
 		//: Phone number validation is not available, please use email account creation process
-		text: qsTr("phone_number_validation_not_available_text")
+		description: qsTr("phone_number_validation_not_available_text")
 		//: Register with an email
 		firstButtonText: qsTr("register_with_email_button")
 		onAccepted: {

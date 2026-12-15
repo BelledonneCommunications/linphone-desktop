@@ -17,7 +17,12 @@ Dialog {
 	property string domain
 	readonly property string password: passwordEdit.text
 	property var callback// Define cb(var) function
-		
+
+    //: Authentification requise
+    property var overriddenTitle: qsTr("account_settings_dialog_invalid_password_title")
+    //: La connexion a échoué pour le compte %1. Vous pouvez renseigner votre mot de passe à nouveau ou bien vérifier les options de configuration de votre compte.
+    property var overriddenDescription: qsTr("account_settings_dialog_invalid_password_message").arg(mainItem.identity)
+
     topPadding: Utils.getSizeWithScreenRatio(20)
     bottomPadding: Utils.getSizeWithScreenRatio(20)
     leftPadding: Utils.getSizeWithScreenRatio(20)
@@ -37,6 +42,7 @@ Dialog {
         spacing: Utils.getSizeWithScreenRatio(20)
 		id: contentLayout
         Text {
+            text: mainItem.overriddenTitle
             Layout.fillWidth: true
             Layout.preferredWidth: Utils.getSizeWithScreenRatio(250)
             Layout.alignment: Qt.AlignHCenter
@@ -46,8 +52,6 @@ Dialog {
                 pixelSize: Typography.h3.pixelSize
                 weight: Typography.h3.weight
             }
-            //: "Authentification requise"
-            text: qsTr("account_settings_dialog_invalid_password_title")
         }
 		Text {
 			Layout.fillWidth: true
@@ -55,8 +59,7 @@ Dialog {
 			Layout.alignment: Qt.AlignHCenter
 			horizontalAlignment: Text.AlignHCenter
 			wrapMode: Text.Wrap
-            //: La connexion a échoué pour le compte %1. Vous pouvez renseigner votre mot de passe à nouveau ou bien vérifier les options de configuration de votre compte.
-            text: qsTr("account_settings_dialog_invalid_password_message").arg(mainItem.identity)
+            text: mainItem.overriddenDescription
             font.pixelSize: Utils.getSizeWithScreenRatio(16)
             font {
                 pixelSize: Typography.h4.pixelSize

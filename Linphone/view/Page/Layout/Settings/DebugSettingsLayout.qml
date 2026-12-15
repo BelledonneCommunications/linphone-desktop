@@ -30,7 +30,7 @@ AbstractSettingsLayout {
 	Dialog {
 		id: deleteLogs
         //: "Les traces de débogage seront supprimées. Souhaitez-vous continuer ?"
-        text: qsTr("settings_debug_clean_logs_message")
+        description: qsTr("settings_debug_clean_logs_message")
 		onAccepted: SettingsCpp.cleanLogs()
 	}
 	
@@ -41,7 +41,7 @@ AbstractSettingsLayout {
 	Dialog {
 		id: shareLogs
         //: "Les traces de débogage ont été téléversées. Comment souhaitez-vous partager le lien ? "
-        text: qsTr("settings_debug_share_logs_message")
+        description: qsTr("settings_debug_share_logs_message")
 		buttons: [
 			BigButton {
                 //: "Presse-papier"

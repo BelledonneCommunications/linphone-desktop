@@ -46,7 +46,7 @@ ApplicationWindow {
             property var callback: requestDialog?.result
             signal closePopup(int index)
             onClosed: closePopup(index)
-            text: requestDialog?.message
+            description: requestDialog?.description
             details: requestDialog?.details
             firstButtonAccept: title.length === 0
             secondButtonAccept: title.length !== 0
@@ -291,7 +291,7 @@ ApplicationWindow {
 
     function showConfirmationLambdaPopup(title,text, details, callback, firstButtonText, secondButtonText, customContent){
         console.log("Showing confirmation lambda popup")
-        var popup = confirmPopupComp.createObject(popupLayout, {"title": title, "text": text, "details":details,"callback":callback})
+        var popup = confirmPopupComp.createObject(popupLayout, {"title": title, "description": text, "details":details,"callback":callback})
         if (firstButtonText != undefined) popup.firstButtonText = firstButtonText
         if (secondButtonText != undefined) popup.secondButtonText = secondButtonText
         if (customContent != undefined) popup.content = customContent

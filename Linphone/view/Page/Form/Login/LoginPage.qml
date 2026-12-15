@@ -148,7 +148,7 @@ LoginLayout {
         //: "Télécharger une configuration distante"
         title: qsTr('assistant_login_download_remote_config')
         //: 'Veuillez entrer le lien de configuration qui vous a été fourni :'
-        text: qsTr('assistant_login_remote_provisioning_url')
+        description: qsTr('assistant_login_remote_provisioning_url')
 
         firstButton.text: qsTr("cancel")
 		firstButtonAccept: false

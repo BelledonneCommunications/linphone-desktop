@@ -99,7 +99,7 @@ AbstractWindow {
 	property bool authenticationPopupOpened: false
 	Component {
 		id: authenticationPopupComp
-		AuthenticationDialog{
+		AuthenticationDialog {
 			onOpened: mainWindow.authenticationPopupOpened = true
 			onClosed: {
 				mainWindow.authenticationPopupOpened = false
@@ -116,7 +116,7 @@ AbstractWindow {
 		console.log("Showing authentication dialog")
 		var popup = authenticationPopupComp.createObject(mainWindow, {"identity": identity, "domain": domain, "callback":callback})	// Callback ownership is not passed
 		popup.open()
-		popup.announce()
+		popup.announceMessage()
 	}
 
 	Connections {
