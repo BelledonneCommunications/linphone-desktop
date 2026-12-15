@@ -75,8 +75,7 @@ When("the user enter a filter in the contact list", function(context) {
     } else {
         var contactList = L.waitForNamed("contactList", 3000);
         test.verify(contactList.count != 0, "Contact list is not empty");
-        CallPage.getFirstContactAddress();
-        var addressCalled = contactList.firstContactAddress;
+        var addressCalled = CallPage.getFirstContactAddress();
         test.log("Address to filter " + addressCalled);
         CallPage.filterNewGroupCallList(addressCalled);
         context.userData["addressCalled"] = addressCalled;

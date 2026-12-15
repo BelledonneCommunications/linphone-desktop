@@ -9,7 +9,8 @@ import {tr} from "translate.js";
 import {WelcomePage} from "welcomePage.js";
 
 Given("Linphone is showing the new group call form", function(context) {
-    App.launchInstance("set-disable-info-popup-autoclose");
+    if (!App.windowVisible())
+        App.launchInstance("test");
     WelcomePage.skipIfPresent();
     CallPage.open();
     if (!CallPage.newCallFormVisible(2000) && !CallPage.newGroupCallFormVisible(2000)) {
@@ -21,19 +22,21 @@ Given("Linphone is showing the new group call form", function(context) {
 });
 
 When("the user starts a group call without a group name", function(context) {
-    var mainWindow = App.window(3000);
     L.clickNamed("groupCallButton", 100);
-
     context.userData = {};
-    context.userData.noNamePopupfound = waitFor(function() {
+    context.userData["noNamePopupfound"] = waitFor(function() {
         var popupDescription = L.waitForNamed("infoPopupDescription", 2000);
-        test.log("popup description is " + popupDescription.text);
-        return (popupDescription.text == tr("CallPage", "group_call_error_must_have_name"));
+        test.log("popup description is " + (popupDescription ? popupDescription.text : "NULL"));
+        return (popupDescription &&
+                popupDescription.text == tr("CallPage", "group_call_error_must_have_name"));
     }, 5000);
+    test.log("popup appeared : " + context.userData["noNamePopupfound"]);
 });
 
 Then("the user is informed that a name must be given to the group", function(context) {
-    test.verify(context.userData.noNamePopupfound, "No participant popup has been displayed");
+    test.verify(context.userData["noNamePopupfound"],
+                "Name must be provided popup has been displayed");
+    context.userData["noNamePopupfound"] = false;
 });
 
 Step("the call is not launched", function(context) {
@@ -42,14 +45,14 @@ Step("the call is not launched", function(context) {
 });
 
 When("the user starts a group call without participants", function(context) {
+    L.clickNamed("groupCallButton", 100);
     var groupName = L.waitForNamed("groupName");
     if (!groupName) {
         test.fatal("Group name field has not been found");
     } else {
         L.fill(groupName, "Group call");
-        var mainWindow = App.window(10000);
         L.clickNamed("groupCallButton");
-        context.userData.noParticipantPopupFound = waitFor(function() {
+        context.userData["noParticipantPopupFound"] = waitFor(function() {
             var popupDescription = L.waitForNamed("infoPopupDescription", 5000);
             var popupText = popupDescription.text;
             test.log("popup description is " + popupText);
@@ -60,17 +63,9 @@ When("the user starts a group call without participants", function(context) {
 
 Then("the user is informed that at least one participant must be added to the group",
      function(context) {
-         var popupDescriptions = L.shownWithName("infoPopupDescription", 1000);
-         var found = false;
-         for (var i = 0; i < popupDescriptions.length; ++i) {
-             if (popupDescriptions[i].text == tr("CallPage", "group_call_error_no_participant")) {
-                 found = true;
-                 break;
-             }
-         }
-         test.log("popup description found " + found);
-         test.verify(found, "No participant popup is displayed");
-         var mainWindow = App.window(10000);
+         test.verify(context.userData["noParticipantPopupFound"],
+                     "No participant popup has been displayed");
+         context.userData["noParticipantPopupFound"] = false;
      });
 
 When("the user enter a filter in the contact list", function(context) {
@@ -79,8 +74,7 @@ When("the user enter a filter in the contact list", function(context) {
         test.fatal("contact list not found");
     } else {
         test.verify(contactList.count != 0, "Contact list is not empty");
-        CallPage.getFirstContactAddress();
-        var addressCalled = contactList.firstContactAddress;
+        var addressCalled = CallPage.getFirstContactAddress();
         test.log("Address to filter " + addressCalled);
         CallPage.filterNewGroupCallList(addressCalled);
         context.userData["addressCalled"] = addressCalled;
@@ -92,6 +86,30 @@ Then("the contact list only shows the contacts corresponding to the filter", fun
     test.log("List filtered with " + addressCalled);
     var isFiltered = CallPage.newCallListIsFilteredWith(addressCalled);
     test.verify(isFiltered, "Contact list filtered");
+});
+
+When("the user select at least one participant", function(context) {
+    var contactList = L.waitForNamed("contactList");
+    if (!contactList) {
+        test.fatal("contact list not found");
+    } else {
+        CallPage.clickFirstContact();
+    }
+});
+
+Given("the user did not enter a name for the call", function() {
+    var groupName = L.waitForNamed("groupName");
+    if (!groupName) {
+        test.fatal("Group name field has not been found");
+    } else {
+        L.fill(groupName, "");
+    }
+});
+
+Then("the user is asked to enter a name for the group call", function(context) {
+    test.verify(context.userData["noNamePopupfound"],
+                "Name must be provided popup has been displayed");
+    context.userData["noNamePopupfound"] = false;
 });
 
 Given("the user has selected at least one participant", function(context) {
@@ -114,7 +132,15 @@ When("the user enters a name for the group call", function(context) {
     }
 });
 
-Step("the user starts the call", function(context) { L.clickNamed("groupCallButton"); });
+Step("the user starts the call", function(context) {
+    L.clickNamed("groupCallButton");
+    context.userData["noNamePopupfound"] = waitFor(function() {
+        var popupDescription = L.waitForNamed("infoPopupDescription", 2000);
+        test.log("popup description is " + (popupDescription ? popupDescription.text : "NULL"));
+        return (popupDescription &&
+                popupDescription.text == tr("CallPage", "group_call_error_must_have_name"));
+    }, 5000);
+});
 
 Then("a group call starts with the name given by the user", function(context) {
     var groupName = context.userData["groupName"];
