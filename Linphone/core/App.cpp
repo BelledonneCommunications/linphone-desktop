@@ -1747,12 +1747,13 @@ bool App::generateDesktopFile(const QString &confPath, bool remove, bool openInB
 // On MAC, URI handlers call the application with no arguments and pass them in event loop.
 bool App::event(QEvent *event) {
 	if (event->type() == QEvent::FileOpen) {
-		const QString url = static_cast<QFileOpenEvent *>(event)->url().toString();
+		const QString url = DesktopTools::fileOpenUrl(static_cast<QFileOpenEvent *>(event)->url());
+		if (url.isEmpty()) qWarning() << "Ignoring malformed macOS telephone link";
 		if (isSecondary()) {
-			sendMessage(url.toLocal8Bit(), -1);
+			if (!url.isEmpty()) sendMessage(url.toLocal8Bit(), -1);
 			::exit(EXIT_SUCCESS);
 		}
-		receivedMessage(0, url.toLocal8Bit());
+		if (!url.isEmpty()) receivedMessage(0, url.toLocal8Bit());
 	} else if (event->type() == QEvent::ApplicationStateChange) {
 		if (getAccountList()) {
 			for (int i = 0; i < getAccountList()->rowCount(); ++i) {
