@@ -234,8 +234,6 @@ Button {
             }
         }
 
-        Accessible.role: mainItem.isMenu ? Accessible.PopupMenu : Accessible.Dialog
-        Accessible.name: mainItem.Accessible.name
         onAboutToShow: if (mainItem.isMenu) mainItem.exposeMenuItems(popup.contentItem)
         onOpened: {
             if (mainItem.isMenu)
