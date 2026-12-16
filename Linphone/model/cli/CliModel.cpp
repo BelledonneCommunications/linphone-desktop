@@ -466,7 +466,7 @@ void CliModel::executeCommand(QString command) { //, CommandFormat *format) {
 			if (!ok) {
 				qWarning()
 				    << QStringLiteral("Not a valid URI: `%1` Unsupported scheme: `%2`.").arg(command).arg(scheme);
-				Utils::showInformationPopup("info_popup_error_title",
+				Utils::showInformationPopup(Utils::tr("info_popup_error_title"),
 				                            //: "Not a valid URI: `%1` Unsupported scheme: `%2`."
 				                            tr("info_popup_cli_unsupported_scheme_message").arg(command).arg(scheme),
 				                            false);
