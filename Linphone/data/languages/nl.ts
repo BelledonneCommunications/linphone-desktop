@@ -1094,6 +1094,16 @@
         <extracomment>&quot;Conversation&quot;</extracomment>
         <translation>Conversatie</translation>
     </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/CallHistoryLayout.qml" line="222"/>
+        <source>RTT</source>
+        <translation>RTT</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/CallHistoryLayout.qml" line="223"/>
+        <source>Start an RTT call with %1</source>
+        <translation>Een RTT-gesprek met %1 starten</translation>
+    </message>
 </context>
 <context>
     <name>CallHistoryListView</name>

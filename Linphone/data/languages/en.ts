@@ -1099,6 +1099,16 @@
         <extracomment>&quot;Appel Video&quot;</extracomment>
         <translation>Video call</translation>
     </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/CallHistoryLayout.qml" line="222"/>
+        <source>RTT</source>
+        <translation>RTT</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/CallHistoryLayout.qml" line="223"/>
+        <source>Start an RTT call with %1</source>
+        <translation>Start an RTT call with %1</translation>
+    </message>
 </context>
 <context>
     <name>CallHistoryListView</name>

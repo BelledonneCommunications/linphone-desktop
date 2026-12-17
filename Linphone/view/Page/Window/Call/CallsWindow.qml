@@ -36,6 +36,35 @@ AbstractWindow {
     // Chat related to call
     property var chatObj
     property ChatGui chat: chatObj && chatObj.value || null
+    property var realtimeTextPanelCallIds: new Set()
+
+    function showChatPanel() {
+        rightPanel.visible = true
+        if (!rightPanel.contentLoader.item || rightPanel.contentLoader.item.objectName !== "chatPanel")
+            rightPanel.replace(chatPanel)
+        chatPanelButton.checked = true
+    }
+
+    function showRealtimeTextPanel() {
+        if (SettingsCpp.disableChatFeature || !call || isConference
+                || !call.core.realtimeTextAvailable || !call.core.callId
+                || realtimeTextPanelCallIds.has(call.core.callId))
+            return
+        realtimeTextPanelCallIds.add(call.core.callId)
+        showChatPanel()
+    }
+
+    onCallChanged: Qt.callLater(showRealtimeTextPanel)
+
+    Connections {
+        target: mainWindow.call ? mainWindow.call.core : null
+        function onRealtimeTextAvailableChanged() {
+            Qt.callLater(mainWindow.showRealtimeTextPanel)
+        }
+        function onCallIdChanged() {
+            Qt.callLater(mainWindow.showRealtimeTextPanel)
+        }
+    }
 
     property int conferenceLayout: call && call.core.conferenceVideoLayout || 0
     property bool cameraEnabled: call && call.core.cameraEnabled
@@ -88,11 +117,20 @@ AbstractWindow {
 
     function recountConnectedCalls() {
         var n = 0
+        var activeCallIds = new Set()
+        var callIdsReady = true
         for (var i = 0; i < callWatchers.count; ++i) {
             var watcher = callWatchers.objectAt(i)
             if (watcher && watcher.connected) ++n
+            if (watcher && watcher.callId) activeCallIds.add(watcher.callId)
+            else callIdsReady = false
         }
         connectedCallCount = n
+        if (callIdsReady) {
+            for (var callId of realtimeTextPanelCallIds) {
+                if (!activeCallIds.has(callId)) realtimeTextPanelCallIds.delete(callId)
+            }
+        }
     }
 
     Instantiator {
@@ -101,6 +139,7 @@ AbstractWindow {
         onObjectAdded: mainWindow.recountConnectedCalls()
         onObjectRemoved: mainWindow.recountConnectedCalls()
         delegate: QtObject {
+            readonly property string callId: modelData && modelData.core ? modelData.core.callId : ""
             readonly property int callState: modelData && modelData.core ? modelData.core.state : -1
             readonly property bool connected: callState === LinphoneEnums.CallState.StreamsRunning
                 || callState === LinphoneEnums.CallState.Connected
@@ -143,6 +182,7 @@ AbstractWindow {
         } else if (callState === LinphoneEnums.CallState.StreamsRunning) {
             if (!mainWindow.chat && (!mainWindow.conference || mainWindow.conference.core.isChatEnabled))
                 mainWindow.chatObj = UtilsCpp.getCurrentCallChat(mainWindow.call)
+            Qt.callLater(showRealtimeTextPanel)
         } else if (callState === LinphoneEnums.CallState.Error
                    || callState === LinphoneEnums.CallState.End) {
             zrtpValidation.close()
@@ -1941,8 +1981,7 @@ AbstractWindow {
                         }
                         onToggled: {
                             if (checked) {
-                                rightPanel.visible = true
-                                rightPanel.replace(chatPanel)
+                                mainWindow.showChatPanel()
                             } else {
                                 rightPanel.visible = false
                             }
