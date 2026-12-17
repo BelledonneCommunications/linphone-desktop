@@ -27,6 +27,7 @@
 #include <QVariantList>
 // =============================================================================
 class VideoSourceDescriptorModel;
+class QUrl;
 class QWindow;
 
 class DesktopTools : public QObject {
@@ -43,6 +44,7 @@ public:
 	void setScreenSaverStatus(bool status);
 
 	static void init(); // Do first initialization
+	static QString fileOpenUrl(const QUrl &url);
 	static void applicationStateChanged(Qt::ApplicationState currentState);
 
 	// Not used yet because AVSession request automatically permissions when trying to record something.
