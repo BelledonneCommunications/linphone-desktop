@@ -32,6 +32,20 @@
 
 DEFINE_ABSTRACT_OBJECT(CallCore)
 
+namespace {
+// Keep only a bounded in-memory transcript for this call. SDK message storage
+// remains governed by its existing configuration.
+QString boundedRealtimeText(QString text) {
+	constexpr qsizetype limit = 32768;
+	if (text.size() <= limit) return text;
+	auto start = text.indexOf(QLatin1Char('\n'), text.size() - limit);
+	if (start >= 0 && start + 1 < text.size()) text.remove(0, start + 1);
+	else text = text.right(limit);
+	if (!text.isEmpty() && text.front().isLowSurrogate()) text.remove(0, 1);
+	return text;
+}
+} // namespace
+
 /***********************************************************************/
 
 ZrtpStats ZrtpStats::operator=(ZrtpStats s) {
@@ -176,6 +190,9 @@ CallCore::CallCore(const std::shared_ptr<linphone::Call> &call) : QObject(nullpt
 	auto settingsModel = SettingsModel::getInstance();
 	mMicrophoneVolume = call->getRecordVolume();
 	mRecordable = mState == LinphoneEnums::CallState::StreamsRunning;
+	mRealtimeTextEnabled = mCallModel->getRealtimeTextEnabled();
+	mRealtimeTextAvailable = mCallModel->getRealtimeTextAvailable();
+	mRealtimeTextUpdating = mCallModel->getRealtimeTextUpdating();
 	mConferenceVideoLayout = LinphoneEnums::fromLinphone(SettingsModel::getInstance()->getDefaultConferenceLayout());
 	auto videoSource = call->getVideoSource();
 	mVideoSourceDescriptor = VideoSourceDescriptorCore::create(videoSource ? videoSource->clone() : nullptr);
@@ -190,6 +207,85 @@ CallCore::~CallCore() {
 
 void CallCore::setSelf(QSharedPointer<CallCore> me) {
 	mCallModelConnection = SafeConnection<CallCore, CallModel>::create(me, mCallModel);
+	mCallModelConnection->makeConnectToCore(&CallCore::lSetRealtimeTextEnabled, [this](bool enabled) {
+		mCallModelConnection->invokeToModel([this, enabled]() { mCallModel->setRealtimeTextEnabled(enabled); });
+	});
+	mCallModelConnection->makeConnectToCore(&CallCore::lSendRealtimeText, [this](const QString &text,
+	                                                                             quint64 revision) {
+		mCallModelConnection->invokeToModel([this, text, revision]() { mCallModel->sendRealtimeText(text, revision); });
+	});
+	mCallModelConnection->makeConnectToCore(&CallCore::lCommitRealtimeText, [this](quint64 revision) {
+		mCallModelConnection->invokeToModel([this, revision]() { mCallModel->commitRealtimeText(revision); });
+	});
+	mCallModelConnection->makeConnectToModel(&CallModel::realtimeTextEnabledChanged, [this](bool enabled) {
+		mCallModelConnection->invokeToCore([this, enabled]() {
+			if (mRealtimeTextEnabled == enabled) return;
+			mRealtimeTextEnabled = enabled;
+			emit realtimeTextEnabledChanged();
+		});
+	});
+	mCallModelConnection->makeConnectToModel(&CallModel::realtimeTextAvailableChanged, [this](bool available) {
+		mCallModelConnection->invokeToCore([this, available]() {
+			if (mRealtimeTextAvailable == available) return;
+			mRealtimeTextAvailable = available;
+			emit realtimeTextAvailableChanged();
+		});
+	});
+	mCallModelConnection->makeConnectToModel(&CallModel::realtimeTextUpdatingChanged, [this](bool updating) {
+		mCallModelConnection->invokeToCore([this, updating]() {
+			if (mRealtimeTextUpdating == updating) return;
+			mRealtimeTextUpdating = updating;
+			emit realtimeTextUpdatingChanged();
+		});
+	});
+	mCallModelConnection->makeConnectToModel(&CallModel::realtimeTextReceived, [this](const QString &text,
+	                                                                                  bool committed) {
+		mCallModelConnection->invokeToCore([this, text, committed]() {
+			updateRealtimeTextMessage(false, text, committed);
+			if (mRealtimeTextRemoteHistory.size() + text.size() + (committed ? 1 : 0) > 32768)
+				markRealtimeTextHistoryTrimmed();
+			if (committed) {
+				mRealtimeTextRemoteHistory = boundedRealtimeText(mRealtimeTextRemoteHistory + text + QLatin1Char('\n'));
+				mRealtimeTextRemoteText = mRealtimeTextRemoteHistory;
+			} else {
+				mRealtimeTextRemoteText = boundedRealtimeText(mRealtimeTextRemoteHistory + text);
+			}
+			emit realtimeTextRemoteTextChanged();
+		});
+	});
+	mCallModelConnection->makeConnectToModel(
+	    &CallModel::realtimeTextSent, [this](const QString &text, bool committed, quint64 revision) {
+		    mCallModelConnection->invokeToCore([this, text, committed, revision]() {
+			    updateRealtimeTextMessage(true, text, committed);
+			    mRealtimeTextDraft = committed ? QString() : text;
+			    emit realtimeTextDraftChanged();
+			    if (!committed) return;
+			    if (mRealtimeTextLocalText.size() + text.size() + 1 > 32768) markRealtimeTextHistoryTrimmed();
+			    mRealtimeTextLocalText = boundedRealtimeText(mRealtimeTextLocalText + text + QLatin1Char('\n'));
+			    emit realtimeTextLocalTextChanged();
+			    mRealtimeTextCommitting = false;
+			    emit realtimeTextCommittingChanged();
+			    emit realtimeTextLineCommitted();
+		    });
+	    });
+	mCallModelConnection->makeConnectToModel(&CallModel::realtimeTextError,
+	                                         [this](const QString &message, quint64 revision) {
+		                                         mCallModelConnection->invokeToCore([this, message, revision]() {
+			                                         // A failed older edit must never roll back text already replaced
+			                                         // by a newer edit.
+			                                         if (revision != 0 && revision != mLatestRealtimeTextRevision)
+				                                         return;
+			                                         mRealtimeTextError = message;
+			                                         if (!message.isEmpty() && mRealtimeTextCommitting) {
+				                                         mRealtimeTextCommitting = false;
+				                                         emit realtimeTextCommittingChanged();
+			                                         }
+			                                         emit realtimeTextErrorChanged();
+		                                         });
+	                                         });
+	mCallModelConnection->makeConnectToModel(&CallModel::realtimeTextHistoryTrimmed, [this]() {
+		mCallModelConnection->invokeToCore([this]() { markRealtimeTextHistoryTrimmed(); });
+	});
 	mCallModelConnection->makeConnectToCore(&CallCore::lSetMicrophoneMuted, [this](bool isMuted) {
 		mCallModelConnection->invokeToModel([this, isMuted]() { mCallModel->setMicrophoneMuted(isMuted); });
 	});
@@ -276,6 +372,8 @@ void CallCore::setSelf(QSharedPointer<CallCore> me) {
 	mCallModelConnection->makeConnectToModel(&CallModel::stateChanged, [this](std::shared_ptr<linphone::Call> call,
 	                                                                          linphone::Call::State state,
 	                                                                          const std::string &message) {
+		const auto callLog = call ? call->getCallLog() : nullptr;
+		const auto callId = callLog ? Utils::coreStringToAppString(callLog->getCallId()) : QString();
 		bool isConf = call && call->getConference() != nullptr;
 		auto subject = call->getConference() ? Utils::coreStringToAppString(call->getConference()->getSubject()) : "";
 		if (state == linphone::Call::State::Connected) {
@@ -295,7 +393,14 @@ void CallCore::setSelf(QSharedPointer<CallCore> me) {
 			// so it can't be used at this point
 			setIsConference(isConf);
 		});
-		mCallModelConnection->invokeToCore([this, state, message]() { setState(LinphoneEnums::fromLinphone(state)); });
+		mCallModelConnection->invokeToCore([this, state, message, callId]() {
+			// OutgoingInit has no Call-ID yet. Refresh once the SIP dialog supplies it.
+			if (!callId.isEmpty() && mCallId != callId) {
+				mCallId = callId;
+				emit callIdChanged();
+			}
+			setState(LinphoneEnums::fromLinphone(state));
+		});
 	});
 	mCallModelConnection->makeConnectToModel(&CallModel::statusChanged, [this](linphone::Call::Status status) {
 		mCallModelConnection->invokeToCore([this, status]() { setStatus(LinphoneEnums::fromLinphone(status)); });
@@ -551,6 +656,76 @@ void CallCore::setSelf(QSharedPointer<CallCore> me) {
 }
 
 DEFINE_GET_SET_API(CallCore, bool, isStarted, IsStarted)
+
+void CallCore::setRealtimeTextEnabled(bool enabled) {
+	mustBeInMainThread(log().arg(Q_FUNC_INFO));
+	mRealtimeTextError.clear();
+	emit realtimeTextErrorChanged();
+	emit lSetRealtimeTextEnabled(enabled);
+}
+
+void CallCore::sendRealtimeText(const QString &text) {
+	mustBeInMainThread(log().arg(Q_FUNC_INFO));
+	emit lSendRealtimeText(text, ++mLatestRealtimeTextRevision);
+}
+
+void CallCore::commitRealtimeText() {
+	mustBeInMainThread(log().arg(Q_FUNC_INFO));
+	if (mRealtimeTextCommitting) return;
+	mRealtimeTextCommitting = true;
+	emit realtimeTextCommittingChanged();
+	emit lCommitRealtimeText(++mLatestRealtimeTextRevision);
+}
+
+void CallCore::markRealtimeTextHistoryTrimmed() {
+	if (mRealtimeTextHistoryTrimmed) return;
+	mRealtimeTextHistoryTrimmed = true;
+	emit realtimeTextHistoryTrimmedChanged();
+}
+
+void CallCore::updateRealtimeTextMessage(bool outgoing, const QString &text, bool committed) {
+	auto &currentId = outgoing ? mLocalRealtimeTextMessageId : mRemoteRealtimeTextMessageId;
+	qsizetype index = -1;
+	for (qsizetype i = 0; i < mRealtimeTextMessages.size(); ++i) {
+		if (mRealtimeTextMessages.at(i).toMap().value("id").toInt() == currentId) {
+			index = i;
+			break;
+		}
+	}
+	// An empty acknowledgement is not the start of a new live bubble.
+	if (index < 0 && text.isEmpty() && !committed) return;
+	if (index < 0) {
+		currentId = ++mNextRealtimeTextMessageId;
+		index = mRealtimeTextMessages.size();
+		mRealtimeTextMessages.append(
+		    QVariantMap{{"id", currentId}, {"outgoing", outgoing}, {"text", text}, {"committed", committed}});
+	} else {
+		auto message = mRealtimeTextMessages.at(index).toMap();
+		if (message.value("text").toString() == text && message.value("committed").toBool() == committed) return;
+		message.insert("text", text);
+		message.insert("committed", committed);
+		mRealtimeTextMessages[index] = message;
+	}
+	if (committed) currentId = -1;
+	qsizetype characters = 0;
+	for (const auto &message : mRealtimeTextMessages)
+		characters += message.toMap().value("text").toString().size();
+	while (mRealtimeTextMessages.size() > 200 || characters > 65536) {
+		// Keep both active bubbles, even if a participant continues a long line.
+		qsizetype oldestCommitted = -1;
+		for (qsizetype i = 0; i < mRealtimeTextMessages.size(); ++i) {
+			if (mRealtimeTextMessages.at(i).toMap().value("committed").toBool()) {
+				oldestCommitted = i;
+				break;
+			}
+		}
+		if (oldestCommitted < 0) break;
+		characters -= mRealtimeTextMessages.at(oldestCommitted).toMap().value("text").toString().size();
+		mRealtimeTextMessages.removeAt(oldestCommitted);
+		markRealtimeTextHistoryTrimmed();
+	}
+	emit realtimeTextMessagesChanged();
+}
 
 QString CallCore::getRemoteAddress() const {
 	return mRemoteAddress;

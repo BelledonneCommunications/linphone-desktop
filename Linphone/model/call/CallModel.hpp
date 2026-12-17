@@ -27,6 +27,7 @@
 #include "tool/LinphoneEnums.hpp"
 
 #include <QObject>
+#include <QString>
 #include <QTimer>
 #include <linphone++/linphone.hh>
 
@@ -89,6 +90,12 @@ public:
 	void enableVideo(bool enable);
 	bool videoEnabled() const;
 	static void activateLocalVideo(std::shared_ptr<linphone::CallParams> &params, bool enable);
+	bool getRealtimeTextEnabled() const;
+	bool getRealtimeTextAvailable() const;
+	bool getRealtimeTextUpdating() const;
+	void setRealtimeTextEnabled(bool enabled);
+	void sendRealtimeText(const QString &editedText, quint64 revision);
+	void commitRealtimeText(quint64 revision = 0);
 
 	static bool isDtmfSendable(linphone::Call::State state);
 	void queueDtmfs(const QList<QPair<int, QChar>> &dtmfs);
@@ -116,15 +123,41 @@ signals:
 	void videoDescriptorChanged();
 	void errorMessageChanged(const QString &error);
 	void dtmfProcessed(int id, bool sent);
+	void realtimeTextEnabledChanged(bool enabled);
+	void realtimeTextAvailableChanged(bool available);
+	void realtimeTextUpdatingChanged(bool updating);
+	void realtimeTextReceived(const QString &currentLine, bool committed);
+	void realtimeTextSent(const QString &acceptedCurrentLine, bool committed, quint64 revision);
+	void realtimeTextError(const QString &message, quint64 revision);
+	void realtimeTextHistoryTrimmed();
 
 private:
 	bool sendDtmf(QChar key);
 	void processDtmfQueue();
+	void updateRealtimeTextState();
+	void setRealtimeTextUpdating(bool updating);
+	bool ensureRealtimeTextMessage(quint64 revision = 0);
+	void receiveRealtimeText(const std::shared_ptr<linphone::ChatRoom> &room);
+	void rejectRealtimeText(const QString &message, quint64 revision = 0);
 
 	QTimer mDurationTimer;
 	QTimer mMicroVolumeTimer;
 	QTimer mDtmfTimer;
 	QList<QPair<int, QChar>> mDtmfQueue;
+	QTimer mRealtimeTextUpdateTimer;
+	std::shared_ptr<linphone::ChatMessage> mRealtimeTextMessage;
+	QString mRealtimeTextDraft;
+	bool mRealtimeTextLastInputRejected = false;
+	QString mRealtimeTextReceivedLine;
+	bool mRealtimeTextEnabled = false;
+	bool mRealtimeTextAvailable = false;
+	bool mRealtimeTextUpdating = false;
+	bool mRealtimeTextRequested = false;
+	bool mRealtimeTextReceivedCarriageReturn = false;
+	bool mRealtimeTextHistoryTrimmed = false;
+	static constexpr int gRealtimeTextMaxDraftLength = 4096;
+	static constexpr qsizetype gRealtimeTextReceiveWindow = 32768;
+	static constexpr int gRealtimeTextUpdateTimeout = 35000;
 	std::shared_ptr<linphone::Conference> mConference;
 	LinphoneEnums::ConferenceLayout mConferenceVideoLayout;
 	static constexpr int gDtmfSoundDelay = 200;

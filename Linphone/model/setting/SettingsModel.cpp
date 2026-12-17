@@ -50,6 +50,7 @@ SettingsModel::SettingsModel() {
 	});
 	auto core = CoreModel::getInstance()->getCore();
 	mConfig = core->getConfig();
+	linphone_core_enable_realtime_text(core->cPtr(), getRealtimeTextEnabled());
 	CoreModel::getInstance()->getLogger()->applyConfig(mConfig);
 	// Only activate on enabled. If not, we should keep old configuration.
 	if (dndEnabled()) enableDnd(true);
@@ -522,6 +523,21 @@ void SettingsModel::setAutoDownloadReceivedFiles(bool status) {
 	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
 	CoreModel::getInstance()->getCore()->setMaxSizeForAutoDownloadIncomingFiles(status ? 0 : -1);
 	emit autoDownloadReceivedFilesChanged(status);
+}
+
+bool SettingsModel::getRealtimeTextEnabled() const {
+	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
+	return !!mConfig->getInt(UiSection, "realtime_text_enabled",
+	                         CoreModel::getInstance()->getCore()->realtimeTextEnabled());
+}
+
+void SettingsModel::setRealtimeTextEnabled(bool enabled) {
+	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
+	auto core = CoreModel::getInstance()->getCore();
+	// The SDK setter changes only the running core; persist the app preference too.
+	mConfig->setInt(UiSection, "realtime_text_enabled", enabled);
+	linphone_core_enable_realtime_text(core->cPtr(), enabled);
+	emit realtimeTextEnabledChanged(enabled);
 }
 
 bool SettingsModel::getDisplayNotificationContent() const {
@@ -1104,6 +1120,8 @@ void SettingsModel::setDownloadFolder(const QString &downloadFolder) {
 
 // clang-format off
 void SettingsModel::notifyConfigReady(){
+	linphone_core_enable_realtime_text(CoreModel::getInstance()->getCore()->cPtr(), getRealtimeTextEnabled());
+	emit realtimeTextEnabledChanged(getRealtimeTextEnabled());
 	DEFINE_NOTIFY_CONFIG_READY(disableChatFeature, DisableChatFeature)
 	DEFINE_NOTIFY_CONFIG_READY(hideNotificationCounter, HideNotificationCounter)
 	emit disableMeetingsFeatureChanged();

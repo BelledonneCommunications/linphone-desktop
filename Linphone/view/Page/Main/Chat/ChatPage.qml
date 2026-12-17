@@ -428,6 +428,7 @@ AbstractMainPage {
             }
             SelectedChatView {
                 id: selectedChatView
+                realtimeTextConversationEnabled: true
                 visible: chat != undefined
                 anchors.fill: parent
                 chat: mainItem.selectedChatGui ? mainItem.selectedChatGui : null

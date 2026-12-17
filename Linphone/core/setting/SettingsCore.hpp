@@ -49,6 +49,8 @@ public:
 	Q_PROPERTY(bool showPastMeetings READ getShowPastMeetings WRITE setShowPastMeetings NOTIFY showPastMeetingsChanged)
 	Q_PROPERTY(bool autoDownloadReceivedFiles READ getAutoDownloadReceivedFiles WRITE setAutoDownloadReceivedFiles
 	               NOTIFY autoDownloadReceivedFilesChanged)
+	Q_PROPERTY(bool realtimeTextEnabled READ getRealtimeTextEnabled WRITE setRealtimeTextEnabled
+	               NOTIFY realtimeTextEnabledChanged)
 	Q_PROPERTY(QString downloadFolder READ getDownloadFolder WRITE setDownloadFolder NOTIFY downloadFolderChanged)
 	Q_PROPERTY(bool displayNotificationContent READ getDisplayNotificationContent WRITE setDisplayNotificationContent
 	               NOTIFY displayNotificationContentChanged)
@@ -184,6 +186,11 @@ public:
 		return mAutoDownloadReceivedFiles;
 	}
 	void setAutoDownloadReceivedFiles(bool enabled);
+
+	bool getRealtimeTextEnabled() {
+		return mRealtimeTextEnabled;
+	}
+	void setRealtimeTextEnabled(bool enabled);
 
 	QString getDownloadFolder() const;
 	void setDownloadFolder(QString folder);
@@ -394,6 +401,7 @@ signals:
 	void hidEnabledChanged();
 	void noiseSuppressionEnabledChanged();
 	void autoDownloadReceivedFilesChanged();
+	void realtimeTextEnabledChanged();
 	void downloadFolderChanged();
 	void displayNotificationContentChanged();
 
@@ -510,6 +518,7 @@ private:
 	bool mHidEnabled;
 	bool mNoiseSuppressionEnabled;
 	bool mAutoDownloadReceivedFiles;
+	bool mRealtimeTextEnabled;
 	QString mDownloadFolder;
 	bool mDisplayNotificationContent;
 	bool mShowMicSpeakerVuMeter;

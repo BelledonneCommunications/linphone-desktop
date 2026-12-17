@@ -1327,6 +1327,78 @@
         <extracomment>&quot;Server timeout&quot;</extracomment>
         <translation>Server timeout</translation>
     </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="68"/>
+        <location filename="../../model/call/CallModel.cpp" line="275"/>
+        <source>Real-time text could not be updated. Please try again.</source>
+        <translation>Realtime tekst kon niet worden bijgewerkt. Probeer het opnieuw.</translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="254"/>
+        <source>Wait until the call is connected before changing real-time text.</source>
+        <translation>Wacht tot de verbinding tot stand is gekomen voordat je realtime tekst wijzigt.</translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="266"/>
+        <source>Real-time text could not be configured for this call.</source>
+        <translation>Realtime tekst kon niet worden ingesteld voor dit gesprek.</translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="284"/>
+        <source>The real-time text stream is not available.</source>
+        <translation>De tekstverbinding is niet beschikbaar.</translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="293"/>
+        <source>The real-time text stream changed. Please start a new line.</source>
+        <translation>De tekstverbinding is gewijzigd. Begin een nieuwe regel.</translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="298"/>
+        <source>A real-time text message could not be created.</source>
+        <translation>Er kon geen bericht met realtime tekst worden aangemaakt.</translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="308"/>
+        <source>Real-time text is not available while the call is paused or being updated.</source>
+        <translation>Realtime tekst is niet beschikbaar terwijl het gesprek is gepauzeerd of wordt bijgewerkt.</translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="313"/>
+        <source>Finish the current real-time text line before adding more text.</source>
+        <translation>Sluit de huidige regel realtime tekst af voordat je meer tekst toevoegt.</translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="318"/>
+        <source>Send one real-time text line at a time. Use Enter to finish a line.</source>
+        <translation>Verstuur één regel realtime tekst tegelijk. Gebruik Enter om een regel af te sluiten.</translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="322"/>
+        <source>This text contains a character that cannot be sent.</source>
+        <translation>Deze tekst bevat een teken dat niet kan worden verstuurd.</translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="339"/>
+        <location filename="../../model/call/CallModel.cpp" line="347"/>
+        <source>Some real-time text could not be sent. Please try again.</source>
+        <translation>Een deel van de realtime tekst kon niet worden verstuurd. Probeer het opnieuw.</translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="361"/>
+        <source>The last edit could not be sent. Check the text before starting a new line.</source>
+        <translation>De laatste wijziging kon niet worden verstuurd. Controleer de tekst voordat je een nieuwe regel begint.</translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="365"/>
+        <source>The real-time text line could not be finished because the stream is not available.</source>
+        <translation>De regel realtime tekst kon niet worden afgesloten omdat de tekstverbinding niet beschikbaar is.</translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="777"/>
+        <source>The other participant or service did not accept the real-time text change.</source>
+        <translation>De gesprekspartner of dienst heeft de wijziging van realtime tekst niet geaccepteerd.</translation>
+    </message>
 </context>
 <context>
     <name>CallPage</name>
@@ -3170,6 +3242,21 @@ Alleen jouw gesprekspartner kan deze ontsleutelen.</translation>
         <source>settings_chat_download_folder_browse_button</source>
         <extracomment>Browse folders</extracomment>
         <translation>Mappen bladeren</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ChatSettingsLayout.qml" line="41"/>
+        <source>Enable RTT in calls</source>
+        <translation>RTT inschakelen voor gesprekken</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ChatSettingsLayout.qml" line="42"/>
+        <source>Send and receive text as it is typed during calls. Applies to new calls; the other participant must support RTT.</source>
+        <translation>Verstuur en ontvang tekst direct tijdens het typen in een gesprek. Geldt voor nieuwe gesprekken; de gesprekspartner moet RTT ondersteunen.</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ChatSettingsLayout.qml" line="15"/>
+        <source>Real-time text (RTT)</source>
+        <translation>Realtime tekst (RTT)</translation>
     </message>
 </context>
 <context>
@@ -6443,6 +6530,145 @@ Verlooptijd: %1</translation>
     </message>
 </context>
 <context>
+    <name>RealtimeTextPanel</name>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="23"/>
+        <source>Start a call with this contact to use real-time text.</source>
+        <translation>Start een gesprek met dit contact om realtime tekst te gebruiken.</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="24"/>
+        <source>Call ended. You can still read the text below.</source>
+        <translation>Gesprek beëindigd. Je kunt de tekst hieronder nog lezen.</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="25"/>
+        <source>Changing real-time text…</source>
+        <translation>Realtime tekst wijzigen…</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="26"/>
+        <source>Starting a new line…</source>
+        <translation>Een nieuwe regel beginnen…</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="27"/>
+        <source>Each character appears immediately in its chat bubble.</source>
+        <translation>Elk teken verschijnt direct in de chatballon.</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="28"/>
+        <source>Real-time text is paused with the call.</source>
+        <translation>Realtime tekst is samen met het gesprek gepauzeerd.</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="29"/>
+        <source>RTT is not active with this contact.</source>
+        <translation>RTT is niet actief met dit contact.</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="34"/>
+        <source>Real-time text conversation</source>
+        <translation>Gesprek met realtime tekst</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="132"/>
+        <source>Real-time text with %1</source>
+        <translation>Realtime tekst met %1</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="132"/>
+        <source>Real-time text (RTT)</source>
+        <translation>Realtime tekst (RTT)</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="151"/>
+        <source>Start call</source>
+        <translation>Bellen</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="153"/>
+        <source>Start a call for real-time text</source>
+        <translation>Een gesprek starten voor realtime tekst</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="170"/>
+        <source>Earlier text is no longer shown because the conversation view reached its limit.</source>
+        <translation>Eerdere tekst wordt niet meer getoond omdat de gespreksweergave zijn limiet heeft bereikt.</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="185"/>
+        <source>Real-time text chat bubbles</source>
+        <translation>Chatballonnen met realtime tekst</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="202"/>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="261"/>
+        <source>You</source>
+        <translation>Jij</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="202"/>
+        <source>Other side</source>
+        <translation>Gesprekspartner</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="203"/>
+        <source>Live text</source>
+        <translation>Livetekst</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="261"/>
+        <source>Received</source>
+        <translation>Ontvangen</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="261"/>
+        <source>Typing…</source>
+        <translation>Aan het typen…</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="273"/>
+        <source>Live text will appear here in chat bubbles.</source>
+        <translation>Livetekst verschijnt hier in chatballonnen.</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="296"/>
+        <source>Type here. Text is sent immediately.</source>
+        <translation>Typ hier. Tekst wordt direct verstuurd.</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="303"/>
+        <source>Real-time text input</source>
+        <translation>Invoer van realtime tekst</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="304"/>
+        <source>Each character is sent while typing. Press Enter to start a new bubble.</source>
+        <translation>Elk teken wordt tijdens het typen verstuurd. Druk op Enter om een nieuwe chatballon te beginnen.</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="330"/>
+        <source>Pasted line breaks were replaced with spaces.</source>
+        <translation>Regeleinden in geplakte tekst zijn vervangen door spaties.</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="340"/>
+        <source>Enter starts a new bubble.</source>
+        <translation>Enter begint een nieuwe chatballon.</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="347"/>
+        <source>New line</source>
+        <translation>Nieuwe regel</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="350"/>
+        <source>Start a new real-time text bubble</source>
+        <translation>Een nieuwe chatballon met realtime tekst beginnen</translation>
+    </message>
+</context>
+<context>
     <name>RecordListView</name>
     <message>
         <source>meeting_info_cancelled</source>
@@ -7190,6 +7416,26 @@ Neem contact met ons op om deze in te schakelen voor een commercieel project.</t
         <source>conversation_editing_message_title</source>
         <translation>Bericht wordt bewerkt</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="226"/>
+        <source>RTT</source>
+        <translation>RTT</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="235"/>
+        <source>Use real-time text in this conversation</source>
+        <translation>Realtime tekst gebruiken in deze conversatie</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="236"/>
+        <source>Text appears live in chat bubbles during a call.</source>
+        <translation>Tekst verschijnt live in chatballonnen tijdens een gesprek.</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="417"/>
+        <source>Use Conversations to type real-time text.</source>
+        <translation>Gebruik Conversaties om realtime tekst te typen.</translation>
+    </message>
 </context>
 <context>
     <name>SettingsCore</name>
@@ -7394,6 +7640,11 @@ Neem contact met ons op om deze in te schakelen voor een commercieel project.</t
         <location filename="../../model/tool/ToolModel.cpp" line="609"/>
         <source>conversation_message_content_deleted_by_us_label</source>
         <translation>&lt;i&gt;Je hebt dit bericht verwijderd&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../model/tool/ToolModel.cpp" line="390"/>
+        <source>The account for this conversation is no longer available.</source>
+        <translation>Het account voor deze conversatie is niet meer beschikbaar.</translation>
     </message>
 </context>
 <context>

@@ -20,6 +20,8 @@
 
 #include "ChatCore.hpp"
 #include "core/App.hpp"
+#include "core/call/CallGui.hpp"
+#include "core/call/CallList.hpp"
 #include "core/chat/message/content/ChatMessageContentGui.hpp"
 #include "core/friend/FriendCore.hpp"
 #include "core/setting/SettingsCore.hpp"
@@ -30,6 +32,7 @@
 #include "tool/Utils.hpp"
 
 #include <QQuickWindow>
+#include <utility>
 
 DEFINE_ABSTRACT_OBJECT(ChatCore)
 
@@ -119,6 +122,7 @@ ChatCore::~ChatCore() {
 	lDebug() << "[ChatCore] delete" << this;
 	mustBeInMainThread("~" + getClassName());
 	mChatModelConnection->disconnect();
+	mCoreModelConnection->disconnect();
 	emit mChatModel->removeListener();
 }
 
@@ -263,7 +267,7 @@ void ChatCore::setSelf(const QSharedPointer<ChatCore> &me) {
 		    lInfo() << log().arg("Chat message sent in chatroom") << this << mChatModel->getTitle();
 		    QList<QSharedPointer<EventLogCore>> list;
 		    if (eventLog) {
-			    emit CoreModel::getInstance()->messageSent(CoreModel::getInstance()->getCore(), chatRoom, eventLog);
+			    emit CoreModel::getInstance() -> messageSent(CoreModel::getInstance()->getCore(), chatRoom, eventLog);
 		    } else {
 			    lWarning() << log().arg("message sent : event log is null");
 		    }
@@ -459,6 +463,141 @@ void ChatCore::setSelf(const QSharedPointer<ChatCore> &me) {
 	                                         [this](std::shared_ptr<linphone::Friend> f) { updateInfo(f); });
 	mCoreModelConnection->makeConnectToModel(&CoreModel::friendRemoved,
 	                                         [this](std::shared_ptr<linphone::Friend> f) { updateInfo(f, true); });
+	mCoreModelConnection->makeConnectToCore(&ChatCore::lRefreshRealtimeTextCall, [this]() {
+		mCoreModelConnection->invokeToModel([this]() { refreshRealtimeTextCall(); });
+	});
+	mCoreModelConnection->makeConnectToModel(
+	    &CoreModel::callCreated, [this](const std::shared_ptr<linphone::Call> &) { refreshRealtimeTextCall(); });
+	mCoreModelConnection->makeConnectToModel(&CoreModel::callStateChanged,
+	                                         [this](const std::shared_ptr<linphone::Core> &,
+	                                                const std::shared_ptr<linphone::Call> &, linphone::Call::State,
+	                                                const std::string &) { refreshRealtimeTextCall(); });
+
+	// setSelf runs before ChatCore is moved to the UI thread. Defer UI-only call
+	// list access until that move is complete, without extending this chat's life.
+	const QWeakPointer<ChatCore> weakMe = me.toWeakRef();
+	QMetaObject::invokeMethod(
+	    this,
+	    [weakMe]() {
+		    auto chat = weakMe.toStrongRef();
+		    if (!chat) return;
+		    connect(App::getInstance(), &App::callsChanged, chat.get(), &ChatCore::connectRealtimeTextCallList);
+		    chat->connectRealtimeTextCallList();
+	    },
+	    Qt::QueuedConnection);
+}
+
+CallGui *ChatCore::getRealtimeTextCall() const {
+	mustBeInMainThread(log().arg(Q_FUNC_INFO));
+	const auto call = mRealtimeTextCall.toStrongRef();
+	if (!call) return nullptr;
+	if (!mRealtimeTextCallGui || mRealtimeTextCallGui->mCore != call) mRealtimeTextCallGui = new CallGui(call);
+	return mRealtimeTextCallGui;
+}
+
+void ChatCore::refreshRealtimeTextCall() {
+	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
+	const auto room = mChatModel->getMonitor();
+	QString callId;
+	bool clearAssociation = !room || !room->hasCapability(static_cast<int>(linphone::ChatRoom::Capabilities::Basic));
+	if (!clearAssociation) {
+		const auto localAddress = room->getLocalAddress();
+		const auto peerAddress = room->getPeerAddress();
+		auto matches = [&localAddress, &peerAddress](const std::shared_ptr<linphone::Call> &call) {
+			if (!call || call->getConference()) return false;
+			const auto state = call->getState();
+			if (state == linphone::Call::State::End || state == linphone::Call::State::Error ||
+			    state == linphone::Call::State::Released)
+				return false;
+			const auto callLog = call->getCallLog();
+			const auto local = callLog ? callLog->getLocalAddress() : nullptr;
+			const auto peer = call->getRemoteAddress();
+			return localAddress && peerAddress && local && peer && localAddress->weakEqual(local) &&
+			       peerAddress->weakEqual(peer);
+		};
+		auto associatedCall = room->getCall();
+		if (!matches(associatedCall)) {
+			associatedCall.reset();
+			// A new basic room may not have a call id until the first RTT character.
+			// Match only a unique local-account/peer pair; never guess across calls.
+			for (const auto &call : CoreModel::getInstance()->getCore()->getCalls()) {
+				if (!matches(call)) continue;
+				if (associatedCall) {
+					associatedCall.reset();
+					clearAssociation = true;
+					break;
+				}
+				associatedCall = call;
+			}
+		}
+		if (associatedCall && associatedCall->getCallLog())
+			callId = Utils::coreStringToAppString(associatedCall->getCallLog()->getCallId());
+	}
+	mCoreModelConnection->invokeToCore([this, callId, clearAssociation]() {
+		if (clearAssociation) {
+			mRealtimeTextCallId.clear();
+			mRealtimeTextCall.clear();
+			mRealtimeTextCallGui.clear();
+			disconnect(mRealtimeTextCallDestroyedConnection);
+			emit realtimeTextCallChanged();
+			return;
+		}
+		// Keep the ended session readable while a chat/call view still owns it.
+		if (!callId.isEmpty()) mRealtimeTextCallId = callId;
+		resolveRealtimeTextCall();
+	});
+}
+
+void ChatCore::connectRealtimeTextCallList() {
+	mustBeInMainThread(log().arg(Q_FUNC_INFO));
+	for (const auto &connection : std::exchange(mRealtimeTextCallListConnections, {}))
+		disconnect(connection);
+	mRealtimeTextCallList = App::getInstance()->getCallList().get();
+	if (mRealtimeTextCallList) {
+		auto refresh = [this]() {
+			connectRealtimeTextCallIds();
+			resolveRealtimeTextCall();
+			emit lRefreshRealtimeTextCall();
+		};
+		mRealtimeTextCallListConnections.append(
+		    connect(mRealtimeTextCallList, &QAbstractItemModel::rowsInserted, this, refresh));
+		mRealtimeTextCallListConnections.append(
+		    connect(mRealtimeTextCallList, &QAbstractItemModel::modelReset, this, refresh));
+		mRealtimeTextCallListConnections.append(
+		    connect(mRealtimeTextCallList, &QAbstractItemModel::rowsRemoved, this, refresh));
+	}
+	connectRealtimeTextCallIds();
+	resolveRealtimeTextCall();
+	emit lRefreshRealtimeTextCall();
+}
+
+void ChatCore::connectRealtimeTextCallIds() {
+	mustBeInMainThread(log().arg(Q_FUNC_INFO));
+	for (const auto &connection : std::exchange(mRealtimeTextCallIdConnections, {}))
+		disconnect(connection);
+	if (!mRealtimeTextCallList) return;
+	for (const auto &call : mRealtimeTextCallList->getSharedList<CallCore>()) {
+		if (call) {
+			mRealtimeTextCallIdConnections.append(
+			    connect(call.get(), &CallCore::callIdChanged, this, &ChatCore::resolveRealtimeTextCall));
+		}
+	}
+}
+
+void ChatCore::resolveRealtimeTextCall() {
+	mustBeInMainThread(log().arg(Q_FUNC_INFO));
+	if (!mRealtimeTextCallList || mRealtimeTextCallId.isEmpty()) return;
+	const auto call = mRealtimeTextCallList->findCallByCallId(mRealtimeTextCallId);
+	if (!call || call == mRealtimeTextCall.toStrongRef()) return;
+	disconnect(mRealtimeTextCallDestroyedConnection);
+	mRealtimeTextCall = call;
+	mRealtimeTextCallGui.clear();
+	mRealtimeTextCallDestroyedConnection = connect(call.get(), &QObject::destroyed, this, [this]() {
+		mRealtimeTextCall.clear();
+		mRealtimeTextCallGui.clear();
+		emit realtimeTextCallChanged();
+	});
+	emit realtimeTextCallChanged();
 }
 
 QDateTime ChatCore::getLastUpdatedTime() const {

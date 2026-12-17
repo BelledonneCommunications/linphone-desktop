@@ -72,6 +72,9 @@ public:
 	void setAutoDownloadReceivedFiles(bool enabled);
 	bool getAutoDownloadReceivedFiles() const;
 
+	void setRealtimeTextEnabled(bool enabled);
+	bool getRealtimeTextEnabled() const;
+
 	void setDisplayNotificationContent(bool display);
 	bool getDisplayNotificationContent() const;
 
@@ -330,6 +333,7 @@ signals:
 
 	// Messages. --------------------------------------------------------------------
 	void autoDownloadReceivedFilesChanged(bool enabled);
+	void realtimeTextEnabledChanged(bool enabled);
 	void displayNotificationContentChanged(bool display);
 
 private:

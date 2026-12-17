@@ -27,6 +27,14 @@
 #include "model/setting/SettingsModel.hpp"
 #include "tool/Utils.hpp"
 
+namespace {
+void removeLastRealtimeTextCharacter(QString &text) {
+	if (text.isEmpty()) return;
+	const auto length = text.size();
+	text.chop(length > 1 && text.at(length - 1).isLowSurrogate() && text.at(length - 2).isHighSurrogate() ? 2 : 1);
+}
+} // namespace
+
 DEFINE_ABSTRACT_OBJECT(CallModel)
 
 CallModel::CallModel(const std::shared_ptr<linphone::Call> &call, QObject *parent)
@@ -53,6 +61,17 @@ CallModel::CallModel(const std::shared_ptr<linphone::Call> &call, QObject *paren
 	if (state == linphone::Call::State::Connected || state == linphone::Call::State::StreamsRunning ||
 	    call->getDuration() > 0)
 		mDurationTimer.start();
+
+	mRealtimeTextUpdateTimer.setSingleShot(true);
+	connect(&mRealtimeTextUpdateTimer, &QTimer::timeout, this, [this]() {
+		setRealtimeTextUpdating(false);
+		rejectRealtimeText(tr("Real-time text could not be updated. Please try again."));
+	});
+	connect(CoreModel::getInstance().get(), &CoreModel::isComposingReceived, this,
+	        [this](const std::shared_ptr<linphone::Core> &, const std::shared_ptr<linphone::ChatRoom> &room) {
+		        receiveRealtimeText(room);
+	        });
+	updateRealtimeTextState();
 }
 
 CallModel::~CallModel() {
@@ -78,6 +97,8 @@ std::shared_ptr<linphone::CallParams> CallModel::createAcceptParams(const std::s
 	}
 	activateLocalVideo(params, withVideo);
 	params->enableCamera(withVideo);
+	const auto remoteParams = call->getRemoteParams();
+	params->enableRealtimeText(core->realtimeTextEnabled() && remoteParams && remoteParams->realtimeTextEnabled());
 	return params;
 }
 
@@ -167,6 +188,226 @@ void CallModel::enableVideo(bool enable) {
 
 bool CallModel::videoEnabled() const {
 	return mMonitor->getParams()->videoEnabled();
+}
+
+bool CallModel::getRealtimeTextEnabled() const {
+	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
+	const auto state = mMonitor->getState();
+	if (state == linphone::Call::State::End || state == linphone::Call::State::Error ||
+	    state == linphone::Call::State::Released)
+		return false;
+	const auto params = mMonitor->getCurrentParams();
+	return params && params->realtimeTextEnabled();
+}
+
+bool CallModel::getRealtimeTextAvailable() const {
+	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
+	return getRealtimeTextEnabled() && mMonitor->getState() == linphone::Call::State::StreamsRunning &&
+	       !mRealtimeTextUpdating;
+}
+
+bool CallModel::getRealtimeTextUpdating() const {
+	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
+	return mRealtimeTextUpdating;
+}
+
+void CallModel::setRealtimeTextUpdating(bool updating) {
+	if (mRealtimeTextUpdating != updating) {
+		mRealtimeTextUpdating = updating;
+		if (!updating) mRealtimeTextUpdateTimer.stop();
+		emit realtimeTextUpdatingChanged(updating);
+	}
+	updateRealtimeTextState();
+}
+
+void CallModel::updateRealtimeTextState() {
+	const auto enabled = getRealtimeTextEnabled();
+	const auto available = getRealtimeTextAvailable();
+	if (mRealtimeTextEnabled != enabled) {
+		mRealtimeTextEnabled = enabled;
+		if (!enabled) {
+			// Preserve an already transmitted partial line when the peer removes the stream.
+			if (!mRealtimeTextDraft.isEmpty()) emit realtimeTextSent(mRealtimeTextDraft, true, 0);
+			if (!mRealtimeTextReceivedLine.isEmpty()) emit realtimeTextReceived(mRealtimeTextReceivedLine, true);
+			mRealtimeTextMessage.reset();
+			mRealtimeTextDraft.clear();
+			mRealtimeTextReceivedLine.clear();
+			mRealtimeTextReceivedCarriageReturn = false;
+		}
+		emit realtimeTextEnabledChanged(enabled);
+	}
+	if (mRealtimeTextAvailable != available) {
+		mRealtimeTextAvailable = available;
+		emit realtimeTextAvailableChanged(available);
+	}
+}
+
+void CallModel::rejectRealtimeText(const QString &message, quint64 revision) {
+	// Restore the editor to the suffix the SDK actually accepted, including after a partial failure.
+	emit realtimeTextSent(mRealtimeTextDraft, false, revision);
+	emit realtimeTextError(message, revision);
+}
+
+void CallModel::setRealtimeTextEnabled(bool enabled) {
+	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
+	if (mRealtimeTextUpdating || mMonitor->getState() != linphone::Call::State::StreamsRunning) {
+		rejectRealtimeText(tr("Wait until the call is connected before changing real-time text."));
+		return;
+	}
+	if (getRealtimeTextEnabled() == enabled) {
+		emit realtimeTextError(QString(), 0);
+		updateRealtimeTextState();
+		return;
+	}
+	// Finish the outgoing line while the existing text stream is still available.
+	if (!enabled && mRealtimeTextMessage) commitRealtimeText();
+	auto params = mMonitor->getCore()->createCallParams(mMonitor);
+	if (!params || params->enableRealtimeText(enabled) != 0) {
+		rejectRealtimeText(tr("Real-time text could not be configured for this call."));
+		return;
+	}
+	mRealtimeTextRequested = enabled;
+	emit realtimeTextError(QString(), 0);
+	setRealtimeTextUpdating(true);
+	mRealtimeTextUpdateTimer.start(gRealtimeTextUpdateTimeout);
+	if (mMonitor->update(params) != 0) {
+		setRealtimeTextUpdating(false);
+		rejectRealtimeText(tr("Real-time text could not be updated. Please try again."));
+	}
+}
+
+bool CallModel::ensureRealtimeTextMessage(quint64 revision) {
+	// The SDK shares basic rooms by address pair. Reassociate the room with this
+	// call even when continuing an existing line after another call to the same peer.
+	const auto room = mMonitor->getChatRoom();
+	if (!room) {
+		rejectRealtimeText(tr("The real-time text stream is not available."), revision);
+		return false;
+	}
+	if (mRealtimeTextMessage) {
+		if (mRealtimeTextMessage->getChatRoom() == room) return true;
+		// A changed peer/room cannot continue a line the old peer already received.
+		emit realtimeTextSent(mRealtimeTextDraft, true, 0);
+		mRealtimeTextMessage.reset();
+		mRealtimeTextDraft.clear();
+		rejectRealtimeText(tr("The real-time text stream changed. Please start a new line."), revision);
+		return false;
+	}
+	mRealtimeTextMessage = room->createEmptyMessage();
+	if (!mRealtimeTextMessage) {
+		rejectRealtimeText(tr("A real-time text message could not be created."), revision);
+		return false;
+	}
+	return true;
+}
+
+void CallModel::sendRealtimeText(const QString &editedText, quint64 revision) {
+	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
+	mRealtimeTextLastInputRejected = true;
+	if (!getRealtimeTextAvailable()) {
+		rejectRealtimeText(tr("Real-time text is not available while the call is paused or being updated."), revision);
+		return;
+	}
+	const auto characters = editedText.toUcs4();
+	if (characters.size() > gRealtimeTextMaxDraftLength) {
+		rejectRealtimeText(tr("Finish the current real-time text line before adding more text."), revision);
+		return;
+	}
+	for (const auto character : characters) {
+		if (character == '\n' || character == '\r' || character == 0x2028 || character == 0x2029) {
+			rejectRealtimeText(tr("Send one real-time text line at a time. Use Enter to finish a line."), revision);
+			return;
+		}
+		if ((character < 0x20 && character != '\t') || character == 0x7f) {
+			rejectRealtimeText(tr("This text contains a character that cannot be sent."), revision);
+			return;
+		}
+	}
+	const auto previous = mRealtimeTextDraft.toUcs4();
+	qsizetype prefix = 0;
+	while (prefix < previous.size() && prefix < characters.size() && previous.at(prefix) == characters.at(prefix))
+		++prefix;
+	if (prefix == previous.size() && prefix == characters.size()) {
+		mRealtimeTextLastInputRejected = false;
+		emit realtimeTextError(QString(), revision);
+		emit realtimeTextSent(mRealtimeTextDraft, false, revision);
+		return;
+	}
+	if (!ensureRealtimeTextMessage(revision)) return;
+	for (auto index = previous.size(); index > prefix; --index) {
+		if (mRealtimeTextMessage->putChar(0x08) != 0) {
+			rejectRealtimeText(tr("Some real-time text could not be sent. Please try again."), revision);
+			return;
+		}
+		removeLastRealtimeTextCharacter(mRealtimeTextDraft);
+	}
+	for (auto index = prefix; index < characters.size(); ++index) {
+		const auto character = characters.at(index);
+		if (mRealtimeTextMessage->putChar(character) != 0) {
+			rejectRealtimeText(tr("Some real-time text could not be sent. Please try again."), revision);
+			return;
+		}
+		const char32_t value = character;
+		mRealtimeTextDraft.append(QString::fromUcs4(&value, 1));
+	}
+	mRealtimeTextLastInputRejected = false;
+	emit realtimeTextError(QString(), revision);
+	emit realtimeTextSent(mRealtimeTextDraft, false, revision);
+}
+
+void CallModel::commitRealtimeText(quint64 revision) {
+	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
+	if (revision != 0 && mRealtimeTextLastInputRejected) {
+		rejectRealtimeText(tr("The last edit could not be sent. Check the text before starting a new line."), revision);
+		return;
+	}
+	if (!getRealtimeTextAvailable()) {
+		rejectRealtimeText(tr("The real-time text line could not be finished because the stream is not available."),
+		                   revision);
+		return;
+	}
+	if (!ensureRealtimeTextMessage(revision)) return;
+	// send() sends the T.140 line separator and commits the SDK message, without a SIP MESSAGE fallback.
+	mRealtimeTextMessage->send();
+	const auto line = mRealtimeTextDraft;
+	mRealtimeTextDraft.clear();
+	mRealtimeTextMessage.reset();
+	emit realtimeTextError(QString(), revision);
+	emit realtimeTextSent(line, true, revision);
+}
+
+void CallModel::receiveRealtimeText(const std::shared_ptr<linphone::ChatRoom> &room) {
+	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
+	if (!room || room->getCall() != mMonitor || !getRealtimeTextEnabled() || room != mMonitor->getChatRoom()) return;
+	for (uint32_t character = room->getChar(); character != 0; character = room->getChar()) {
+		if (character == 0xfeff) continue; // T.140 keepalive/BOM is not visible text.
+		if (character == '\n' && mRealtimeTextReceivedCarriageReturn) {
+			mRealtimeTextReceivedCarriageReturn = false;
+			continue;
+		}
+		mRealtimeTextReceivedCarriageReturn = character == '\r';
+		if (character == '\n' || character == '\r' || character == 0x2028 || character == 0x0d0a) {
+			emit realtimeTextReceived(mRealtimeTextReceivedLine, true);
+			mRealtimeTextReceivedLine.clear();
+		} else if (character == 0x08) {
+			removeLastRealtimeTextCharacter(mRealtimeTextReceivedLine);
+			emit realtimeTextReceived(mRealtimeTextReceivedLine, false);
+		} else if ((character >= 0x20 || character == '\t') && character <= 0x10ffff &&
+		           !(character >= 0xd800 && character <= 0xdfff)) {
+			const char32_t value = character;
+			mRealtimeTextReceivedLine.append(QString::fromUcs4(&value, 1));
+			if (mRealtimeTextReceivedLine.size() > gRealtimeTextReceiveWindow) {
+				auto start = mRealtimeTextReceivedLine.size() - gRealtimeTextReceiveWindow;
+				if (mRealtimeTextReceivedLine.at(start).isLowSurrogate()) ++start;
+				mRealtimeTextReceivedLine.remove(0, start);
+				if (!mRealtimeTextHistoryTrimmed) {
+					mRealtimeTextHistoryTrimmed = true;
+					emit realtimeTextHistoryTrimmed();
+				}
+			}
+			emit realtimeTextReceived(mRealtimeTextReceivedLine, false);
+		}
+	}
 }
 
 void CallModel::activateLocalVideo(std::shared_ptr<linphone::CallParams> &params, bool enable) {
@@ -530,6 +771,18 @@ void CallModel::onInfoMessageReceived(const std::shared_ptr<linphone::Call> &cal
 void CallModel::onStateChanged(const std::shared_ptr<linphone::Call> &call,
                                linphone::Call::State state,
                                const std::string &message) {
+	if (mRealtimeTextUpdating && state == linphone::Call::State::StreamsRunning) {
+		const auto accepted = getRealtimeTextEnabled() == mRealtimeTextRequested;
+		setRealtimeTextUpdating(false);
+		if (!accepted)
+			rejectRealtimeText(tr("The other participant or service did not accept the real-time text change."));
+	}
+	if (state == linphone::Call::State::End || state == linphone::Call::State::Error ||
+	    state == linphone::Call::State::Released) {
+		setRealtimeTextUpdating(false);
+		mRealtimeTextMessage.reset();
+	}
+	updateRealtimeTextState();
 	if (state == linphone::Call::State::StreamsRunning) {
 		setConference(call->getConference());
 		mDurationTimer.start();

@@ -12,6 +12,11 @@ AbstractSettingsLayout {
 	width: parent?.width
 	contentModel: [
 		{
+			title: qsTr("Real-time text (RTT)"),
+			subTitle: "",
+			contentComponent: realtimeTextParamComp
+		},
+		{
             //: Attached files
             title: qsTr("settings_chat_attached_files_title"),
             subTitle: "",
@@ -29,6 +34,16 @@ AbstractSettingsLayout {
 
 	onSave: SettingsCpp.save()
 	onUndo: SettingsCpp.undo()
+
+	Component {
+		id: realtimeTextParamComp
+		SwitchSetting {
+			titleText: qsTr("Enable RTT in calls")
+			subTitleText: qsTr("Send and receive text as it is typed during calls. Applies to new calls; the other participant must support RTT.")
+			propertyName: "realtimeTextEnabled"
+			propertyOwner: SettingsCpp
+		}
+	}
 
 	FolderDialog {
 		id: folderDialog

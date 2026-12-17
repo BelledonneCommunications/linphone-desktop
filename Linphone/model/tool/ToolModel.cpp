@@ -314,10 +314,26 @@ bool ToolModel::createCall(const QString &sipAddress,
 	bool waitRegistrationForCall = true; // getSettingsModel()->getWaitRegistrationForCall()
 
 	std::shared_ptr<linphone::Core> core = CoreModel::getInstance()->getCore();
+	std::shared_ptr<linphone::Account> selectedAccount = core->getDefaultAccount();
+	if (options.contains("localAddress")) {
+		const auto localAddress =
+		    linphone::Factory::get()->createAddress(Utils::appStringToCoreString(options["localAddress"].toString()));
+		selectedAccount.reset();
+		for (const auto &account : core->getAccountList()) {
+			const auto identity = account->getParams()->getIdentityAddress();
+			if (localAddress && identity && identity->weakEqual(localAddress)) {
+				selectedAccount = account;
+				break;
+			}
+		}
+		if (!selectedAccount) {
+			if (errorMessage) *errorMessage = tr("The account for this conversation is no longer available.");
+			return false;
+		}
+	}
 
 	if (waitRegistrationForCall) {
-		std::shared_ptr<linphone::Account> currentAccount = core->getDefaultAccount();
-		if (!currentAccount || currentAccount->getState() != linphone::RegistrationState::Ok) {
+		if (!selectedAccount || selectedAccount->getState() != linphone::RegistrationState::Ok) {
 			connect(
 			    CoreModel::getInstance().get(), &CoreModel::accountRegistrationStateChanged,
 			    CoreModel::getInstance().get(),
@@ -351,6 +367,7 @@ bool ToolModel::createCall(const QString &sipAddress,
 		SettingsModel::getInstance()->setCallToneIndicationsEnabled(true);
 	}
 	std::shared_ptr<linphone::CallParams> params = core->createCallParams(nullptr);
+	if (options.contains("realtimeTextEnabled")) params->enableRealtimeText(options["realtimeTextEnabled"].toBool());
 	params->enableVideo(localVideoEnabled);
 	params->enableCamera(localVideoEnabled);
 	auto videoDirection = localVideoEnabled ? linphone::MediaDirection::SendRecv : linphone::MediaDirection::RecvOnly;
@@ -375,7 +392,7 @@ bool ToolModel::createCall(const QString &sipAddress,
 		                        Utils::appStringToCoreString(iterator.value()));
 	}
 
-	if (core->getDefaultAccount()) params->setAccount(core->getDefaultAccount());
+	if (selectedAccount) params->setAccount(selectedAccount);
 	auto call = core->inviteAddressWithParams(address, params);
 	return call != nullptr;
 

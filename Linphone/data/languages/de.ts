@@ -1341,6 +1341,78 @@
         <extracomment>&quot;Server timeout&quot;</extracomment>
         <translation>Server-Zeitüberschreitung</translation>
     </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="68"/>
+        <location filename="../../model/call/CallModel.cpp" line="275"/>
+        <source>Real-time text could not be updated. Please try again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="254"/>
+        <source>Wait until the call is connected before changing real-time text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="266"/>
+        <source>Real-time text could not be configured for this call.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="284"/>
+        <source>The real-time text stream is not available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="293"/>
+        <source>The real-time text stream changed. Please start a new line.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="298"/>
+        <source>A real-time text message could not be created.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="308"/>
+        <source>Real-time text is not available while the call is paused or being updated.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="313"/>
+        <source>Finish the current real-time text line before adding more text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="318"/>
+        <source>Send one real-time text line at a time. Use Enter to finish a line.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="322"/>
+        <source>This text contains a character that cannot be sent.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="339"/>
+        <location filename="../../model/call/CallModel.cpp" line="347"/>
+        <source>Some real-time text could not be sent. Please try again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="361"/>
+        <source>The last edit could not be sent. Check the text before starting a new line.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="365"/>
+        <source>The real-time text line could not be finished because the stream is not available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../model/call/CallModel.cpp" line="777"/>
+        <source>The other participant or service did not accept the real-time text change.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>CallPage</name>
@@ -3216,6 +3288,21 @@ Stellen Sie sicher, dass Sie keine sensiblen Informationen teilen!</translation>
         <source>settings_chat_display_notification_content_subtitle</source>
         <extracomment>&quot;Display the content of the received message&quot;</extracomment>
         <translation>Den Inhalt der empfangenen Nachricht anzeigen</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ChatSettingsLayout.qml" line="15"/>
+        <source>Real-time text (RTT)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ChatSettingsLayout.qml" line="41"/>
+        <source>Enable RTT in calls</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ChatSettingsLayout.qml" line="42"/>
+        <source>Send and receive text as it is typed during calls. Applies to new calls; the other participant must support RTT.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -6632,6 +6719,145 @@ Ablauf: %1</translation>
     </message>
 </context>
 <context>
+    <name>RealtimeTextPanel</name>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="23"/>
+        <source>Start a call with this contact to use real-time text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="24"/>
+        <source>Call ended. You can still read the text below.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="25"/>
+        <source>Changing real-time text…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="26"/>
+        <source>Starting a new line…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="27"/>
+        <source>Each character appears immediately in its chat bubble.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="28"/>
+        <source>Real-time text is paused with the call.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="29"/>
+        <source>RTT is not active with this contact.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="34"/>
+        <source>Real-time text conversation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="132"/>
+        <source>Real-time text with %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="132"/>
+        <source>Real-time text (RTT)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="151"/>
+        <source>Start call</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="153"/>
+        <source>Start a call for real-time text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="170"/>
+        <source>Earlier text is no longer shown because the conversation view reached its limit.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="185"/>
+        <source>Real-time text chat bubbles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="202"/>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="261"/>
+        <source>You</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="202"/>
+        <source>Other side</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="203"/>
+        <source>Live text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="261"/>
+        <source>Received</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="261"/>
+        <source>Typing…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="273"/>
+        <source>Live text will appear here in chat bubbles.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="296"/>
+        <source>Type here. Text is sent immediately.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="303"/>
+        <source>Real-time text input</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="304"/>
+        <source>Each character is sent while typing. Press Enter to start a new bubble.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="330"/>
+        <source>Pasted line breaks were replaced with spaces.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="340"/>
+        <source>Enter starts a new bubble.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="347"/>
+        <source>New line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/RealtimeTextPanel.qml" line="350"/>
+        <source>Start a new real-time text bubble</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>RecordListView</name>
     <message>
         <source>meeting_info_cancelled</source>
@@ -7400,6 +7626,26 @@ Um sie in einem kommerziellen Projekt zu aktivieren, kontaktieren Sie uns bitte.
         <extracomment>Conversations</extracomment>
         <translation>Konversationen</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="226"/>
+        <source>RTT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="235"/>
+        <source>Use real-time text in this conversation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="236"/>
+        <source>Text appears live in chat bubbles during a call.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="417"/>
+        <source>Use Conversations to type real-time text.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>SettingsCore</name>
@@ -7634,6 +7880,11 @@ Um sie in einem kommerziellen Projekt zu aktivieren, kontaktieren Sie uns bitte.
         <source>Dummy subject</source>
         <extracomment>Dummy subject</extracomment>
         <translation>Dummy-Betreff</translation>
+    </message>
+    <message>
+        <location filename="../../model/tool/ToolModel.cpp" line="390"/>
+        <source>The account for this conversation is no longer available.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

@@ -108,6 +108,7 @@ public:
 	Q_PROPERTY(bool paused READ getPaused WRITE lSetPaused NOTIFY pausedChanged)
 	Q_PROPERTY(QString remoteName MEMBER mRemoteName NOTIFY remoteNameChanged)
 	Q_PROPERTY(QString remoteAddress READ getRemoteAddress CONSTANT)
+	Q_PROPERTY(QString callId READ getCallId NOTIFY callIdChanged)
 	Q_PROPERTY(QString localAddress READ getLocalAddress CONSTANT)
 	Q_PROPERTY(bool tokenVerified READ getTokenVerified WRITE setTokenVerified NOTIFY securityUpdated)
 	Q_PROPERTY(bool isMismatch READ isMismatch WRITE setIsMismatch NOTIFY securityUpdated)
@@ -139,6 +140,17 @@ public:
 	Q_PROPERTY(VideoStats videoStats READ getVideoStats WRITE setVideoStats NOTIFY videoStatsChanged)
 	Q_PROPERTY(bool dtmfSendable READ isDtmfSendable NOTIFY stateChanged)
 	Q_PROPERTY(QVariantList dtmfHistory READ getDtmfHistory NOTIFY dtmfHistoryChanged)
+	Q_PROPERTY(bool realtimeTextEnabled READ getRealtimeTextEnabled NOTIFY realtimeTextEnabledChanged)
+	Q_PROPERTY(bool realtimeTextAvailable READ getRealtimeTextAvailable NOTIFY realtimeTextAvailableChanged)
+	Q_PROPERTY(bool realtimeTextUpdating READ getRealtimeTextUpdating NOTIFY realtimeTextUpdatingChanged)
+	Q_PROPERTY(bool realtimeTextCommitting READ getRealtimeTextCommitting NOTIFY realtimeTextCommittingChanged)
+	Q_PROPERTY(QString realtimeTextRemoteText READ getRealtimeTextRemoteText NOTIFY realtimeTextRemoteTextChanged)
+	Q_PROPERTY(QString realtimeTextLocalText READ getRealtimeTextLocalText NOTIFY realtimeTextLocalTextChanged)
+	Q_PROPERTY(QString realtimeTextDraft READ getRealtimeTextDraft NOTIFY realtimeTextDraftChanged)
+	Q_PROPERTY(QString realtimeTextError READ getRealtimeTextError NOTIFY realtimeTextErrorChanged)
+	Q_PROPERTY(
+	    bool realtimeTextHistoryTrimmed READ getRealtimeTextHistoryTrimmed NOTIFY realtimeTextHistoryTrimmedChanged)
+	Q_PROPERTY(QVariantList realtimeTextMessages READ getRealtimeTextMessages NOTIFY realtimeTextMessagesChanged)
 
 	DECLARE_GUI_GETSET(bool, isStarted, IsStarted)
 
@@ -257,8 +269,53 @@ public:
 	bool isDtmfSendable() const;
 	QVariantList getDtmfHistory() const;
 	Q_INVOKABLE void clearDtmfHistory();
+	bool getRealtimeTextEnabled() const {
+		return mRealtimeTextEnabled;
+	}
+	bool getRealtimeTextAvailable() const {
+		return mRealtimeTextAvailable;
+	}
+	bool getRealtimeTextUpdating() const {
+		return mRealtimeTextUpdating;
+	}
+	bool getRealtimeTextCommitting() const {
+		return mRealtimeTextCommitting;
+	}
+	QString getRealtimeTextRemoteText() const {
+		return mRealtimeTextRemoteText;
+	}
+	QString getRealtimeTextLocalText() const {
+		return mRealtimeTextLocalText;
+	}
+	QString getRealtimeTextDraft() const {
+		return mRealtimeTextDraft;
+	}
+	QString getRealtimeTextError() const {
+		return mRealtimeTextError;
+	}
+	bool getRealtimeTextHistoryTrimmed() const {
+		return mRealtimeTextHistoryTrimmed;
+	}
+	QVariantList getRealtimeTextMessages() const {
+		return mRealtimeTextMessages;
+	}
+	Q_INVOKABLE void setRealtimeTextEnabled(bool enabled);
+	Q_INVOKABLE void sendRealtimeText(const QString &text);
+	Q_INVOKABLE void commitRealtimeText();
 
 signals:
+	void realtimeTextEnabledChanged();
+	void realtimeTextAvailableChanged();
+	void realtimeTextUpdatingChanged();
+	void realtimeTextCommittingChanged();
+	void realtimeTextRemoteTextChanged();
+	void realtimeTextLocalTextChanged();
+	void realtimeTextDraftChanged();
+	void realtimeTextErrorChanged();
+	void realtimeTextLineCommitted();
+	void realtimeTextHistoryTrimmedChanged();
+	void realtimeTextMessagesChanged();
+	void callIdChanged();
 	void statusChanged(LinphoneEnums::CallStatus status);
 	void stateChanged(LinphoneEnums::CallState state);
 	void dirChanged(LinphoneEnums::CallDir dir);
@@ -314,6 +371,9 @@ signals:
 	void lSetConferenceVideoLayout(LinphoneEnums::ConferenceLayout layout);
 	void lSetVideoSourceDescriptor(VideoSourceDescriptorGui *gui);
 	void lSendDtmf(QString dtmf);
+	void lSetRealtimeTextEnabled(bool enabled);
+	void lSendRealtimeText(const QString &text, quint64 revision);
+	void lCommitRealtimeText(quint64 revision);
 
 	/* TODO
 	    Q_INVOKABLE void acceptWithVideo();
@@ -333,6 +393,8 @@ signals:
 	    Q_INVOKABLE void updateStreams();
 	*/
 private:
+	void markRealtimeTextHistoryTrimmed();
+	void updateRealtimeTextMessage(bool outgoing, const QString &text, bool committed);
 	std::shared_ptr<CallModel> mCallModel;
 	QSharedPointer<ConferenceCore> mConference;
 	QSharedPointer<VideoSourceDescriptorCore> mVideoSourceDescriptor;
@@ -376,6 +438,21 @@ private:
 	VideoStats mVideoStats;
 	QVariantList mDtmfHistory;
 	int mLastDtmfId = 0;
+	bool mRealtimeTextEnabled = false;
+	bool mRealtimeTextAvailable = false;
+	bool mRealtimeTextUpdating = false;
+	bool mRealtimeTextCommitting = false;
+	QString mRealtimeTextRemoteHistory;
+	QString mRealtimeTextRemoteText;
+	QString mRealtimeTextLocalText;
+	QString mRealtimeTextDraft;
+	QString mRealtimeTextError;
+	bool mRealtimeTextHistoryTrimmed = false;
+	quint64 mLatestRealtimeTextRevision = 0;
+	QVariantList mRealtimeTextMessages;
+	int mNextRealtimeTextMessageId = 0;
+	int mLocalRealtimeTextMessageId = -1;
+	int mRemoteRealtimeTextMessageId = -1;
 	std::shared_ptr<MagicSearchModel> mRemoteMagicSearchModel;
 	bool mShouldFindRemoteFriend;
 	QSharedPointer<SafeConnection<CallCore, MagicSearchModel>> mRemoteMagicSearchModelConnection;

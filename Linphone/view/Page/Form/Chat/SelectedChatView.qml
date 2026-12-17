@@ -13,6 +13,33 @@ import "qrc:/qt/qml/Linphone/view/Control/Tool/Helper/utils.js" as Utils
 FocusScope {
     id: mainItem
     property ChatGui chat
+    property bool realtimeTextConversationEnabled: false
+    readonly property var realtimeTextCall: call || chat?.core.realtimeTextCall || null
+    readonly property var realtimeTextCallCore: realtimeTextCall ? realtimeTextCall.core : null
+    readonly property bool canUseRealtimeText: realtimeTextConversationEnabled && !!chat?.core
+        && chat.core.isBasic && !chat.core.isGroupChat && !chat.core.isReadOnly
+    property int realtimeTextModeOverride: -1
+    readonly property bool realtimeTextHasActiveCall: !!realtimeTextCallCore
+        && realtimeTextCallCore.state !== LinphoneEnums.CallState.End
+        && realtimeTextCallCore.state !== LinphoneEnums.CallState.Released
+        && realtimeTextCallCore.state !== LinphoneEnums.CallState.Error
+    readonly property bool realtimeTextInputElsewhere: !call && !realtimeTextConversationEnabled
+        && realtimeTextHasActiveCall && realtimeTextCallCore.realtimeTextEnabled
+    readonly property bool realtimeTextModeEnabled: (!!call && realtimeTextHasActiveCall
+        && (realtimeTextCallCore.realtimeTextEnabled || realtimeTextCallCore.realtimeTextUpdating))
+        || canUseRealtimeText
+        && ((realtimeTextHasActiveCall && (realtimeTextCallCore.realtimeTextEnabled || realtimeTextCallCore.realtimeTextUpdating))
+            || (realtimeTextModeOverride < 0 ? SettingsCpp.realtimeTextEnabled : realtimeTextModeOverride === 1))
+
+    // The preference also applies to the next call; ordinary SIP chat stays available while idle.
+    readonly property bool showRealtimeText: realtimeTextHasActiveCall && realtimeTextModeEnabled
+
+    function setRealtimeTextMode(enabled) {
+        realtimeTextModeOverride = enabled ? 1 : 0
+        if (realtimeTextHasActiveCall && realtimeTextCallCore.state === LinphoneEnums.CallState.StreamsRunning
+                && realtimeTextCallCore.realtimeTextEnabled !== enabled)
+            realtimeTextCallCore.setRealtimeTextEnabled(enabled)
+    }
     // used to show chat message reactions in details panel
     property ChatMessageGui chatMessage
     property var contactObj: chat ? UtilsCpp.findFriendByAddress(mainItem.chat.core.peerAddress) : null
@@ -36,6 +63,7 @@ FocusScope {
         if (chatMessagesListView.lastItemVisible) chat.core.lMarkAsRead()
     }
     onChatChanged: {
+        realtimeTextModeOverride = -1
         chatMessage = null
         replyingToMessage = false
         editingMessage = false
@@ -48,7 +76,13 @@ FocusScope {
     }
 
     onOneOneCall: {
-        if (contact)
+        if (canUseRealtimeText && (realtimeTextModeEnabled || realtimeTextModeOverride >= 0)) {
+            UtilsCpp.createCall(mainItem.chat.core.peerAddress, {
+                'localVideoEnabled': video,
+                'realtimeTextEnabled': mainItem.realtimeTextModeEnabled,
+                'localAddress': mainItem.chat.core.localAddress
+            })
+        } else if (contact)
             mainWindow.startCallWithContact(contact, video, mainItem)
         else
             UtilsCpp.createCall(mainItem.chat?.core.peerAddress, {'localVideoEnabled':video})
@@ -186,6 +220,25 @@ FocusScope {
                     RowLayout {
                         id: headerActionButtons
                         spacing: Utils.getSizeWithScreenRatio(16)
+                        SmallButton {
+                            id: realtimeTextModeButton
+                            visible: mainItem.canUseRealtimeText
+                            text: qsTr("RTT")
+                            textFormat: Text.PlainText
+                            checkable: true
+                            checked: mainItem.realtimeTextModeEnabled
+                            style: checked ? ButtonStyle.main : ButtonStyle.noBackground
+                            enabled: !mainItem.realtimeTextHasActiveCall
+                                || (mainItem.realtimeTextCallCore.state === LinphoneEnums.CallState.StreamsRunning
+                                    && !mainItem.realtimeTextCallCore.realtimeTextUpdating
+                                    && !mainItem.realtimeTextCallCore.realtimeTextCommitting)
+                            Accessible.name: qsTr("Use real-time text in this conversation")
+                            Accessible.description: qsTr("Text appears live in chat bubbles during a call.")
+                            onClicked: {
+                                mainItem.setRealtimeTextMode(!mainItem.realtimeTextModeEnabled)
+                                checked = Qt.binding(function() { return mainItem.realtimeTextModeEnabled })
+                            }
+                        }
                         RoundButton {
                             visible: !mainItem.call && !mainItem.chat?.core.isReadOnly
                             style: ButtonStyle.noBackground
@@ -323,19 +376,32 @@ FocusScope {
                 }
             }
 
-            content: Control.SplitView {
+            content: Item {
+                RealtimeTextPanel {
+                    anchors.fill: parent
+                    visible: mainItem.showRealtimeText
+                    enabled: visible
+                    callCore: mainItem.realtimeTextCallCore
+                    conversationTitle: mainItem.chat?.core.title || ""
+                    startCallAvailable: mainItem.canUseRealtimeText
+                    onStartCallRequested: mainItem.oneOneCall(false)
+                }
+                Control.SplitView {
+                    anchors.fill: parent
+                    visible: !mainItem.showRealtimeText
+                    enabled: visible
                 orientation: Qt.Vertical
                 onResizingChanged: if (resizing) {
                     messageSender.textAreaHeightSetByUser = true
                 }
                 handle: Rectangle {
                     id: splitViewHandle
-                    visible: !mainItem.chat?.core.isReadOnly || false
+                    visible: (!mainItem.chat?.core.isReadOnly && !mainItem.realtimeTextInputElsewhere) || false
                     // Hack for keeping handle unvisible in call history chat
                     // (It somehow becomes visible when switching from call history to chat
                     // history even if chat is read only)
                     onVisibleChanged: {
-                        visible = !mainItem.chat?.core.isReadOnly || false
+                        visible = (!mainItem.chat?.core.isReadOnly && !mainItem.realtimeTextInputElsewhere) || false
                     }
                     enabled: visible
                     implicitHeight: Utils.getSizeWithScreenRatio(8)
@@ -344,6 +410,16 @@ FocusScope {
                 ColumnLayout {
                     spacing: 0
                     Control.SplitView.fillHeight: true
+                    Text {
+                        Layout.fillWidth: true
+                        Layout.margins: Utils.getSizeWithScreenRatio(16)
+                        visible: mainItem.realtimeTextInputElsewhere
+                        text: qsTr("Use Conversations to type real-time text.")
+                        textFormat: Text.PlainText
+                        wrapMode: Text.Wrap
+                        font.pixelSize: Utils.getSizeWithScreenRatio(14)
+                        Accessible.name: text
+                    }
                     Item {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
@@ -577,11 +653,11 @@ FocusScope {
                 }
                 ChatDroppableTextArea {
                     id: messageSender
-                    visible: !mainItem.chat?.core.isReadOnly
-                    enabled: !mainItem.chat?.core.isReadOnly
-                    Control.SplitView.preferredHeight: mainItem.chat?.core.isReadOnly ? 0 : height
+                    visible: !mainItem.chat?.core.isReadOnly && !mainItem.realtimeTextInputElsewhere
+                    enabled: visible
+                    Control.SplitView.preferredHeight: visible ? height : 0
                     Control.SplitView.fillHeight: true
-                    Control.SplitView.minimumHeight: mainItem.chat?.core.isReadOnly ? 0 : Utils.getSizeWithScreenRatio(79)
+                    Control.SplitView.minimumHeight: visible ? Utils.getSizeWithScreenRatio(79) : 0
                     chat: mainItem.chat
                     selectedFilesCount: contents.count
                     callOngoing: mainItem.call != null
@@ -590,6 +666,7 @@ FocusScope {
                         if (chat) messageSender.text = mainItem.chat.core.sendingText
                     }
                     onTextChanged: {
+                        if (!mainItem.chat || mainItem.showRealtimeText || mainItem.realtimeTextInputElsewhere) return
                         if (text !== "") {
                             mainItem.chat.core.lCompose()
                         }
@@ -597,6 +674,8 @@ FocusScope {
                         mainItem.chat.core.sendingText = text
                     }
                     onSendMessage: {
+                        // A hidden ordinary composer must never send a SIP MESSAGE during RTT input.
+                        if (!mainItem.chat || mainItem.showRealtimeText || mainItem.realtimeTextInputElsewhere) return
                         var filesContents = contents.getAll()
                         if (mainItem.replyingToMessage) {
                             mainItem.replyingToMessage = false
@@ -623,6 +702,7 @@ FocusScope {
                         }
                         function onChatChanged() {messageSender.focusTextArea()}
                     }
+                }
                 }
             }
         }
