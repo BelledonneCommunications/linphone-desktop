@@ -16,6 +16,13 @@ function tx(o) {
     }
 }
 
+function ensureVisibleY(flickable, r) {
+    if (flickable.contentY >= r.y)
+        flickable.contentY = r.y;
+    else if (flickable.contentY + flickable.height <= r.y + r.height)
+        flickable.contentY = r.y + r.height - flickable.height;
+}
+
 function popupButtons() {
     return L.findAll(function(o) { return o.visible && /PopupButton_QMLTYPE/.test(cnn(o)); });
 }
@@ -148,38 +155,52 @@ export var ContactsPage = {
     openCreationPage : function() { L.clickNamed("createContactButton", 3000);},
     creationPageVisible : function() {
         var title = L.waitForNamed("titleText", 2000);
+        if (!title) {
+            return false;
+        }
         test.log("titleText is " + title.text);
         return (title.text == tr("ContactEdition", "contact_new_title"),
                 "Creation page is visible");
     },
     editionPageVisible : function() {
         var title = L.waitForNamed("titleText", 2000);
+        if (!title) {
+            return false;
+        }
         test.log("titleText is " + title.text);
         return (title.text == tr("ContactEdition", "contact_editor_title"),
                 "Edition page is visible");
     },
     setContactFirstName : function(name) {
+        var flickable = L.waitForNamed("editionLayout", 3000);
         var nameField = L.waitForNamed("contactEditionGivenName", 3000);
         if (!nameField)
             test.fatal("Contact editor: first-name field not found");
+        ensureVisibleY(flickable, nameField);
         L.fill(nameField, name);
     },
     setContactLastName : function(name) {
+        var flickable = L.waitForNamed("editionLayout", 3000);
         var nameField = L.waitForNamed("contactEditionLastName", 3000);
         if (!nameField)
             test.fatal("Contact editor: last-name field not found");
+        ensureVisibleY(flickable, nameField);
         L.fill(nameField, name);
     },
     setContactOrganization : function(name) {
-        var nameField = L.waitForNamed("contactEditionOrganization", 3000);
-        if (!nameField)
+        var flickable = L.waitForNamed("editionLayout", 3000);
+        var organizationField = L.waitForNamed("contactEditionOrganization", 3000);
+        if (!organizationField)
             test.fatal("Contact editor: organization field not found");
-        L.fill(nameField, name);
+        ensureVisibleY(flickable, organizationField);
+        L.fill(organizationField, name);
     },
     setContactAddress : function(address) {
+        var flickable = L.waitForNamed("editionLayout", 3000);
         var addressField = L.waitForNamed("contactEditionNewAddress", 3000);
         if (!addressField)
             test.fatal("Contact editor: first-name field not found");
+        ensureVisibleY(flickable, addressField);
         L.fill(addressField, address);
     },
     saveContact : function() { L.clickNamed("contactEditionSaveButton", 3000);},
@@ -205,6 +226,35 @@ export var ContactsPage = {
             test.log("name : " + item.displayName);
             if (item.addressFromFilter == filter || item.displayName == filter) {
                 test.log("list contains address " + filter);
+                return true
+            }
+        }
+
+        test.log("list does not contains address or name" + filter);
+        return false;
+    },
+    listContainsNameAndAddress : function(name, address) {
+        test.log("click all contacts filter");
+        L.clickNamed("contactFilterButton", 3000);
+        L.clickNamed("allContactsFilterButton", 3000);
+
+        var contactList = L.waitForNamed("contactList", 3000);
+
+        var rows = [];
+        waitFor(function() {
+            rows = L.findAllIn(
+                contactList, function(o) { return o.objectName == "contactRowItem" && o.visible; });
+            return rows.length > 0;
+        }, 10000);
+
+        test.log("search " + name + " with address " + address + " in " + rows.length + " rows");
+        for (var i = 0; i < rows.length; ++i) {
+            var item = rows[i];
+            test.log("row " + i + " is " + item.objectName + " | " + className(item));
+            test.log("address : " + item.addressFromFilter);
+            test.log("name : " + item.displayName);
+            if (item.addressFromFilter == address && item.displayName == name) {
+                test.log("list contains " + name + " with address " + address);
                 return true
             }
         }

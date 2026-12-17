@@ -179,6 +179,7 @@ MainRightPanel {
 		]
 		content: Flickable {
 			id: editionLayout
+			objectName: "editionLayout"
             contentWidth: Math.min(parent.width, Utils.getSizeWithScreenRatio(421))
             width: parent.width
 			contentY: 0
@@ -499,6 +500,7 @@ MainRightPanel {
 				}
 				TemporaryText {
 					id: addressesErrorText
+					objectName: "addressesErrorText"
 					Layout.fillWidth: true
 					Layout.topMargin: Utils.getSizeWithScreenRatio(-5)
 					wrapMode: Text.WordWrap
