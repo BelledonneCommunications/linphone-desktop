@@ -481,6 +481,17 @@ QString Utils::formatDateElapsedTime(const QDateTime &date) {
 	return QString::number(s) + " s";
 }
 
+VariantObject *Utils::isValidAddress(QString address) {
+	if (!App::getInstance()->getCoreStarted()) return nullptr;
+	VariantObject *data = new VariantObject("interpretUrl", address);
+	if (!data) return nullptr;
+	data->makeRequest([address]() -> QVariant {
+		auto addr = ToolModel::interpretUrl(address);
+		return addr != nullptr;
+	});
+	data->requestValue();
+}
+
 VariantObject *Utils::interpretUrl(QString uri) {
 	if (!App::getInstance()->getCoreStarted()) return nullptr;
 	VariantObject *data = new VariantObject("interpretUrl", uri);

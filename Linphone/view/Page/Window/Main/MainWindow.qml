@@ -110,8 +110,8 @@ AbstractWindow {
 
 	function reauthenticateAccount(identity, domain, callback){
 		if (authenticationPopupOpened) return
-		if (mainStackViewLoader.item?.currentItem.objectName === "loginPage" 
-		|| mainStackViewLoader.item?.currentItem.objectName === "sipLoginPage")
+		if (mainStackViewLoader.item?.currentItem?.objectName === "loginPage" 
+		|| mainStackViewLoader.item?.currentItem?.objectName === "sipLoginPage")
 			return
 		console.log("Showing authentication dialog")
 		var popup = authenticationPopupComp.createObject(mainWindow, {"identity": identity, "domain": domain, "callback":callback})	// Callback ownership is not passed

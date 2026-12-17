@@ -29,6 +29,8 @@ MainRightPanel {
     property string saveButtonText: qsTr("save")
 	property string oldPictureUri
     property int addressCount: 0
+
+	property bool hasInvalidAddress
 	
 	signal closeEdition(var redirectAddress)	
 
@@ -95,6 +97,10 @@ MainRightPanel {
 				//: "Veuillez saisir un prénom ou un nom d'entreprise"
 				if (mainItem.contact.core.givenName.length === 0 && mainItem.contact.core.organization.length === 0) {
 					givenName.errorMessage = qsTr("contact_editor_mandatory_first_name_or_company_not_filled")
+					return
+				} else if (mainItem.hasInvalidAddress) {
+					//: Please enter a valid sip address
+					addressesErrorText.text = qsTr("contact_editor_invalid_address")
 					return
 				}
 				mainItem.contact.core.save()
@@ -323,9 +329,19 @@ MainRightPanel {
 								id: addressTextField
                                 Layout.fillWidth: true
 								Layout.preferredHeight: height
+								property string fieldAddress
+								property var isValidAddressObj: UtilsCpp.isValidAddress(text)
+								property bool isValidAddress : isValidAddressObj ? isValidAddressObj.value : false
 								onEditingFinished: {
+									mainItem.hasInvalidAddress = !isValidAddress
+									if (text.length === 0) return
                                     var label = qsTr("sip_address")
-                                    if (text.length != 0) mainItem.contact.core.setAddressAt(index, label, text)
+									if (!isValidAddress) {
+										//: Please enter a valid sip address
+										addressesErrorText.text = qsTr("contact_editor_invalid_address")
+									} else {
+										mainItem.contact.core.setAddressAt(index, label, text)
+									}
 								}
 								property string _initialText: modelData.address
 								initialText: SettingsCpp.hideSipAddresses ? UtilsCpp.getUsername(_initialText) : _initialText
@@ -366,6 +382,8 @@ MainRightPanel {
 						objectName: "contactEditionNewAddress"
 						width: parent.width
 						backgroundColor: DefaultStyle.grey_0
+						property var isValidAddressObj: UtilsCpp.isValidAddress(text)
+						property bool isValidAddress : isValidAddressObj ? isValidAddressObj.value : false
 						Keys.onPressed: (event) => {
 							if(event.key == Qt.Key_Up){
 								(addressesList.count > 0 ? addressesList.itemAt(addressesList.count - 1) : jobTextField).forceActiveFocus(Qt.BacktabFocusReason)
@@ -376,9 +394,16 @@ MainRightPanel {
 							}
 						}
 						onEditingFinished: {
-							if (text.length > 0) mainItem.contact.core.appendAddress(text)
-							newAddressTextField.clear()
-							editionLayout.connectOnce(editionLayout.ensureVisibleRequested, editionLayout.ensureVisible)
+							mainItem.hasInvalidAddress = !isValidAddress
+							if (text.length === 0) return
+							//: Please enter a valid sip address
+							if (!isValidAddress) {
+								addressesErrorText.text = qsTr("contact_editor_invalid_address")
+							} else {
+								mainItem.contact.core.appendAddress(text)
+								newAddressTextField.clear()
+								editionLayout.connectOnce(editionLayout.ensureVisibleRequested, editionLayout.ensureVisible)
+							}
 						}
 						//: "New SIP address"
 						Accessible.name: qsTr("new_sip_address_accessible_name")
@@ -471,6 +496,7 @@ MainRightPanel {
 				TemporaryText {
 					id: addressesErrorText
 					Layout.fillWidth: true
+					Layout.topMargin: Utils.getSizeWithScreenRatio(-5)
 					wrapMode: Text.WordWrap
 					elide: Text.ElideRight
 					onTextChanged: if(addressesErrorText.text.length > 0) editionLayout.ensureVisible(this)
