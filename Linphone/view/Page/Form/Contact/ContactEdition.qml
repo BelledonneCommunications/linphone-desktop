@@ -230,6 +230,7 @@ MainRightPanel {
 
 				FormItemLayout {
 					id: givenName
+					objectName: "contactEditionGivenNameLayout"
 					Layout.fillWidth: true
 					enableErrorText: true
                     //: "Prénom"

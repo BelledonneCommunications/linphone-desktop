@@ -40,7 +40,7 @@ FocusScope {
     // Use directly previous initial
     property real itemsRightMargin: Utils.getSizeWithScreenRatio(39)
 
-    property var displayName: searchResultItem? searchResultItem.core.fullName : ""
+    property string displayName: searchResultItem? searchResultItem.core.fullName : ""
     property var initial: displayName.length > 0 ? UtilsCpp.getInitials(displayName, 1).toLocaleLowerCase(AppCpp.localeAsString) : ''
 
     signal clicked(var mouse)
