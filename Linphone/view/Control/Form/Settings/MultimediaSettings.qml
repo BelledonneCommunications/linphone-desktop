@@ -97,7 +97,7 @@ ColumnLayout {
 					Connections {
 						enabled: mainItem.call || mainItem.forceUpdatingDeviceWithoutSaving
 						target: outputAudioDeviceCBox
-						function onCurrentValueChanged() {
+						function onActivated() {
 							SettingsCpp.lSetPlaybackDevice(outputAudioDeviceCBox.currentValue)
 						}
 					}
@@ -149,7 +149,7 @@ ColumnLayout {
 					Connections {
 						enabled: mainItem.call || mainItem.forceUpdatingDeviceWithoutSaving
 						target: inputAudioDeviceCBox
-						function onCurrentValueChanged() {
+						function onActivated() {
 							SettingsCpp.lSetCaptureDevice(inputAudioDeviceCBox.currentValue)
 						}
 					}
@@ -240,7 +240,7 @@ ColumnLayout {
 					Connections {
 						enabled: mainItem.call || mainItem.forceUpdatingDeviceWithoutSaving
 						target: videoDevicesCbox
-						function onCurrentValueChanged() {
+						function onActivated() {
 							SettingsCpp.lSetVideoDevice(videoDevicesCbox.currentValue)
 						}
 					}

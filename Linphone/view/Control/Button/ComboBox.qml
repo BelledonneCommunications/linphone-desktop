@@ -59,9 +59,11 @@ Control.ComboBox {
 
     onConstantImageSourceChanged: if (constantImageSource)
         selectedItemImg.imageSource = constantImageSource
-    onCurrentIndexChanged: {
+    function updateSelectedItem() {
+        if (!model)
+            return;
         var item = model[currentIndex];
-        if (!item)
+        if (!item && typeof model.getAt === "function")
             item = model.getAt(currentIndex);
         if (!item)
             return;
@@ -71,6 +73,8 @@ Control.ComboBox {
             selectedItemFlag.text = item[mainItem.flagRole];
         selectedItemImg.imageSource = constantImageSource ? constantImageSource : item.img ? item.img : "";
     }
+    onCurrentIndexChanged: updateSelectedItem()
+    onModelChanged: updateSelectedItem()
 
     // Used for accessibility, contentItem remove value announcement from screen reader
     onCurrentTextChanged: {
@@ -221,6 +225,7 @@ Control.ComboBox {
                 if (event.key == Qt.Key_Space || event.key == Qt.Key_Enter || event.key == Qt.Key_Return) {
                     event.accepted = true;
                     mainItem.currentIndex = listView.currentIndex;
+                    mainItem.activated(listView.currentIndex);
                     popup.close();
                 }
             }
@@ -236,6 +241,7 @@ Control.ComboBox {
                 Accessible.role: Accessible.MenuItem
                 Accessible.onPressAction: {
                     mainItem.currentIndex = index;
+                    mainItem.activated(index);
                     popup.close();
                 }
                 focus: ListView.isCurrentItem
@@ -294,6 +300,7 @@ Control.ComboBox {
                     }
                     onClicked: {
                         mainItem.currentIndex = index;
+                        mainItem.activated(index);
                         popup.close();
                     }
                 }
