@@ -28,7 +28,9 @@
 #include "tool/Utils.hpp"
 #include "tool/thread/SafeConnection.hpp"
 
+#include <QHash>
 #include <QQuickWindow>
+#include <QWeakPointer>
 
 DEFINE_ABSTRACT_OBJECT(CallCore)
 
@@ -107,9 +109,21 @@ bool VideoStats::operator!=(VideoStats s) {
 /***********************************************************************/
 
 QSharedPointer<CallCore> CallCore::create(const std::shared_ptr<linphone::Call> &call) {
+	mustBeInLinphoneThread(QStringLiteral("CallCore::create"));
+	// Notifications and the call list may both wrap the same incoming call. Share
+	// its model and transcript: getChar() consumes the SDK's incoming RTT queue.
+	// Only the SDK thread touches this cache; weak references do not retain calls.
+	static QHash<const linphone::Call *, QWeakPointer<CallCore>> calls;
+	for (auto it = calls.begin(); it != calls.end();) {
+		if (it.value().isNull()) it = calls.erase(it);
+		else ++it;
+	}
+	if (const auto existing = calls.value(call.get()).toStrongRef()) return existing;
+
 	auto sharedPointer = QSharedPointer<CallCore>(new CallCore(call), &QObject::deleteLater);
 	sharedPointer->setSelf(sharedPointer);
 	sharedPointer->moveToThread(App::getInstance()->thread());
+	calls.insert(call.get(), sharedPointer.toWeakRef());
 	return sharedPointer;
 }
 
