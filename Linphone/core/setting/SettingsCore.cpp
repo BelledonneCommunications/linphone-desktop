@@ -52,6 +52,7 @@ SettingsCore::SettingsCore(QObject *parent) : QObject(parent) {
 	mHidEnabled = settingsModel->getHidEnabled();
 	mNoiseSuppressionEnabled = settingsModel->getNoiseSuppressionEnabled();
 	mAutoDownloadReceivedFiles = settingsModel->getAutoDownloadReceivedFiles();
+	mRealtimeTextEnabled = settingsModel->getRealtimeTextEnabled();
 	mDisplayNotificationContent = settingsModel->getDisplayNotificationContent();
 	mShowMicSpeakerVuMeter = settingsModel->getShowMicSpeakerVuMeter();
 	mAutomaticallyRecordCallsEnabled = settingsModel->getAutomaticallyRecordCallsEnabled();
@@ -182,6 +183,7 @@ SettingsCore::SettingsCore(const SettingsCore &settingsCore) {
 	mHidEnabled = settingsCore.mHidEnabled;
 	mNoiseSuppressionEnabled = settingsCore.mNoiseSuppressionEnabled;
 	mAutoDownloadReceivedFiles = settingsCore.mAutoDownloadReceivedFiles;
+	mRealtimeTextEnabled = settingsCore.mRealtimeTextEnabled;
 	mDisplayNotificationContent = settingsCore.mDisplayNotificationContent;
 	mShowMicSpeakerVuMeter = settingsCore.mShowMicSpeakerVuMeter;
 	mAutomaticallyRecordCallsEnabled = settingsCore.mAutomaticallyRecordCallsEnabled;
@@ -280,6 +282,7 @@ void SettingsCore::reloadSettings() {
 	setEchoCancellationEnabled(settingsModel->getEchoCancellationEnabled());
 	setNoiseSuppressionEnabled(settingsModel->getNoiseSuppressionEnabled());
 	setAutoDownloadReceivedFiles(settingsModel->getAutoDownloadReceivedFiles());
+	setRealtimeTextEnabled(settingsModel->getRealtimeTextEnabled());
 	setDisplayNotificationContent(settingsModel->getDisplayNotificationContent());
 	setAutomaticallyRecordCallsEnabled(settingsModel->getAutomaticallyRecordCallsEnabled());
 	setAutoAnswerEnabled(settingsModel->getAutoAnswerEnabled());
@@ -451,6 +454,12 @@ void SettingsCore::setSelf(QSharedPointer<SettingsCore> me) {
 	mSettingsModelConnection->makeConnectToModel(
 	    &SettingsModel::autoDownloadReceivedFilesChanged, [this](const bool enabled) {
 		    mSettingsModelConnection->invokeToCore([this, enabled]() { setAutoDownloadReceivedFiles(enabled); });
+	    });
+
+	// Real-time text for subsequent calls.
+	mSettingsModelConnection->makeConnectToModel(
+	    &SettingsModel::realtimeTextEnabledChanged, [this](const bool enabled) {
+		    mSettingsModelConnection->invokeToCore([this, enabled]() { setRealtimeTextEnabled(enabled); });
 	    });
 
 	// Auto download incoming files
@@ -760,6 +769,7 @@ void SettingsCore::reset(const SettingsCore &settingsCore) {
 	mKeepCallViewInBackgroundActive = settingsCore.mKeepCallViewInBackgroundActive;
 
 	setAutoDownloadReceivedFiles(settingsCore.mAutoDownloadReceivedFiles);
+	setRealtimeTextEnabled(settingsCore.mRealtimeTextEnabled);
 	setDisplayNotificationContent(settingsCore.mDisplayNotificationContent);
 	setShowMicSpeakerVuMeter(settingsCore.mShowMicSpeakerVuMeter);
 	// Audio
@@ -935,6 +945,14 @@ void SettingsCore::setAutoDownloadReceivedFiles(bool enabled) {
 	if (mAutoDownloadReceivedFiles != enabled) {
 		mAutoDownloadReceivedFiles = enabled;
 		emit autoDownloadReceivedFilesChanged();
+		setIsSaved(false);
+	}
+}
+
+void SettingsCore::setRealtimeTextEnabled(bool enabled) {
+	if (mRealtimeTextEnabled != enabled) {
+		mRealtimeTextEnabled = enabled;
+		emit realtimeTextEnabledChanged();
 		setIsSaved(false);
 	}
 }
@@ -1478,6 +1496,7 @@ void SettingsCore::writeIntoModel(std::shared_ptr<SettingsModel> model) const {
 
 	// Chat
 	model->setAutoDownloadReceivedFiles(mAutoDownloadReceivedFiles);
+	model->setRealtimeTextEnabled(mRealtimeTextEnabled);
 
 	model->setDisplayNotificationContent(mDisplayNotificationContent);
 
@@ -1568,6 +1587,7 @@ void SettingsCore::writeFromModel(const std::shared_ptr<SettingsModel> &model) {
 
 	// Chat
 	mAutoDownloadReceivedFiles = model->getAutoDownloadReceivedFiles();
+	mRealtimeTextEnabled = model->getRealtimeTextEnabled();
 	mDisplayNotificationContent = model->getDisplayNotificationContent();
 
 	mShowMicSpeakerVuMeter = model->getShowMicSpeakerVuMeter();

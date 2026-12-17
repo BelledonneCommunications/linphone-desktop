@@ -40,7 +40,7 @@ QSharedPointer<CallList> CallList::create() {
 
 QSharedPointer<CallCore> CallList::createCallCore(const std::shared_ptr<linphone::Call> &call) {
 	auto callCore = CallCore::create(call);
-	connect(callCore.get(), &CallCore::stateChanged, this, &CallList::onStateChanged);
+	connect(callCore.get(), &CallCore::stateChanged, this, &CallList::onStateChanged, Qt::UniqueConnection);
 	return callCore;
 }
 
@@ -138,6 +138,8 @@ void CallList::setSelf(QSharedPointer<CallList> me) {
 	mModelConnection->makeConnectToModel(&CoreModel::callCreated, [this](const std::shared_ptr<linphone::Call> &call) {
 		auto model = createCallCore(call);
 		mModelConnection->invokeToCore([this, model]() {
+			// The initial call snapshot may already have inserted this shared core.
+			if (mList.contains(model.objectCast<QObject>())) return;
 			// We set the current here and not on firstCallStarted event because we don't want to add unicity check
 			// while keeping the same model between list and current call.
 			if (mList.size() == 0) {

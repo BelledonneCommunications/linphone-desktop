@@ -29,12 +29,19 @@
 #include "tool/LinphoneEnums.hpp"
 #include "tool/thread/SafeConnection.hpp"
 #include <QObject>
+#include <QPointer>
 #include <QSharedPointer>
+#include <QWeakPointer>
 #include <linphone++/linphone.hh>
 
 class EventLogCore;
 class FriendModel;
 class AccountCore;
+class CallCore;
+class CallGui;
+class CallList;
+
+Q_MOC_INCLUDE("core/call/CallGui.hpp")
 
 class ChatCore : public QObject, public AbstractObject {
 	Q_OBJECT
@@ -43,6 +50,7 @@ public:
 	Q_PROPERTY(QString title READ getTitle WRITE setTitle NOTIFY titleChanged)
 	Q_PROPERTY(QString identifier READ getIdentifier CONSTANT)
 	Q_PROPERTY(QString peerAddress READ getParticipantAddress CONSTANT)
+	Q_PROPERTY(QString localAddress READ getLocalAddress CONSTANT)
 	Q_PROPERTY(QString chatRoomAddress READ getChatRoomAddress CONSTANT)
 	Q_PROPERTY(QString avatarUri READ getAvatarUri WRITE setAvatarUri NOTIFY avatarUriChanged)
 	Q_PROPERTY(QDateTime lastUpdatedTime READ getLastUpdatedTime WRITE setLastUpdatedTime NOTIFY lastUpdatedTimeChanged)
@@ -60,6 +68,7 @@ public:
 	Q_PROPERTY(bool isSecured READ isSecured WRITE setIsSecured NOTIFY isSecuredChanged)
 	Q_PROPERTY(bool isBasic MEMBER mIsBasic CONSTANT)
 	Q_PROPERTY(QString sendingText READ getSendingText WRITE setSendingText NOTIFY sendingTextChanged)
+	Q_PROPERTY(CallGui *realtimeTextCall READ getRealtimeTextCall NOTIFY realtimeTextCallChanged)
 	Q_PROPERTY(bool ephemeralEnabled READ isEphemeralEnabled NOTIFY ephemeralEnabledChanged)
 	Q_PROPERTY(
 	    int ephemeralLifetime READ getEphemeralLifetime WRITE lSetEphemeralLifetime NOTIFY ephemeralLifetimeChanged)
@@ -95,6 +104,7 @@ public:
 
 	QString getSendingText() const;
 	void setSendingText(const QString &text);
+	CallGui *getRealtimeTextCall() const;
 
 	ChatMessageGui *getLastMessage() const;
 	QString getLastMessageText() const;
@@ -168,6 +178,7 @@ signals:
 	void chatRoomStateChanged();
 	void readOnlyChanged();
 	void sendingTextChanged(QString text);
+	void realtimeTextCallChanged();
 	void mutedChanged();
 	void ephemeralEnabledChanged();
 	void ephemeralLifetimeChanged();
@@ -189,6 +200,7 @@ signals:
 	void lSendMessage(QString message, QVariantList files);
 	void lSendVoiceMessage();
 	void lCompose();
+	void lRefreshRealtimeTextCall();
 	void lLeave();
 	void lSetMuted(bool muted);
 	void lSetEphemeralLifetime(int time);
@@ -198,6 +210,18 @@ signals:
 	void lToggleParticipantAdminStatus(QString sipAddress);
 
 private:
+	void refreshRealtimeTextCall();     // SDK thread: match the room to an existing call.
+	void connectRealtimeTextCallList(); // UI thread: observe the existing call list.
+	void connectRealtimeTextCallIds();  // UI thread: follow ids assigned after outgoing call creation.
+	void resolveRealtimeTextCall();     // UI thread: reuse its CallCore, never create one.
+
+	QString mRealtimeTextCallId;
+	QWeakPointer<CallCore> mRealtimeTextCall;
+	mutable QPointer<CallGui> mRealtimeTextCallGui;
+	QPointer<CallList> mRealtimeTextCallList;
+	QList<QMetaObject::Connection> mRealtimeTextCallListConnections;
+	QList<QMetaObject::Connection> mRealtimeTextCallIdConnections;
+	QMetaObject::Connection mRealtimeTextCallDestroyedConnection;
 	QString id;
 	QDateTime mLastUpdatedTime;
 	QString mParticipantAddress;

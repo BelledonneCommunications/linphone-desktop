@@ -160,7 +160,7 @@ ColumnLayout {
 	}
 	RowLayout {
 		Layout.alignment: Qt.AlignHCenter
-        spacing: Utils.getSizeWithScreenRatio(72)
+        spacing: Utils.getSizeWithScreenRatio(24)
 		Layout.fillWidth: true
 		Layout.preferredHeight: childrenRect.height
 		visible: !mainItem.isConference
@@ -210,6 +210,22 @@ ColumnLayout {
                 if (mainItem.specificAddress === "") mainWindow.startCallWithContact(mainItem.contact, true, mainItem)
                 else UtilsCpp.createCall(mainItem.specificAddress, {'localVideoEnabled': true})
             }
+        }
+        LabelButton {
+            id: realtimeTextCallButton
+            visible: !SettingsCpp.disableChatFeature
+            width: Utils.getSizeWithScreenRatio(56)
+            height: Utils.getSizeWithScreenRatio(56)
+            button.icon.width: Utils.getSizeWithScreenRatio(24)
+            button.icon.height: Utils.getSizeWithScreenRatio(24)
+            button.icon.source: AppIcons.keyboard
+            label: qsTr("RTT")
+            button.Accessible.name: qsTr("Start an RTT call with %1").arg(mainItem.contactName || mainItem.contactAddress)
+            button.enabled: mainItem.contactAddress.length > 0
+            button.onClicked: UtilsCpp.createCall(mainItem.contactAddress, {
+                'localVideoEnabled': false,
+                'realtimeTextEnabled': true
+            })
         }
 	}
 	ColumnLayout {

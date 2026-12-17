@@ -34,6 +34,7 @@ QtObject {
 	property string check: "image://internal/check.svg"
 	property string checks: "image://internal/checks.svg"
 	property string dialer: "image://internal/numpad.svg"
+	property string keyboard: "image://internal/keyboard.svg"
 	property string chiffrement: "image://internal/chiffrement.svg"
 	property string interoperable: "image://internal/interoperable.svg"
 	property string phone: "image://internal/phone.svg"
