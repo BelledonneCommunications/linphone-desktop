@@ -293,4 +293,9 @@ endif()
 # endif()
 
 
+if(ENABLE_UNIT_TESTS)
+	enable_testing()
+	add_subdirectory(tests)
+endif()
+
 file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/cmake/hook/pre-commit" DESTINATION "${CMAKE_CURRENT_SOURCE_DIR}/.git/hooks/")

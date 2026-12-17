@@ -29,6 +29,7 @@ Group changes to describe their impact on the project, as follows:
 ## [6.2.3] 2026-09-22
 
 ### Fixed
+- Automatic call recording starts on the first media connection for an eligible one-to-one call. Resuming the call or renegotiating media does not restart recording after a manual stop.
 - UI fixes (margins, layout, items visibility/overlap)
 - Fix blinking audio devices in multimedia settings during a call
 - Fix blinking video stickers when someone enters/leave an ongoing meeting

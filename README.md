@@ -410,3 +410,13 @@ On some OS (like Fedora 22 and later), they disable Qt debug output by default. 
 *.debug=true
 qt.*.debug=false
 ```
+
+## Desktop unit tests
+
+To run the automatic-recording regression without building the SDK or Qt app:
+
+```sh
+cmake -S tests -B build-desktop-tests
+cmake --build build-desktop-tests --config Release
+ctest --test-dir build-desktop-tests -C Release --output-on-failure
+```

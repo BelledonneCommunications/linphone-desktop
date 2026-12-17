@@ -31,6 +31,7 @@
 #include <linphone++/linphone.hh>
 
 #include "model/account/AccountManager.hpp"
+#include "model/core/AutomaticRecordingGate.hpp"
 #include "model/auth/OIDCModel.hpp"
 #include "model/cli/CliModel.hpp"
 #include "model/listener/Listener.hpp"
@@ -114,7 +115,9 @@ private:
 	bool mStarted = false;
 	bool mCheckVersionRequestedByUser = false;
 	bool mLocalNetworkWarningShown = false;
+	AutomaticRecordingGate<std::shared_ptr<linphone::Call>> mAutomaticRecordingGate;
 
+	void maybeStartAutomaticRecording(const std::shared_ptr<linphone::Call> &call);
 	void setPathBeforeCreation();
 	void setPathAfterStart();
 
