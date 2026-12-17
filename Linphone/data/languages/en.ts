@@ -746,14 +746,14 @@
         <location filename="../../core/App.cpp" line="465"/>
         <location filename="../../core/App.cpp" line="469"/>
         <location filename="../../core/App.cpp" line="527"/>
-        <location filename="../../core/App.cpp" line="950"/>
+        <location filename="../../core/App.cpp" line="965"/>
         <source>info_popup_error_title</source>
         <extracomment>Error</extracomment>
         <translation>Error</translation>
     </message>
     <message>
         <location filename="../../core/App.cpp" line="457"/>
-        <location filename="../../core/App.cpp" line="952"/>
+        <location filename="../../core/App.cpp" line="967"/>
         <source>info_popup_configuration_failed_message</source>
         <extracomment>Remote provisioning failed : %1</extracomment>
         <translation>Remote provisioning failed : %1</translation>
@@ -795,86 +795,86 @@
         <translation>Up to date Your version is up to date</translation>
     </message>
     <message>
-        <location filename="../../core/App.cpp" line="945"/>
+        <location filename="../../core/App.cpp" line="960"/>
         <source>configuration_error_detail</source>
         <extracomment>not reachable</extracomment>
         <translation>not reachable</translation>
     </message>
     <message>
-        <location filename="../../core/App.cpp" line="1258"/>
+        <location filename="../../core/App.cpp" line="1277"/>
         <source>application_description</source>
         <extracomment>&quot;A free and open source SIP video-phone.&quot;</extracomment>
         <translation>A free and open source SIP video-phone.</translation>
     </message>
     <message>
-        <location filename="../../core/App.cpp" line="1260"/>
+        <location filename="../../core/App.cpp" line="1279"/>
         <source>command_line_arg_order</source>
         <extracomment>&quot;Send an order to the application towards a command line&quot;</extracomment>
         <translation>Send an order to the application towards a command line</translation>
     </message>
     <message>
-        <location filename="../../core/App.cpp" line="1264"/>
+        <location filename="../../core/App.cpp" line="1283"/>
         <source>command_line_option_show_help</source>
         <translation>Show this help</translation>
     </message>
     <message>
-        <location filename="../../core/App.cpp" line="1269"/>
+        <location filename="../../core/App.cpp" line="1288"/>
         <source>command_line_option_show_app_version</source>
         <translation>Show app version</translation>
     </message>
     <message>
-        <location filename="../../core/App.cpp" line="1277"/>
+        <location filename="../../core/App.cpp" line="1296"/>
         <source>command_line_option_config_to_fetch</source>
         <extracomment>&quot;Specify the linphone configuration file to be fetched. It will be merged with the current configuration.&quot;</extracomment>
         <translation>Specify the linphone configuration file to be fetched. It will be merged with the current configuration.</translation>
     </message>
     <message>
-        <location filename="../../core/App.cpp" line="1279"/>
+        <location filename="../../core/App.cpp" line="1298"/>
         <source>command_line_option_config_to_fetch_arg</source>
         <extracomment>&quot;URL, path or file&quot;</extracomment>
         <translation>URL, path or file</translation>
     </message>
     <message>
-        <location filename="../../core/App.cpp" line="1284"/>
+        <location filename="../../core/App.cpp" line="1303"/>
         <source>command_line_option_minimized</source>
         <translation>Minimize</translation>
     </message>
     <message>
-        <location filename="../../core/App.cpp" line="1287"/>
+        <location filename="../../core/App.cpp" line="1306"/>
         <source>command_line_option_log_to_stdout</source>
         <translation>Log to stdout some debug information while running</translation>
     </message>
     <message>
-        <location filename="../../core/App.cpp" line="1290"/>
+        <location filename="../../core/App.cpp" line="1309"/>
         <source>command_line_option_print_app_logs_only</source>
         <extracomment>&quot;Print only logs from the application&quot;</extracomment>
         <translation>Print only logs from the application</translation>
     </message>
     <message>
-        <location filename="../../core/App.cpp" line="1792"/>
+        <location filename="../../core/App.cpp" line="1811"/>
         <source>hide_action</source>
         <extracomment>&quot;Cacher&quot; &quot;Afficher&quot;</extracomment>
         <translation>Hide</translation>
     </message>
     <message>
-        <location filename="../../core/App.cpp" line="1792"/>
+        <location filename="../../core/App.cpp" line="1811"/>
         <source>show_action</source>
         <translation>Show</translation>
     </message>
     <message>
-        <location filename="../../core/App.cpp" line="1807"/>
+        <location filename="../../core/App.cpp" line="1826"/>
         <source>quit_action</source>
         <extracomment>&quot;Quitter&quot;</extracomment>
         <translation>Quit</translation>
     </message>
     <message>
-        <location filename="../../core/App.cpp" line="1825"/>
+        <location filename="../../core/App.cpp" line="1844"/>
         <source>check_for_update</source>
         <extracomment>Check for update</extracomment>
         <translation>Check for update</translation>
     </message>
     <message>
-        <location filename="../../core/App.cpp" line="1975"/>
+        <location filename="../../core/App.cpp" line="1994"/>
         <source>mark_all_read_action</source>
         <translation>Mark all as read</translation>
     </message>
@@ -882,43 +882,43 @@
 <context>
     <name>AuthenticationDialog</name>
     <message>
-        <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="50"/>
+        <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="22"/>
         <source>account_settings_dialog_invalid_password_title</source>
-        <extracomment>&quot;Authentification requise&quot;</extracomment>
+        <extracomment>Authentification requise</extracomment>
         <translation>Authentication required</translation>
     </message>
     <message>
-        <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="59"/>
+        <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="24"/>
         <source>account_settings_dialog_invalid_password_message</source>
         <extracomment>La connexion a échoué pour le compte %1. Vous pouvez renseigner votre mot de passe à nouveau ou bien vérifier les options de configuration de votre compte.</extracomment>
         <translation>Login failed for account %1. You can enter your password again or check your account settings.</translation>
     </message>
     <message>
-        <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="69"/>
-        <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="79"/>
+        <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="72"/>
+        <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="82"/>
         <source>password</source>
         <translation>Password</translation>
     </message>
     <message>
-        <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="79"/>
+        <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="82"/>
         <source>mandatory_field_accessible_name</source>
         <extracomment>%1 mandatory</extracomment>
         <translation>%1, required</translation>
     </message>
     <message>
-        <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="89"/>
+        <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="92"/>
         <source>cancel</source>
         <extracomment>&quot;Annuler</extracomment>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="99"/>
+        <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="102"/>
         <source>assistant_account_login</source>
         <extracomment>Connexion</extracomment>
         <translation>Connection</translation>
     </message>
     <message>
-        <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="107"/>
+        <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="110"/>
         <source>assistant_account_login_missing_password</source>
         <extracomment>Veuillez saisir un mot de passe</extracomment>
         <translation>Please enter a password</translation>
@@ -1741,11 +1741,6 @@
         <translation>Participant list options</translation>
     </message>
     <message>
-        <source>call_list_options_accessible_name</source>
-        <extracomment>&quot;Call list options&quot;</extracomment>
-        <translation type="vanished">Call list options</translation>
-    </message>
-    <message>
         <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="22"/>
         <source>call_window_title</source>
         <translation>%1 - Call with %2</translation>
@@ -1936,11 +1931,6 @@
         <source>call_action_go_to_calls_list</source>
         <extracomment>&quot;Liste d&apos;appel&quot;</extracomment>
         <translation>Call list</translation>
-    </message>
-    <message>
-        <source>Merger tous les appels</source>
-        <extracomment>call_action_merge_calls</extracomment>
-        <translation type="vanished">Merge all calls</translation>
     </message>
     <message>
         <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="986"/>
@@ -2686,24 +2676,24 @@
 <context>
     <name>ChatMessageContentCore</name>
     <message>
-        <location filename="../../core/chat/message/content/ChatMessageContentCore.cpp" line="111"/>
+        <location filename="../../core/chat/message/content/ChatMessageContentCore.cpp" line="116"/>
         <source>download_file_default_error</source>
         <extracomment>Error downloading file %1</extracomment>
         <translation>Error downloading file %1</translation>
     </message>
     <message>
-        <location filename="../../core/chat/message/content/ChatMessageContentCore.cpp" line="112"/>
+        <location filename="../../core/chat/message/content/ChatMessageContentCore.cpp" line="117"/>
         <source>info_popup_error_title</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../../core/chat/message/content/ChatMessageContentCore.cpp" line="144"/>
+        <location filename="../../core/chat/message/content/ChatMessageContentCore.cpp" line="149"/>
         <source>popup_error_title</source>
         <extracomment>Error</extracomment>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../../core/chat/message/content/ChatMessageContentCore.cpp" line="146"/>
+        <location filename="../../core/chat/message/content/ChatMessageContentCore.cpp" line="151"/>
         <source>popup_open_file_error_does_not_exist_message</source>
         <extracomment>Could not open file : unknown path %1</extracomment>
         <translation>Could not open file : unknown path %1</translation>
@@ -2712,10 +2702,10 @@
 <context>
     <name>ChatMessageContentList</name>
     <message>
-        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="130"/>
-        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="139"/>
-        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="176"/>
-        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="182"/>
+        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="131"/>
+        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="140"/>
+        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="177"/>
+        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="183"/>
         <source>popup_error_title</source>
         <extracomment>Error adding file
 ----------
@@ -2723,19 +2713,19 @@ Error</extracomment>
         <translation>Error adding file</translation>
     </message>
     <message>
-        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="132"/>
+        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="133"/>
         <source>popup_error_path_does_not_exist_message</source>
         <extracomment>File was not found: %1</extracomment>
         <translation>File was not found: %1</translation>
     </message>
     <message>
-        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="134"/>
+        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="135"/>
         <source>popup_error_nb_files_not_found_message</source>
         <extracomment>%n files were not found</extracomment>
         <translation>%1 files were not found</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="141"/>
+        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="142"/>
         <source>popup_error_max_files_count_message</source>
         <extracomment>You can send 12 files maximum at a time. %n files were ignored</extracomment>
         <translation>
@@ -2744,19 +2734,19 @@ Error</extracomment>
         </translation>
     </message>
     <message>
-        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="178"/>
+        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="179"/>
         <source>popup_error_file_too_big_message</source>
         <extracomment>%n files were ignored cause they exceed the maximum size. (Size limit=%2)</extracomment>
         <translation>%n files were ignored cause they exceed the maximum size. (Size limit=%2)</translation>
     </message>
     <message>
-        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="187"/>
+        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="188"/>
         <source>popup_error_unsupported_files_message</source>
         <extracomment>Unable to get supported mime type for %1 files.</extracomment>
         <translation>Unable to get supported mime type for %1 files.</translation>
     </message>
     <message>
-        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="185"/>
+        <location filename="../../core/chat/message/content/ChatMessageContentList.cpp" line="186"/>
         <source>popup_error_unsupported_file_message</source>
         <extracomment>Unable to get supported mime type for: `%1`.</extracomment>
         <translation>Unable to get supported mime type for: `%1`.</translation>
@@ -2765,37 +2755,37 @@ Error</extracomment>
 <context>
     <name>ChatMessageContentModel</name>
     <message>
-        <location filename="../../model/chat/message/content/ChatMessageContentModel.cpp" line="87"/>
+        <location filename="../../model/chat/message/content/ChatMessageContentModel.cpp" line="91"/>
         <source>download_error_object_doesnt_exist</source>
         <extracomment>Internal error : message object associated to this content does not exist anymore !</extracomment>
         <translation>Internal error : message object associated to this content does not exist anymore !</translation>
     </message>
     <message>
-        <location filename="../../model/chat/message/content/ChatMessageContentModel.cpp" line="104"/>
+        <location filename="../../model/chat/message/content/ChatMessageContentModel.cpp" line="108"/>
         <source>download_file_server_error</source>
         <extracomment>Error while trying to download content : %1</extracomment>
         <translation>Error while trying to download content : %1</translation>
     </message>
     <message>
-        <location filename="../../model/chat/message/content/ChatMessageContentModel.cpp" line="114"/>
+        <location filename="../../model/chat/message/content/ChatMessageContentModel.cpp" line="118"/>
         <source>download_file_error_no_safe_file_path</source>
         <extracomment>Unable to create safe file path for: %1</extracomment>
         <translation>Unable to create safe file path for: %1</translation>
     </message>
     <message>
-        <location filename="../../model/chat/message/content/ChatMessageContentModel.cpp" line="123"/>
+        <location filename="../../model/chat/message/content/ChatMessageContentModel.cpp" line="127"/>
         <source>download_file_error_file_transfer_unavailable</source>
         <extracomment>This file was already downloaded and is no more on the server. Your peer have to resend it if you want to get it</extracomment>
         <translation>This file was already downloaded and is no more on the server. Your peer have to resend it if you want to get it</translation>
     </message>
     <message>
-        <location filename="../../model/chat/message/content/ChatMessageContentModel.cpp" line="128"/>
+        <location filename="../../model/chat/message/content/ChatMessageContentModel.cpp" line="132"/>
         <source>download_file_error_null_name</source>
         <extracomment>Content name is null, can&apos;t download it !</extracomment>
         <translation>Content name is null, can&apos;t download it !</translation>
     </message>
     <message>
-        <location filename="../../model/chat/message/content/ChatMessageContentModel.cpp" line="136"/>
+        <location filename="../../model/chat/message/content/ChatMessageContentModel.cpp" line="140"/>
         <source>download_file_error_unable_to_download</source>
         <extracomment>Unable to download file of entry %1</extracomment>
         <translation>Unable to download file of entry %1</translation>
@@ -3185,34 +3175,6 @@ Only your correspondent can decrypt them.</translation>
 <context>
     <name>CliModel</name>
     <message>
-        <source>show_function_description</source>
-        <translation type="vanished">Show</translation>
-    </message>
-    <message>
-        <source>fetch_config_function_description</source>
-        <translation type="vanished">Fetch config</translation>
-    </message>
-    <message>
-        <source>call_function_description</source>
-        <translation type="vanished">Call</translation>
-    </message>
-    <message>
-        <source>bye_function_description</source>
-        <translation type="vanished">Bye</translation>
-    </message>
-    <message>
-        <source>accept_function_description</source>
-        <translation type="vanished">Accept</translation>
-    </message>
-    <message>
-        <source>decline_function_description</source>
-        <translation type="vanished">Decline</translation>
-    </message>
-    <message>
-        <source>use_sips_function_description</source>
-        <translation type="vanished">Use sips</translation>
-    </message>
-    <message>
         <location filename="../../model/cli/CliModel.cpp" line="471"/>
         <source>info_popup_cli_unsupported_scheme_message</source>
         <extracomment>&quot;Not a valid URI: `%1` Unsupported scheme: `%2`.&quot;</extracomment>
@@ -3292,132 +3254,135 @@ Only your correspondent can decrypt them.</translation>
         <translation>Save</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="43"/>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="68"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="45"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="70"/>
         <source>contact_editor_dialog_cancel_change_message</source>
         <extracomment>&quot;Les changements seront annulés. Souhaitez-vous continuer ?&quot;</extracomment>
         <translation>Changes will be discarded. Do you wish to continue?</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="65"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="67"/>
         <source>close_accessible_name</source>
         <extracomment>Close %1</extracomment>
         <translation>Close %1</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="97"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="99"/>
         <source>contact_editor_mandatory_first_name_or_company_not_filled</source>
         <extracomment>&quot;Veuillez saisir un prénom ou un nom d&apos;entreprise&quot;</extracomment>
         <translation>Please enter a first name or a company name</translation>
     </message>
     <message>
-        <source>contact_editor_mandatory_address_or_number_not_filled</source>
-        <extracomment>&quot;Veuillez saisir une adresse ou un numéro de téléphone&quot;</extracomment>
-        <translation type="vanished">Please enter a SIP address or phone number</translation>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="103"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="341"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="401"/>
+        <source>contact_editor_invalid_address</source>
+        <extracomment>Please enter a valid sip address</extracomment>
+        <translation>Please enter a valid sip address</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="114"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="120"/>
         <source>contact_editor_add_image_label</source>
         <extracomment>&quot;Ajouter une image&quot;</extracomment>
         <translation>Add an image</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="132"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="138"/>
         <source>contact_details_edit</source>
         <extracomment>&quot;Modifier&quot;</extracomment>
         <translation>Edit</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="141"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="147"/>
         <source>edit_contact_image_accessible_name</source>
         <extracomment>&quot;Edit contact image&quot;</extracomment>
         <translation>Edit contact image</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="159"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="165"/>
         <source>contact_details_delete</source>
         <extracomment>&quot;Supprimer&quot;</extracomment>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="168"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="174"/>
         <source>delete_contact_image_accessible_name</source>
         <extracomment>&quot;Delete contact image&quot;</extracomment>
         <translation>Delete contact image</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="229"/>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="243"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="235"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="249"/>
         <source>contact_editor_first_name</source>
         <extracomment>&quot;Prénom&quot;</extracomment>
         <translation>First name</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="248"/>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="258"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="254"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="264"/>
         <source>contact_editor_last_name</source>
         <extracomment>&quot;Nom&quot;</extracomment>
         <translation>Last name</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="263"/>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="273"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="269"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="279"/>
         <source>contact_editor_company</source>
         <extracomment>&quot;Entreprise&quot;</extracomment>
         <translation>Company</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="278"/>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="293"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="284"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="299"/>
         <source>contact_editor_job_title</source>
         <extracomment>&quot;Fonction&quot;</extracomment>
         <translation>Job</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="327"/>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="359"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="338"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="375"/>
         <source>sip_address</source>
         <translation>SIP address</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="337"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="353"/>
         <source>sip_address_number_accessible_name</source>
         <extracomment>&quot;SIP address number %1&quot;</extracomment>
         <translation>SIP address number %1</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="352"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="368"/>
         <source>remove_sip_address_accessible_name</source>
         <extracomment>&quot;Remove SIP address %1&quot;</extracomment>
         <translation>Remove SIP address %1</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="384"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="409"/>
         <source>new_sip_address_accessible_name</source>
         <extracomment>&quot;New SIP address&quot;</extracomment>
         <translation>New SIP address</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="422"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="447"/>
         <source>phone_number_number_accessible_name</source>
         <extracomment>&quot;Phone number number %1&quot;</extracomment>
         <translation>Phone number number %1</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="437"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="462"/>
         <source>remove_phone_number_accessible_name</source>
         <extracomment>Remove phone number %1</extracomment>
         <translation>Remove phone number %1</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="468"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="493"/>
         <source>new_phone_number_accessible_name</source>
         <extracomment>&quot;New phone number&quot;</extracomment>
         <translation>New phone number</translation>
     </message>
     <message>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="419"/>
-        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="445"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="444"/>
+        <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="470"/>
         <source>phone</source>
         <extracomment>&quot;Téléphone&quot;</extracomment>
         <translation>Phone</translation>
@@ -3741,11 +3706,6 @@ You are about to call &quot;%1&quot; do you want to continue?</translation>
         <source>contact_details_job_title</source>
         <extracomment>&quot;Poste :&quot;</extracomment>
         <translation>Job :</translation>
-    </message>
-    <message>
-        <source>contact_details_medias_title</source>
-        <extracomment>&quot;Medias&quot;</extracomment>
-        <translation type="vanished">Medias</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Contact/ContactPage.qml" line="727"/>
@@ -4133,15 +4093,6 @@ You are about to call &quot;%1&quot; do you want to continue?</translation>
 <context>
     <name>CoreModel</name>
     <message>
-        <source>info_popup_error_title</source>
-        <translation type="vanished">Error</translation>
-    </message>
-    <message>
-        <source>fetching_config_failed_error_message</source>
-        <extracomment>&quot;Remote provisioning cannot be retrieved&quot;</extracomment>
-        <translation type="vanished">Remote provisioning cannot be retrieved</translation>
-    </message>
-    <message>
         <location filename="../../model/core/CoreModel.cpp" line="247"/>
         <source>fetching_config_empty_path_failure_error_message</source>
         <extracomment>&quot;Could not get file path for fetching config, return&quot;</extracomment>
@@ -4328,15 +4279,15 @@ You are about to call &quot;%1&quot; do you want to continue?</translation>
 <context>
     <name>Dialog</name>
     <message>
-        <location filename="../../view/Control/Popup/Dialog/Dialog.qml" line="27"/>
-        <location filename="../../view/Control/Popup/Dialog/Dialog.qml" line="30"/>
+        <location filename="../../view/Control/Popup/Dialog/Dialog.qml" line="25"/>
+        <location filename="../../view/Control/Popup/Dialog/Dialog.qml" line="28"/>
         <source>dialog_confirm</source>
         <extracomment>&quot;Confirmer&quot;</extracomment>
         <translation>Confirm</translation>
     </message>
     <message>
+        <location filename="../../view/Control/Popup/Dialog/Dialog.qml" line="27"/>
         <location filename="../../view/Control/Popup/Dialog/Dialog.qml" line="29"/>
-        <location filename="../../view/Control/Popup/Dialog/Dialog.qml" line="31"/>
         <source>dialog_cancel</source>
         <extracomment>&quot;Annuler&quot;</extracomment>
         <translation>Cancel</translation>
@@ -4799,7 +4750,7 @@ Expiration : %1</translation>
 <context>
     <name>InformationPopup</name>
     <message>
-        <location filename="../../view/Control/Popup/InformationPopup.qml" line="130"/>
+        <location filename="../../view/Control/Popup/InformationPopup.qml" line="131"/>
         <source>close_accessible_name</source>
         <translation>Close</translation>
     </message>
@@ -5198,20 +5149,10 @@ Expiration : %1</translation>
         <translation>Calls</translation>
     </message>
     <message>
-        <source>open_calls_page_accessible_name</source>
-        <extracomment>&quot;Open calls page&quot;</extracomment>
-        <translation type="vanished">Open calls pages</translation>
-    </message>
-    <message>
         <location filename="../../view/Page/Layout/Main/MainLayout.qml" line="181"/>
         <source>bottom_navigation_contacts_label</source>
         <extracomment>&quot;Contacts&quot;</extracomment>
         <translation>Contacts</translation>
-    </message>
-    <message>
-        <source>open_contacts_page_accessible_name</source>
-        <extracomment>&quot;Open contacts page&quot;</extracomment>
-        <translation type="vanished">Open contacts page</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Main/MainLayout.qml" line="187"/>
@@ -5220,20 +5161,10 @@ Expiration : %1</translation>
         <translation>Conversations</translation>
     </message>
     <message>
-        <source>open_conversations_page_accessible_name</source>
-        <extracomment>&quot;Open conversations page&quot;</extracomment>
-        <translation type="vanished">Open conversations page</translation>
-    </message>
-    <message>
         <location filename="../../view/Page/Layout/Main/MainLayout.qml" line="194"/>
         <source>bottom_navigation_meetings_label</source>
         <extracomment>&quot;Réunions&quot;</extracomment>
         <translation>Meetings</translation>
-    </message>
-    <message>
-        <source>open_contact_page_accessible_name</source>
-        <extracomment>&quot;Open meetings page&quot;</extracomment>
-        <translation type="vanished">Open meetings page</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Main/MainLayout.qml" line="246"/>
@@ -5493,16 +5424,6 @@ Expiration : %1</translation>
         <location filename="../../view/Page/Form/Meeting/MeetingForm.qml" line="314"/>
         <source>remove_participant_accessible_name</source>
         <translation>Remove participant %1</translation>
-    </message>
-    <message>
-        <source>meeting_schedule_meeting_label</source>
-        <extracomment>&quot;Réunion&quot;</extracomment>
-        <translation type="vanished">Meeting</translation>
-    </message>
-    <message>
-        <source>meeting_schedule_broadcast_label</source>
-        <extracomment>&quot;Webinar&quot;</extracomment>
-        <translation type="vanished">Webinar</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Meeting/MeetingForm.qml" line="51"/>
@@ -6018,14 +5939,6 @@ Expiration : %1</translation>
 <context>
     <name>NotificationBackend</name>
     <message>
-        <source>info_popup_error_title</source>
-        <translation type="vanished">Error</translation>
-    </message>
-    <message>
-        <source>info_popup_error_creating_notification</source>
-        <translation type="vanished">Error creating notification</translation>
-    </message>
-    <message>
         <location filename="../../core/notifier/SysTrayNotificationBackend.cpp" line="65"/>
         <source>incoming_call</source>
         <translation>Incoming call</translation>
@@ -6089,11 +6002,6 @@ Expiration : %1</translation>
         <location filename="../../core/notifier/Notifier.cpp" line="417"/>
         <source>new_file_message</source>
         <translation>File received!</translation>
-    </message>
-    <message>
-        <source>new_conference_invitation</source>
-        <extracomment>&apos;Conference invitation received!&apos; : Notification about receiving an invitation to a conference.</extracomment>
-        <translation type="vanished">Conference invitation received !</translation>
     </message>
     <message>
         <location filename="../../core/notifier/Notifier.cpp" line="447"/>
@@ -6332,16 +6240,6 @@ Expiration : %1</translation>
             <numerusform>%1 menu, %n items</numerusform>
         </translation>
     </message>
-    <message>
-        <source>close_popup_panel_accessible_name</source>
-        <extracomment>&quot;Close %1 popup&quot;</extracomment>
-        <translation type="vanished">Close %1 popup</translation>
-    </message>
-    <message>
-        <source>open_popup_panel_accessible_name</source>
-        <extracomment>&quot;Open %1&quot; popup</extracomment>
-        <translation type="vanished">Open %1 popup</translation>
-    </message>
 </context>
 <context>
     <name>Presence</name>
@@ -6523,19 +6421,6 @@ Expiration : %1</translation>
     </message>
 </context>
 <context>
-    <name>RecordListView</name>
-    <message>
-        <source>meeting_info_cancelled</source>
-        <extracomment>&quot;Réunion annulée&quot;</extracomment>
-        <translation type="vanished">Meeting canceled</translation>
-    </message>
-    <message>
-        <source>meetings_list_no_meeting_for_today</source>
-        <extracomment>&quot;Aucune réunion aujourd&apos;hui&quot;</extracomment>
-        <translation type="vanished">No meeting for today</translation>
-    </message>
-</context>
-<context>
     <name>RecordPage</name>
     <message>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="23"/>
@@ -6581,126 +6466,16 @@ Expiration : %1</translation>
         <translation>Delete the recording</translation>
     </message>
     <message>
-        <source>meetings_search_hint</source>
-        <extracomment>&quot;Rechercher une réunion&quot;</extracomment>
-        <translation type="vanished">Find meeting</translation>
-    </message>
-    <message>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="141"/>
         <source>list_filter_no_result_found</source>
         <extracomment>&quot;Aucun résultat…&quot;</extracomment>
         <translation>No result…</translation>
     </message>
     <message>
-        <source>meetings_empty_list</source>
-        <extracomment>&quot;Aucun enregistrement&quot;</extracomment>
-        <translation type="vanished">No meeting</translation>
-    </message>
-    <message>
-        <source>meeting_schedule_title</source>
-        <extracomment>&quot;Nouvelle réunion&quot;</extracomment>
-        <translation type="vanished">New meeting</translation>
-    </message>
-    <message>
-        <source>create</source>
-        <translation type="vanished">Create</translation>
-    </message>
-    <message>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="65"/>
         <source>information_popup_error_title</source>
         <extracomment>Error</extracomment>
         <translation>Error</translation>
-    </message>
-    <message>
-        <source>meeting_schedule_mandatory_field_not_filled_toast</source>
-        <extracomment>Veuillez saisir un titre et sélectionner au moins un participant</extracomment>
-        <translation type="vanished">Please fill the title and select at least one participant</translation>
-    </message>
-    <message>
-        <source>meeting_schedule_duration_error_toast</source>
-        <extracomment>&quot;La fin de la conférence doit être plus récente que son début&quot;</extracomment>
-        <translation type="vanished">The end of the conference must be more recent than its beginning</translation>
-    </message>
-    <message>
-        <source>meeting_schedule_creation_in_progress</source>
-        <extracomment>&quot;Création de la réunion en cours …&quot;</extracomment>
-        <translation type="vanished">Creation in progress…</translation>
-    </message>
-    <message>
-        <source>meeting_info_created_toast</source>
-        <extracomment>&quot;Réunion planifiée avec succès&quot;</extracomment>
-        <translation type="vanished">Meeting successfully created</translation>
-    </message>
-    <message>
-        <source>meeting_failed_to_schedule_toast</source>
-        <extracomment>&quot;Échec de création de la réunion !&quot;</extracomment>
-        <translation type="vanished">Failed to create meeting!</translation>
-    </message>
-    <message>
-        <source>save</source>
-        <translation type="vanished">Save</translation>
-    </message>
-    <message>
-        <source>saved</source>
-        <extracomment>&quot;Enregistré&quot;</extracomment>
-        <translation type="vanished">Saved</translation>
-    </message>
-    <message>
-        <source>meeting_info_updated_toast</source>
-        <extracomment>&quot;Réunion mise à jour&quot;</extracomment>
-        <translation type="vanished">Meeting updated</translation>
-    </message>
-    <message>
-        <source>meeting_schedule_edit_in_progress</source>
-        <extracomment>&quot;Modification de la réunion en cours…&quot;</extracomment>
-        <translation type="vanished">Meeting update in progress…</translation>
-    </message>
-    <message>
-        <source>meeting_failed_to_edit_toast</source>
-        <extracomment>&quot;Échec de la modification de la réunion !&quot;</extracomment>
-        <translation type="vanished">Failed to update meeting !</translation>
-    </message>
-    <message>
-        <source>meeting_schedule_add_participants_title</source>
-        <extracomment>&quot;Ajouter des participants&quot;</extracomment>
-        <translation type="vanished">Add participants</translation>
-    </message>
-    <message>
-        <source>meeting_schedule_add_participants_apply</source>
-        <translation type="vanished">Apply</translation>
-    </message>
-    <message numerus="yes">
-        <source>group_call_participant_selected</source>
-        <extracomment>&quot;%n participant(s) sélectionné(s)&quot;</extracomment>
-        <translation type="vanished">
-            <numerusform>%1 selected participant</numerusform>
-            <numerusform>%1 selected participants</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>meeting_info_delete</source>
-        <extracomment>&quot;Supprimer la réunion&quot;</extracomment>
-        <translation type="vanished">Delete meeting</translation>
-    </message>
-    <message>
-        <source>meeting_address_copied_to_clipboard_toast</source>
-        <extracomment>&quot;Adresse de la réunion copiée&quot;</extracomment>
-        <translation type="vanished">Meeting URI copied</translation>
-    </message>
-    <message>
-        <source>meeting_schedule_timezone_title</source>
-        <extracomment>&quot;Fuseau horaire&quot;</extracomment>
-        <translation type="vanished">Timezone</translation>
-    </message>
-    <message>
-        <source>meeting_info_organizer_label</source>
-        <extracomment>&quot;Organisateur&quot;</extracomment>
-        <translation type="vanished">Organizer</translation>
-    </message>
-    <message>
-        <source>meeting_info_join_title</source>
-        <extracomment>&quot;Rejoindre la réunion&quot;</extracomment>
-        <translation type="vanished">Join meeting</translation>
     </message>
 </context>
 <context>
@@ -7301,14 +7076,6 @@ To enable them in a commercial project, please contact us.</translation>
     </message>
 </context>
 <context>
-    <name>SettingsMenuItem</name>
-    <message>
-        <source>setting_tab_accessible_name</source>
-        <extracomment>%1 settings</extracomment>
-        <translation type="vanished">%1 settings</translation>
-    </message>
-</context>
-<context>
     <name>SettingsModel</name>
     <message>
         <location filename="../../model/setting/SettingsModel.cpp" line="375"/>
@@ -7366,26 +7133,6 @@ To enable them in a commercial project, please contact us.</translation>
         <source>settings_advanced_title</source>
         <extracomment>&quot;Paramètres avancés&quot;</extracomment>
         <translation>Advanced parameters</translation>
-    </message>
-    <message>
-        <source>contact_editor_popup_abort_confirmation_title</source>
-        <extracomment>Modifications non enregistrées</extracomment>
-        <translation type="vanished">Unsaved changes</translation>
-    </message>
-    <message>
-        <source>contact_editor_popup_abort_confirmation_message</source>
-        <extracomment>Vous avez des modifications non enregistrées. Si vous quittez cette page, vos changements seront perdus. Voulez-vous enregistrer vos modifications avant de continuer ?</extracomment>
-        <translation type="vanished">You have unsaved changes. If you leave this page, your changes will be lost. Do you want to save your changes before continuing?</translation>
-    </message>
-    <message>
-        <source>contact_editor_dialog_abort_confirmation_do_not_save</source>
-        <extracomment>&quot;Ne pas enregistrer&quot;</extracomment>
-        <translation type="vanished">Do not save</translation>
-    </message>
-    <message>
-        <source>contact_editor_dialog_abort_confirmation_save</source>
-        <extracomment>&quot;Enregistrer&quot;</extracomment>
-        <translation type="vanished">Save</translation>
     </message>
 </context>
 <context>
@@ -7550,7 +7297,7 @@ To enable them in a commercial project, please contact us.</translation>
 <context>
     <name>Utils</name>
     <message numerus="yes">
-        <location filename="../../tool/Utils.cpp" line="2472"/>
+        <location filename="../../tool/Utils.cpp" line="2482"/>
         <source>nSeconds</source>
         <translation>
             <numerusform>%1 second</numerusform>
@@ -7558,7 +7305,7 @@ To enable them in a commercial project, please contact us.</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../tool/Utils.cpp" line="2467"/>
+        <location filename="../../tool/Utils.cpp" line="2477"/>
         <source>nMinute</source>
         <translation>
             <numerusform>%1 minute</numerusform>
@@ -7566,61 +7313,61 @@ To enable them in a commercial project, please contact us.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="2230"/>
+        <location filename="../../tool/Utils.cpp" line="2240"/>
         <source>chat_message_forward_error</source>
         <extracomment>Cannot forward an invalid message</extracomment>
         <translation>Cannot forward an invalid message</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="2236"/>
+        <location filename="../../tool/Utils.cpp" line="2246"/>
         <source>info_popup_forward_message_error</source>
         <extracomment>Could not forward message : %1</extracomment>
         <translation>Could not forward message : %1</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="2251"/>
+        <location filename="../../tool/Utils.cpp" line="2261"/>
         <source>info_popup_send_forward_message_error_message</source>
         <extracomment>Failed to create forward message</extracomment>
         <translation>Failed to create forward message</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="2263"/>
+        <location filename="../../tool/Utils.cpp" line="2273"/>
         <source>chat_message_reply_error</source>
         <extracomment>Cannot reply to invalid message</extracomment>
         <translation>Cannot reply to invalid message</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="2312"/>
+        <location filename="../../tool/Utils.cpp" line="2322"/>
         <source>chat_message_edit_error</source>
         <extracomment>Cannot edit to invalid message</extracomment>
         <translation>Cannot modify invalid message</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="2269"/>
+        <location filename="../../tool/Utils.cpp" line="2279"/>
         <source>info_popup_reply_message_error</source>
         <extracomment>Could not send reply message : %1</extracomment>
         <translation>Could not send reply message : %1</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="2318"/>
+        <location filename="../../tool/Utils.cpp" line="2328"/>
         <source>info_popup_edited_message_error</source>
         <extracomment>Could not send edited message : %1</extracomment>
         <translation>Could not send edited message : %1</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="2301"/>
+        <location filename="../../tool/Utils.cpp" line="2311"/>
         <source>info_popup_send_reply_message_error_message</source>
         <extracomment>Failed to create reply message</extracomment>
         <translation>Failed to create reply message</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="2345"/>
+        <location filename="../../tool/Utils.cpp" line="2355"/>
         <source>info_popup_send_edited_message_error_message</source>
         <extracomment>Failed to create edited message</extracomment>
         <translation>Failed to create edited message</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../tool/Utils.cpp" line="2468"/>
+        <location filename="../../tool/Utils.cpp" line="2478"/>
         <source>nHour</source>
         <translation>
             <numerusform>%1 hour</numerusform>
@@ -7628,8 +7375,8 @@ To enable them in a commercial project, please contact us.</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../tool/Utils.cpp" line="2469"/>
-        <location filename="../../tool/Utils.cpp" line="2470"/>
+        <location filename="../../tool/Utils.cpp" line="2479"/>
+        <location filename="../../tool/Utils.cpp" line="2480"/>
         <source>nDay</source>
         <translation>
             <numerusform>%1 day</numerusform>
@@ -7637,7 +7384,7 @@ To enable them in a commercial project, please contact us.</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../tool/Utils.cpp" line="2471"/>
+        <location filename="../../tool/Utils.cpp" line="2481"/>
         <source>nWeek</source>
         <translation>
             <numerusform>%1 week</numerusform>
@@ -7645,27 +7392,27 @@ To enable them in a commercial project, please contact us.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="2044"/>
+        <location filename="../../tool/Utils.cpp" line="2054"/>
         <source>contact_presence_status_available</source>
         <translation>Available</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="2050"/>
+        <location filename="../../tool/Utils.cpp" line="2060"/>
         <source>contact_presence_status_busy</source>
         <translation>Busy</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="2053"/>
+        <location filename="../../tool/Utils.cpp" line="2063"/>
         <source>contact_presence_status_do_not_disturb</source>
         <translation>Do not disturb</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="2056"/>
+        <location filename="../../tool/Utils.cpp" line="2066"/>
         <source>contact_presence_status_offline</source>
         <translation>Offline</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="2047"/>
+        <location filename="../../tool/Utils.cpp" line="2057"/>
         <source>contact_presence_status_away</source>
         <translation>Idle/Away</translation>
     </message>
@@ -7678,7 +7425,7 @@ To enable them in a commercial project, please contact us.</translation>
     <message>
         <location filename="../../tool/Utils.cpp" line="211"/>
         <location filename="../../tool/Utils.cpp" line="222"/>
-        <location filename="../../tool/Utils.cpp" line="1758"/>
+        <location filename="../../tool/Utils.cpp" line="1768"/>
         <source>information_popup_error_title</source>
         <extracomment>Failed to create 1-1 conversation with %1 !</extracomment>
         <translation>Error</translation>
@@ -7752,27 +7499,27 @@ To enable them in a commercial project, please contact us.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="612"/>
+        <location filename="../../tool/Utils.cpp" line="622"/>
         <source>call_zrtp_token_verification_possible_characters</source>
         <extracomment>&quot;ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789&quot;</extracomment>
         <translation>ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1759"/>
+        <location filename="../../tool/Utils.cpp" line="1769"/>
         <source>information_popup_chatroom_creation_error_message</source>
         <translation>Failed to create 1-1 conversation with %1 !</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="2378"/>
+        <location filename="../../tool/Utils.cpp" line="2388"/>
         <source>recorder_error</source>
         <extracomment>Error with the recorder</extracomment>
         <translation>Error with the recorder</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="2232"/>
-        <location filename="../../tool/Utils.cpp" line="2265"/>
-        <location filename="../../tool/Utils.cpp" line="2314"/>
-        <location filename="../../tool/Utils.cpp" line="2380"/>
+        <location filename="../../tool/Utils.cpp" line="2242"/>
+        <location filename="../../tool/Utils.cpp" line="2275"/>
+        <location filename="../../tool/Utils.cpp" line="2324"/>
+        <location filename="../../tool/Utils.cpp" line="2390"/>
         <source>chat_error</source>
         <extracomment>Error creating or opening the chat
 ----------
@@ -7780,26 +7527,26 @@ Error in the chat</extracomment>
         <translation>Error in the chat</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="2234"/>
-        <location filename="../../tool/Utils.cpp" line="2249"/>
-        <location filename="../../tool/Utils.cpp" line="2267"/>
-        <location filename="../../tool/Utils.cpp" line="2299"/>
-        <location filename="../../tool/Utils.cpp" line="2316"/>
-        <location filename="../../tool/Utils.cpp" line="2343"/>
-        <location filename="../../tool/Utils.cpp" line="2382"/>
-        <location filename="../../tool/Utils.cpp" line="2396"/>
+        <location filename="../../tool/Utils.cpp" line="2244"/>
+        <location filename="../../tool/Utils.cpp" line="2259"/>
+        <location filename="../../tool/Utils.cpp" line="2277"/>
+        <location filename="../../tool/Utils.cpp" line="2309"/>
+        <location filename="../../tool/Utils.cpp" line="2326"/>
+        <location filename="../../tool/Utils.cpp" line="2353"/>
+        <location filename="../../tool/Utils.cpp" line="2392"/>
+        <location filename="../../tool/Utils.cpp" line="2406"/>
         <source>info_popup_error_title</source>
         <extracomment>Error</extracomment>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="2384"/>
+        <location filename="../../tool/Utils.cpp" line="2394"/>
         <source>info_popup_send_voice_message_error_message</source>
         <extracomment>Could not send voice message : %1</extracomment>
         <translation>Could not send voice message : %1</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="2398"/>
+        <location filename="../../tool/Utils.cpp" line="2408"/>
         <source>info_popup_send_voice_message_sending_error_message</source>
         <extracomment>Failed to create message from record</extracomment>
         <translation>Failed to create message from record</translation>
@@ -8035,1117 +7782,1117 @@ Error in the chat</extracomment>
 <context>
     <name>country</name>
     <message>
-        <location filename="../../tool/Utils.cpp" line="708"/>
+        <location filename="../../tool/Utils.cpp" line="718"/>
         <source>Afghanistan</source>
         <translation>Afghanistan</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="712"/>
+        <location filename="../../tool/Utils.cpp" line="722"/>
         <source>Albania</source>
         <translation>Albania</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="715"/>
+        <location filename="../../tool/Utils.cpp" line="725"/>
         <source>Algeria</source>
         <translation>Algeria</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="718"/>
+        <location filename="../../tool/Utils.cpp" line="728"/>
         <source>AmericanSamoa</source>
         <translation>American Samoa</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="722"/>
+        <location filename="../../tool/Utils.cpp" line="732"/>
         <source>Andorra</source>
         <translation>Andorra</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="725"/>
+        <location filename="../../tool/Utils.cpp" line="735"/>
         <source>Angola</source>
         <translation>Angola</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="728"/>
+        <location filename="../../tool/Utils.cpp" line="738"/>
         <source>Anguilla</source>
         <translation>Anguilla</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="731"/>
+        <location filename="../../tool/Utils.cpp" line="741"/>
         <source>AntiguaAndBarbuda</source>
         <translation>Antigua-et-Barbuda</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="735"/>
+        <location filename="../../tool/Utils.cpp" line="745"/>
         <source>Argentina</source>
         <translation>Argentina</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="738"/>
+        <location filename="../../tool/Utils.cpp" line="748"/>
         <source>Armenia</source>
         <translation>Armenia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="741"/>
+        <location filename="../../tool/Utils.cpp" line="751"/>
         <source>Aruba</source>
         <translation>Aruba</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="744"/>
+        <location filename="../../tool/Utils.cpp" line="754"/>
         <source>Australia</source>
         <translation>Australia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="747"/>
+        <location filename="../../tool/Utils.cpp" line="757"/>
         <source>Austria</source>
         <translation>Austria</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="750"/>
+        <location filename="../../tool/Utils.cpp" line="760"/>
         <source>Azerbaijan</source>
         <translation>Azerbaijan</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="753"/>
+        <location filename="../../tool/Utils.cpp" line="763"/>
         <source>Bahamas</source>
         <translation>Bahamas</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="756"/>
+        <location filename="../../tool/Utils.cpp" line="766"/>
         <source>Bahrain</source>
         <translation>Bahrain</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="759"/>
+        <location filename="../../tool/Utils.cpp" line="769"/>
         <source>Bangladesh</source>
         <translation>Bangladesh</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="762"/>
+        <location filename="../../tool/Utils.cpp" line="772"/>
         <source>Barbados</source>
         <translation>Barbados</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="765"/>
+        <location filename="../../tool/Utils.cpp" line="775"/>
         <source>Belarus</source>
         <translation>Belarus</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="768"/>
+        <location filename="../../tool/Utils.cpp" line="778"/>
         <source>Belgium</source>
         <translation>Belgium</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="771"/>
+        <location filename="../../tool/Utils.cpp" line="781"/>
         <source>Belize</source>
         <translation>Belize</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="774"/>
+        <location filename="../../tool/Utils.cpp" line="784"/>
         <source>Benin</source>
         <translation>Benin</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="777"/>
+        <location filename="../../tool/Utils.cpp" line="787"/>
         <source>Bermuda</source>
         <translation>Bermuda</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="780"/>
+        <location filename="../../tool/Utils.cpp" line="790"/>
         <source>Bhutan</source>
         <translation>Bhutan</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="783"/>
+        <location filename="../../tool/Utils.cpp" line="793"/>
         <source>Bolivia</source>
         <translation>Bolivia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="786"/>
+        <location filename="../../tool/Utils.cpp" line="796"/>
         <source>BosniaAndHerzegowina</source>
         <translation>Bosnia And Herzegowina</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="791"/>
+        <location filename="../../tool/Utils.cpp" line="801"/>
         <source>Botswana</source>
         <translation>Botswana</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="794"/>
+        <location filename="../../tool/Utils.cpp" line="804"/>
         <source>Brazil</source>
         <translation>Brazil</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="797"/>
+        <location filename="../../tool/Utils.cpp" line="807"/>
         <source>Brunei</source>
         <translation>Brunei</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="800"/>
+        <location filename="../../tool/Utils.cpp" line="810"/>
         <source>Bulgaria</source>
         <translation>Bulgaria</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="803"/>
+        <location filename="../../tool/Utils.cpp" line="813"/>
         <source>BurkinaFaso</source>
         <translation>Burkina Faso</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="807"/>
+        <location filename="../../tool/Utils.cpp" line="817"/>
         <source>Burundi</source>
         <translation>Burundi</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="810"/>
+        <location filename="../../tool/Utils.cpp" line="820"/>
         <source>Cambodia</source>
         <translation>Cambodia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="813"/>
+        <location filename="../../tool/Utils.cpp" line="823"/>
         <source>Cameroon</source>
         <translation>Cameroon</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="816"/>
+        <location filename="../../tool/Utils.cpp" line="826"/>
         <source>Canada</source>
         <translation>Canada</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="819"/>
+        <location filename="../../tool/Utils.cpp" line="829"/>
         <source>CapeVerde</source>
         <translation>Cape Verde</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="822"/>
+        <location filename="../../tool/Utils.cpp" line="832"/>
         <source>CaymanIslands</source>
         <translation>Cayman Islands</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="826"/>
+        <location filename="../../tool/Utils.cpp" line="836"/>
         <source>CentralAfricanRepublic</source>
         <translation>Central African Republic</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="831"/>
+        <location filename="../../tool/Utils.cpp" line="841"/>
         <source>Chad</source>
         <translation>Chad</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="834"/>
+        <location filename="../../tool/Utils.cpp" line="844"/>
         <source>Chile</source>
         <translation>Chile</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="837"/>
+        <location filename="../../tool/Utils.cpp" line="847"/>
         <source>China</source>
         <translation>China</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="840"/>
+        <location filename="../../tool/Utils.cpp" line="850"/>
         <source>Colombia</source>
         <translation>Colombia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="843"/>
+        <location filename="../../tool/Utils.cpp" line="853"/>
         <source>Comoros</source>
         <translation>Comoros</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="846"/>
+        <location filename="../../tool/Utils.cpp" line="856"/>
         <source>PeoplesRepublicOfCongo</source>
         <translation>Peoples Republic Of Congo</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="856"/>
+        <location filename="../../tool/Utils.cpp" line="866"/>
         <source>CookIslands</source>
         <translation>Cook Islands</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="860"/>
+        <location filename="../../tool/Utils.cpp" line="870"/>
         <source>CostaRica</source>
         <translation>Costa Rica</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="863"/>
+        <location filename="../../tool/Utils.cpp" line="873"/>
         <source>IvoryCoast</source>
         <translation>Ivory Coast</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="866"/>
+        <location filename="../../tool/Utils.cpp" line="876"/>
         <source>Croatia</source>
         <translation>Croatia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="869"/>
+        <location filename="../../tool/Utils.cpp" line="879"/>
         <source>Cuba</source>
         <translation>Cuba</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="872"/>
+        <location filename="../../tool/Utils.cpp" line="882"/>
         <source>Cyprus</source>
         <translation>Cyprus</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="875"/>
+        <location filename="../../tool/Utils.cpp" line="885"/>
         <source>CzechRepublic</source>
         <translation>Czech Republic</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="879"/>
+        <location filename="../../tool/Utils.cpp" line="889"/>
         <source>Denmark</source>
         <translation>Denmark</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="882"/>
+        <location filename="../../tool/Utils.cpp" line="892"/>
         <source>Djibouti</source>
         <translation>Djibouti</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="885"/>
+        <location filename="../../tool/Utils.cpp" line="895"/>
         <source>Dominica</source>
         <translation>Dominica</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="888"/>
+        <location filename="../../tool/Utils.cpp" line="898"/>
         <source>DominicanRepublic</source>
         <translation>Dominican Republic</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="892"/>
+        <location filename="../../tool/Utils.cpp" line="902"/>
         <source>Ecuador</source>
         <translation>Ecuador</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="895"/>
+        <location filename="../../tool/Utils.cpp" line="905"/>
         <source>Egypt</source>
         <translation>Egypt</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="898"/>
+        <location filename="../../tool/Utils.cpp" line="908"/>
         <source>ElSalvador</source>
         <translation>El Salvador</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="901"/>
+        <location filename="../../tool/Utils.cpp" line="911"/>
         <source>EquatorialGuinea</source>
         <translation>Equatorial Guinea</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="905"/>
+        <location filename="../../tool/Utils.cpp" line="915"/>
         <source>Eritrea</source>
         <translation>Eritrea</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="908"/>
+        <location filename="../../tool/Utils.cpp" line="918"/>
         <source>Estonia</source>
         <translation>Estonia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="911"/>
+        <location filename="../../tool/Utils.cpp" line="921"/>
         <source>Ethiopia</source>
         <translation>Ethiopia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="914"/>
+        <location filename="../../tool/Utils.cpp" line="924"/>
         <source>FalklandIslands</source>
         <translation>Falkland Islands</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="918"/>
+        <location filename="../../tool/Utils.cpp" line="928"/>
         <source>FaroeIslands</source>
         <translation>Faroe Islands</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="922"/>
+        <location filename="../../tool/Utils.cpp" line="932"/>
         <source>Fiji</source>
         <translation>Fiji</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="925"/>
+        <location filename="../../tool/Utils.cpp" line="935"/>
         <source>Finland</source>
         <translation>Finland</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="928"/>
+        <location filename="../../tool/Utils.cpp" line="938"/>
         <source>France</source>
         <translation>France</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="931"/>
+        <location filename="../../tool/Utils.cpp" line="941"/>
         <source>FrenchGuiana</source>
         <translation>French Guiana</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="935"/>
+        <location filename="../../tool/Utils.cpp" line="945"/>
         <source>FrenchPolynesia</source>
         <translation>French Polynesia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="939"/>
+        <location filename="../../tool/Utils.cpp" line="949"/>
         <source>Gabon</source>
         <translation>Gabon</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="942"/>
+        <location filename="../../tool/Utils.cpp" line="952"/>
         <source>Gambia</source>
         <translation>Gambia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="945"/>
+        <location filename="../../tool/Utils.cpp" line="955"/>
         <source>Georgia</source>
         <translation>Georgia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="948"/>
+        <location filename="../../tool/Utils.cpp" line="958"/>
         <source>Germany</source>
         <translation>Germany</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="951"/>
+        <location filename="../../tool/Utils.cpp" line="961"/>
         <source>Ghana</source>
         <translation>Ghana</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="954"/>
+        <location filename="../../tool/Utils.cpp" line="964"/>
         <source>Gibraltar</source>
         <translation>Gibraltar</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="957"/>
+        <location filename="../../tool/Utils.cpp" line="967"/>
         <source>Greece</source>
         <translation>Greece</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="960"/>
+        <location filename="../../tool/Utils.cpp" line="970"/>
         <source>Greenland</source>
         <translation>Greenland</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="963"/>
+        <location filename="../../tool/Utils.cpp" line="973"/>
         <source>Grenada</source>
         <translation>Grenada</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="966"/>
+        <location filename="../../tool/Utils.cpp" line="976"/>
         <source>Guadeloupe</source>
         <translation>Guadeloupe</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="969"/>
+        <location filename="../../tool/Utils.cpp" line="979"/>
         <source>Guam</source>
         <translation>Guam</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="972"/>
+        <location filename="../../tool/Utils.cpp" line="982"/>
         <source>Guatemala</source>
         <translation>Guatemala</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="975"/>
+        <location filename="../../tool/Utils.cpp" line="985"/>
         <source>Guinea</source>
         <translation>Guinea</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="978"/>
+        <location filename="../../tool/Utils.cpp" line="988"/>
         <source>GuineaBissau</source>
         <translation>Guinea-Bissau</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="982"/>
+        <location filename="../../tool/Utils.cpp" line="992"/>
         <source>Guyana</source>
         <translation>Guyana</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="985"/>
+        <location filename="../../tool/Utils.cpp" line="995"/>
         <source>Haiti</source>
         <translation>Haiti</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="988"/>
+        <location filename="../../tool/Utils.cpp" line="998"/>
         <source>Honduras</source>
         <translation>Honduras</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="851"/>
+        <location filename="../../tool/Utils.cpp" line="861"/>
         <source>DemocraticRepublicOfCongo</source>
         <translation>Democratic Republic Of Congo</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="991"/>
+        <location filename="../../tool/Utils.cpp" line="1001"/>
         <source>HongKong</source>
         <translation>Hong Kong</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="994"/>
+        <location filename="../../tool/Utils.cpp" line="1004"/>
         <source>Hungary</source>
         <translation>Hungary</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="997"/>
+        <location filename="../../tool/Utils.cpp" line="1007"/>
         <source>Iceland</source>
         <translation>Iceland</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1000"/>
+        <location filename="../../tool/Utils.cpp" line="1010"/>
         <source>India</source>
         <translation>India</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1003"/>
+        <location filename="../../tool/Utils.cpp" line="1013"/>
         <source>Indonesia</source>
         <translation>Indonesia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1006"/>
+        <location filename="../../tool/Utils.cpp" line="1016"/>
         <source>Iran</source>
         <translation>Iran</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1009"/>
+        <location filename="../../tool/Utils.cpp" line="1019"/>
         <source>Iraq</source>
         <translation>Iraq</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1012"/>
+        <location filename="../../tool/Utils.cpp" line="1022"/>
         <source>Ireland</source>
         <translation>Ireland</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1015"/>
+        <location filename="../../tool/Utils.cpp" line="1025"/>
         <source>Israel</source>
         <translation>Israel</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1018"/>
+        <location filename="../../tool/Utils.cpp" line="1028"/>
         <source>Italy</source>
         <translation>Italy</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1021"/>
+        <location filename="../../tool/Utils.cpp" line="1031"/>
         <source>Jamaica</source>
         <translation>Jamaica</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1024"/>
+        <location filename="../../tool/Utils.cpp" line="1034"/>
         <source>Japan</source>
         <translation>Japan</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1027"/>
+        <location filename="../../tool/Utils.cpp" line="1037"/>
         <source>Jordan</source>
         <translation>Jordan</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1030"/>
+        <location filename="../../tool/Utils.cpp" line="1040"/>
         <source>Kazakhstan</source>
         <translation>Kazakhstan</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1033"/>
+        <location filename="../../tool/Utils.cpp" line="1043"/>
         <source>Kenya</source>
         <translation>Kenya</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1036"/>
+        <location filename="../../tool/Utils.cpp" line="1046"/>
         <source>Kiribati</source>
         <translation>Kiribati</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1039"/>
+        <location filename="../../tool/Utils.cpp" line="1049"/>
         <source>DemocraticRepublicOfKorea</source>
         <translation>Democratic Republic Of Korea</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1044"/>
+        <location filename="../../tool/Utils.cpp" line="1054"/>
         <source>RepublicOfKorea</source>
         <translation>Republic Of Korea</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1048"/>
+        <location filename="../../tool/Utils.cpp" line="1058"/>
         <source>Kuwait</source>
         <translation>Kuwait</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1051"/>
+        <location filename="../../tool/Utils.cpp" line="1061"/>
         <source>Kyrgyzstan</source>
         <translation>Kyrgyzstan</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1054"/>
+        <location filename="../../tool/Utils.cpp" line="1064"/>
         <source>Laos</source>
         <translation>Laos</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1057"/>
+        <location filename="../../tool/Utils.cpp" line="1067"/>
         <source>Latvia</source>
         <translation>Latvia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1060"/>
+        <location filename="../../tool/Utils.cpp" line="1070"/>
         <source>Lebanon</source>
         <translation>Lebanon</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1063"/>
+        <location filename="../../tool/Utils.cpp" line="1073"/>
         <source>Lesotho</source>
         <translation>Lesotho</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1066"/>
+        <location filename="../../tool/Utils.cpp" line="1076"/>
         <source>Liberia</source>
         <translation>Liberia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1069"/>
+        <location filename="../../tool/Utils.cpp" line="1079"/>
         <source>Libya</source>
         <translation>Libya</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1072"/>
+        <location filename="../../tool/Utils.cpp" line="1082"/>
         <source>Liechtenstein</source>
         <translation>Liechtenstein</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1076"/>
+        <location filename="../../tool/Utils.cpp" line="1086"/>
         <source>Lithuania</source>
         <translation>Lithuania</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1079"/>
+        <location filename="../../tool/Utils.cpp" line="1089"/>
         <source>Luxembourg</source>
         <translation>Luxembourg</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1082"/>
+        <location filename="../../tool/Utils.cpp" line="1092"/>
         <source>Macau</source>
         <translation>Macau</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1085"/>
+        <location filename="../../tool/Utils.cpp" line="1095"/>
         <source>Macedonia</source>
         <translation>Macedonia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1088"/>
+        <location filename="../../tool/Utils.cpp" line="1098"/>
         <source>Madagascar</source>
         <translation>Madagascar</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1091"/>
+        <location filename="../../tool/Utils.cpp" line="1101"/>
         <source>Malawi</source>
         <translation>Malawi</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1094"/>
+        <location filename="../../tool/Utils.cpp" line="1104"/>
         <source>Malaysia</source>
         <translation>Malaysia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1097"/>
+        <location filename="../../tool/Utils.cpp" line="1107"/>
         <source>Maldives</source>
         <translation>Maldives</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1100"/>
+        <location filename="../../tool/Utils.cpp" line="1110"/>
         <source>Mali</source>
         <translation>Mali</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1103"/>
+        <location filename="../../tool/Utils.cpp" line="1113"/>
         <source>Malta</source>
         <translation>Malta</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1106"/>
+        <location filename="../../tool/Utils.cpp" line="1116"/>
         <source>MarshallIslands</source>
         <translation>Marshall Islands</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1110"/>
+        <location filename="../../tool/Utils.cpp" line="1120"/>
         <source>Martinique</source>
         <translation>Martinique</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1113"/>
+        <location filename="../../tool/Utils.cpp" line="1123"/>
         <source>Mauritania</source>
         <translation>Mauritania</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1116"/>
+        <location filename="../../tool/Utils.cpp" line="1126"/>
         <source>Mauritius</source>
         <translation>Mauritius</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1119"/>
+        <location filename="../../tool/Utils.cpp" line="1129"/>
         <source>Mayotte</source>
         <translation>Mayotte</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1122"/>
+        <location filename="../../tool/Utils.cpp" line="1132"/>
         <source>Mexico</source>
         <translation>Mexico</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1125"/>
+        <location filename="../../tool/Utils.cpp" line="1135"/>
         <source>Micronesia</source>
         <translation>Micronesia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1128"/>
+        <location filename="../../tool/Utils.cpp" line="1138"/>
         <source>Moldova</source>
         <translation>Moldova</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1131"/>
+        <location filename="../../tool/Utils.cpp" line="1141"/>
         <source>Monaco</source>
         <translation>Monaco</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1134"/>
+        <location filename="../../tool/Utils.cpp" line="1144"/>
         <source>Mongolia</source>
         <translation>Mongolia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1137"/>
+        <location filename="../../tool/Utils.cpp" line="1147"/>
         <source>Montenegro</source>
         <translation>Montenegro</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1140"/>
+        <location filename="../../tool/Utils.cpp" line="1150"/>
         <source>Montserrat</source>
         <translation>Montserrat</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1143"/>
+        <location filename="../../tool/Utils.cpp" line="1153"/>
         <source>Morocco</source>
         <translation>Morocco</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1146"/>
+        <location filename="../../tool/Utils.cpp" line="1156"/>
         <source>Mozambique</source>
         <translation>Mozambique</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1149"/>
+        <location filename="../../tool/Utils.cpp" line="1159"/>
         <source>Myanmar</source>
         <translation>Myanmar</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1152"/>
+        <location filename="../../tool/Utils.cpp" line="1162"/>
         <source>Namibia</source>
         <translation>Namibia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1155"/>
+        <location filename="../../tool/Utils.cpp" line="1165"/>
         <source>NauruCountry</source>
         <translation>Nauru Country</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1159"/>
+        <location filename="../../tool/Utils.cpp" line="1169"/>
         <source>Nepal</source>
         <translation>Nepal</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1162"/>
+        <location filename="../../tool/Utils.cpp" line="1172"/>
         <source>Netherlands</source>
         <translation>Netherlands</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1166"/>
+        <location filename="../../tool/Utils.cpp" line="1176"/>
         <source>NewCaledonia</source>
         <translation>New-Caledonia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1170"/>
+        <location filename="../../tool/Utils.cpp" line="1180"/>
         <source>NewZealand</source>
         <translation>New-Zealand</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1173"/>
+        <location filename="../../tool/Utils.cpp" line="1183"/>
         <source>Nicaragua</source>
         <translation>Nicaragua</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1176"/>
+        <location filename="../../tool/Utils.cpp" line="1186"/>
         <source>Niger</source>
         <translation>Niger</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1179"/>
+        <location filename="../../tool/Utils.cpp" line="1189"/>
         <source>Nigeria</source>
         <translation>Nigeria</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1182"/>
+        <location filename="../../tool/Utils.cpp" line="1192"/>
         <source>Niue</source>
         <translation>Niue</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1185"/>
+        <location filename="../../tool/Utils.cpp" line="1195"/>
         <source>NorfolkIsland</source>
         <translation>Norfolk Island</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1189"/>
+        <location filename="../../tool/Utils.cpp" line="1199"/>
         <source>NorthernMarianaIslands</source>
         <translation>Northern Mariana Islands</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1194"/>
+        <location filename="../../tool/Utils.cpp" line="1204"/>
         <source>Norway</source>
         <translation>Norway</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1197"/>
+        <location filename="../../tool/Utils.cpp" line="1207"/>
         <source>Oman</source>
         <translation>Oman</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1200"/>
+        <location filename="../../tool/Utils.cpp" line="1210"/>
         <source>Pakistan</source>
         <translation>Pakistan</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1203"/>
+        <location filename="../../tool/Utils.cpp" line="1213"/>
         <source>Palau</source>
         <translation>Palau</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1206"/>
+        <location filename="../../tool/Utils.cpp" line="1216"/>
         <source>PalestinianTerritories</source>
         <translation>Palestinian Territories</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1211"/>
+        <location filename="../../tool/Utils.cpp" line="1221"/>
         <source>Panama</source>
         <translation>Panama</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1214"/>
+        <location filename="../../tool/Utils.cpp" line="1224"/>
         <source>PapuaNewGuinea</source>
         <translation>Papua-New-Guinea</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1218"/>
+        <location filename="../../tool/Utils.cpp" line="1228"/>
         <source>Paraguay</source>
         <translation>Paraguay</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1221"/>
+        <location filename="../../tool/Utils.cpp" line="1231"/>
         <source>Peru</source>
         <translation>Peru</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1224"/>
+        <location filename="../../tool/Utils.cpp" line="1234"/>
         <source>Philippines</source>
         <translation>Philippines</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1228"/>
+        <location filename="../../tool/Utils.cpp" line="1238"/>
         <source>Poland</source>
         <translation>Poland</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1231"/>
+        <location filename="../../tool/Utils.cpp" line="1241"/>
         <source>Portugal</source>
         <translation>Portugal</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1234"/>
+        <location filename="../../tool/Utils.cpp" line="1244"/>
         <source>PuertoRico</source>
         <translation>Puerto Rico</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1237"/>
+        <location filename="../../tool/Utils.cpp" line="1247"/>
         <source>Qatar</source>
         <translation>Qatar</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1240"/>
+        <location filename="../../tool/Utils.cpp" line="1250"/>
         <source>Reunion</source>
         <translation>Reunion</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1243"/>
+        <location filename="../../tool/Utils.cpp" line="1253"/>
         <source>Romania</source>
         <translation>Romania</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1246"/>
+        <location filename="../../tool/Utils.cpp" line="1256"/>
         <source>RussianFederation</source>
         <translation>Russian Federation</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1250"/>
+        <location filename="../../tool/Utils.cpp" line="1260"/>
         <source>Rwanda</source>
         <translation>Rwanda</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1253"/>
+        <location filename="../../tool/Utils.cpp" line="1263"/>
         <source>SaintHelena</source>
         <translation>Saint-Helena</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1257"/>
+        <location filename="../../tool/Utils.cpp" line="1267"/>
         <source>SaintKittsAndNevis</source>
         <translation>Saint-Kitts-And-Nevis</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1261"/>
+        <location filename="../../tool/Utils.cpp" line="1271"/>
         <source>SaintLucia</source>
         <translation>Saint-Lucia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1264"/>
+        <location filename="../../tool/Utils.cpp" line="1274"/>
         <source>SaintPierreAndMiquelon</source>
         <translation>Saint-Pierre-And-Miquelon</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1269"/>
+        <location filename="../../tool/Utils.cpp" line="1279"/>
         <source>SaintVincentAndTheGrenadines</source>
         <translation>Saint-Vincent And The Grenadines</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1274"/>
+        <location filename="../../tool/Utils.cpp" line="1284"/>
         <source>Samoa</source>
         <translation>Samoa</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1277"/>
+        <location filename="../../tool/Utils.cpp" line="1287"/>
         <source>SanMarino</source>
         <translation>San-Marino</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1280"/>
+        <location filename="../../tool/Utils.cpp" line="1290"/>
         <source>SaoTomeAndPrincipe</source>
         <translation>Sao Tome-And-Principe</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1284"/>
+        <location filename="../../tool/Utils.cpp" line="1294"/>
         <source>SaudiArabia</source>
         <translation>Saudi Arabia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1288"/>
+        <location filename="../../tool/Utils.cpp" line="1298"/>
         <source>Senegal</source>
         <translation>Senegal</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1291"/>
+        <location filename="../../tool/Utils.cpp" line="1301"/>
         <source>Serbia</source>
         <translation>Serbia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1294"/>
+        <location filename="../../tool/Utils.cpp" line="1304"/>
         <source>Seychelles</source>
         <translation>Seychelles</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1297"/>
+        <location filename="../../tool/Utils.cpp" line="1307"/>
         <source>SierraLeone</source>
         <translation>Sierra Leone</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1301"/>
+        <location filename="../../tool/Utils.cpp" line="1311"/>
         <source>Singapore</source>
         <translation>Singapore</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1304"/>
+        <location filename="../../tool/Utils.cpp" line="1314"/>
         <source>Slovakia</source>
         <translation>Slovakia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1307"/>
+        <location filename="../../tool/Utils.cpp" line="1317"/>
         <source>Slovenia</source>
         <translation>Slovenia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1310"/>
+        <location filename="../../tool/Utils.cpp" line="1320"/>
         <source>SolomonIslands</source>
         <translation>Solomon Islands</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1314"/>
+        <location filename="../../tool/Utils.cpp" line="1324"/>
         <source>Somalia</source>
         <translation>Somalia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1317"/>
+        <location filename="../../tool/Utils.cpp" line="1327"/>
         <source>SouthAfrica</source>
         <translation>South Africa</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1321"/>
+        <location filename="../../tool/Utils.cpp" line="1331"/>
         <source>Spain</source>
         <translation>Spain</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1324"/>
+        <location filename="../../tool/Utils.cpp" line="1334"/>
         <source>SriLanka</source>
         <translation>Sri Lanka</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1327"/>
+        <location filename="../../tool/Utils.cpp" line="1337"/>
         <source>Sudan</source>
         <translation>Sudan</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1330"/>
+        <location filename="../../tool/Utils.cpp" line="1340"/>
         <source>Suriname</source>
         <translation>Suriname</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1333"/>
+        <location filename="../../tool/Utils.cpp" line="1343"/>
         <source>Swaziland</source>
         <translation>Swaziland</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1336"/>
+        <location filename="../../tool/Utils.cpp" line="1346"/>
         <source>Sweden</source>
         <translation>Sweden</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1339"/>
+        <location filename="../../tool/Utils.cpp" line="1349"/>
         <source>Switzerland</source>
         <translation>Switzerland</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1343"/>
+        <location filename="../../tool/Utils.cpp" line="1353"/>
         <source>Syria</source>
         <translation>Syria</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1346"/>
+        <location filename="../../tool/Utils.cpp" line="1356"/>
         <source>Taiwan</source>
         <translation>Taiwan</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1349"/>
+        <location filename="../../tool/Utils.cpp" line="1359"/>
         <source>Tajikistan</source>
         <translation>Tajikistan</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1352"/>
+        <location filename="../../tool/Utils.cpp" line="1362"/>
         <source>Tanzania</source>
         <translation>Tanzania</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1355"/>
+        <location filename="../../tool/Utils.cpp" line="1365"/>
         <source>Thailand</source>
         <translation>Thailand</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1358"/>
+        <location filename="../../tool/Utils.cpp" line="1368"/>
         <source>Togo</source>
         <translation>Togo</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1361"/>
+        <location filename="../../tool/Utils.cpp" line="1371"/>
         <source>Tokelau</source>
         <translation>Tokelau</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1364"/>
+        <location filename="../../tool/Utils.cpp" line="1374"/>
         <source>Tonga</source>
         <translation>Tonga</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1367"/>
+        <location filename="../../tool/Utils.cpp" line="1377"/>
         <source>TrinidadAndTobago</source>
         <translation>Trinidad-And-Tobago</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1371"/>
+        <location filename="../../tool/Utils.cpp" line="1381"/>
         <source>Tunisia</source>
         <translation>Tunisia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1374"/>
+        <location filename="../../tool/Utils.cpp" line="1384"/>
         <source>Turkey</source>
         <translation>Turkey</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1377"/>
+        <location filename="../../tool/Utils.cpp" line="1387"/>
         <source>Turkmenistan</source>
         <translation>Turkmenistan</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1381"/>
+        <location filename="../../tool/Utils.cpp" line="1391"/>
         <source>TurksAndCaicosIslands</source>
         <translation>Turks And Caicos Islands</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1386"/>
+        <location filename="../../tool/Utils.cpp" line="1396"/>
         <source>Tuvalu</source>
         <translation>Tuvalu</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1389"/>
+        <location filename="../../tool/Utils.cpp" line="1399"/>
         <source>Uganda</source>
         <translation>Uganda</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1392"/>
+        <location filename="../../tool/Utils.cpp" line="1402"/>
         <source>Ukraine</source>
         <translation>Ukraine</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1395"/>
+        <location filename="../../tool/Utils.cpp" line="1405"/>
         <source>UnitedArabEmirates</source>
         <translation>United Arab Emirates</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1399"/>
+        <location filename="../../tool/Utils.cpp" line="1409"/>
         <source>UnitedKingdom</source>
         <translation>United-Kingdom</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1403"/>
+        <location filename="../../tool/Utils.cpp" line="1413"/>
         <source>UnitedStates</source>
         <translation>United-States</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1407"/>
+        <location filename="../../tool/Utils.cpp" line="1417"/>
         <source>Uruguay</source>
         <translation>Uruguay</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1410"/>
+        <location filename="../../tool/Utils.cpp" line="1420"/>
         <source>Uzbekistan</source>
         <translation>Uzbekistan</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1413"/>
+        <location filename="../../tool/Utils.cpp" line="1423"/>
         <source>Vanuatu</source>
         <translation>Vanuatu</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1416"/>
+        <location filename="../../tool/Utils.cpp" line="1426"/>
         <source>Venezuela</source>
         <translation>Venezuela</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1419"/>
+        <location filename="../../tool/Utils.cpp" line="1429"/>
         <source>Vietnam</source>
         <translation>Vietnam</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1422"/>
+        <location filename="../../tool/Utils.cpp" line="1432"/>
         <source>WallisAndFutunaIslands</source>
         <translation>Wallis And Futuna Islands</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1427"/>
+        <location filename="../../tool/Utils.cpp" line="1437"/>
         <source>Yemen</source>
         <translation>Yemen</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1430"/>
+        <location filename="../../tool/Utils.cpp" line="1440"/>
         <source>Zambia</source>
         <translation>Zambia</translation>
     </message>
     <message>
-        <location filename="../../tool/Utils.cpp" line="1433"/>
+        <location filename="../../tool/Utils.cpp" line="1443"/>
         <source>Zimbabwe</source>
         <translation>Zimbabwe</translation>
     </message>
