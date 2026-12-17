@@ -731,7 +731,7 @@ void SettingsModel::setCrashReporterEnabled(bool status) {
 }
 
 bool SettingsModel::getLogsEnabled(const shared_ptr<linphone::Config> &config) {
-	return config ? config->getInt(UiSection, "logs_enabled", false) : true;
+	return config ? config->getInt(UiSection, "logs_enabled", true) : true;
 }
 
 bool SettingsModel::getFullLogsEnabled(const shared_ptr<linphone::Config> &config) {
