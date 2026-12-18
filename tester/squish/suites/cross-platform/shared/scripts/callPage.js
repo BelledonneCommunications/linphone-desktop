@@ -109,7 +109,7 @@ export var CallPage = {
             var item = rows[i];
             test.log("row " + i + " is " + item.objectName + " | " + className(item));
             test.log(item.addressFromFilter);
-            if (!item.addressFromFilter.contains(address)) {
+            if (!item.addressFromFilter.indexOf(address) != -1) {
                 test.log("not filtered with address " + address);
                 return false
             }

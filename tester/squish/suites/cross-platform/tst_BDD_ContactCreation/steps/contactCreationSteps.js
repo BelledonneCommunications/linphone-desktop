@@ -110,7 +110,7 @@ Step("the user saves the contact without any SIP address or phone number",
 Step("the user adds the invalid SIP address \"sip:alice@@example.fr\" to the contact",
      function() { ContactsPage.setContactAddress("sip:alice@@example.fr"); });
 
-Then("the user is informed that the address is invalid", function() {
+Then("the user is informed that the address is invalid", function(context) {
     var addressField = L.waitForNamed("contactEditionNewAddress", 3000);
     type(addressField, "<Return>");
     context.userData["noNameMessageFound"] = waitFor(function() {

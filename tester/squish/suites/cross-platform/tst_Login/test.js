@@ -8,7 +8,7 @@ import {WelcomePage} from "welcomePage.js";
 
 function main() {
     test.log("env forced language " + OS.getenv("LINPHONE_FORCE_LANGUAGE"));
-    App.launchInstance("");
+    App.launchInstance("login");
     WelcomePage.skipIfPresent();
     var account = provisionedAccount();
     test.log("login as " + account.identity);

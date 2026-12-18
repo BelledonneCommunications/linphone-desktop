@@ -6,13 +6,13 @@ import {WelcomePage} from "welcomePage.js";
 function ensureWelcomePageDisplay() {
     if (!WelcomePage.isVisible(10000)) {
         snooze(2);
-        App.launchInstance("");
+        App.launchInstance("welcome");
     }
 }
 
 Given("the app is launched for the first time", function(scenarioContext) {
     test.log("Launch app");
-    App.launchInstance("");
+    App.launchInstance("welcome");
     test.verify(App.windowVisible(30000), "Linphone main window appeared");
 });
 

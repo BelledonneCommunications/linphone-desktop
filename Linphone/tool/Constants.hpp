@@ -231,7 +231,7 @@ public:
 
 	static constexpr char TEST_SERVER_HOST[] = "apps-tests1.linphone.org";
 	static constexpr char TEST_SERVER_IPv4[] = "54.36.13.218";
-	static constexpr char TEST_SERVER_IPv6[] = "2001:41d0:203:4b57::c/64";
+	static constexpr char TEST_SERVER_IPv6[] = "2001:41d0:203:4b57::c";
 
 	//--------------------------------------------------------------------------------
 };
