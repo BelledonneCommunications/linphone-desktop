@@ -58,7 +58,7 @@ export QML2_IMPORT_PATH="$AUT_ROOT/squashfs-root/usr/qml"
 export SQUISH_SIP_TEST_USER="desktop" 
 export SQUISH_SIP_TEST_PASS="secret" 
 export SQUISH_SIP_TEST_DOMAIN="sip.linphone.org"
-echo "Provisioned Test User=$SQUISH_SIP_TEST_USER@$SQUISH_SIP_TEST_DOMAIN
+echo "Provisioned Test User=$SQUISH_SIP_TEST_USER@$SQUISH_SIP_TEST_DOMAIN"
 python3 tester/squish/tools/seed_config.py test TEST
 
 eval "$(python3 tester/squish/tools/account_manager.py create --export --slot A)"
