@@ -1526,6 +1526,11 @@
         <extracomment>Choose ringtone file</extracomment>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="79"/>
+        <source>settings_calls_show_mic_speaker_vu_meter</source>
+        <translation>Mostra gli indicatori di livello audio durante la chiamata</translation>
+    </message>
 </context>
 <context>
     <name>CallSettingsPanel</name>

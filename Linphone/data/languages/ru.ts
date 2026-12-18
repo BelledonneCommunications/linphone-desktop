@@ -39,6 +39,11 @@
         <source>close_accessible_name</source>
         <translation>Закрыть</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Window/AbstractWindow.qml" line="65"/>
+        <source>dialog_ok</source>
+        <translation>Ок</translation>
+    </message>
 </context>
 <context>
     <name>AccountCore</name>
@@ -1470,6 +1475,11 @@
         <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="99"/>
         <source>settings_calls_hid_subtitle</source>
         <translation>Управление звонком (прием и отбой вызова, отключение микрофона) с помощью кнопок гарнитуры</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="79"/>
+        <source>settings_calls_show_mic_speaker_vu_meter</source>
+        <translation>Включить индикаторы громкости записи/воспроизведения во время звонка</translation>
     </message>
 </context>
 <context>

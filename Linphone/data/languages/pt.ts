@@ -35,6 +35,11 @@
         <source>fps_counter</source>
         <translation>%1 FPS</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Window/AbstractWindow.qml" line="65"/>
+        <source>dialog_ok</source>
+        <translation>Ok</translation>
+    </message>
 </context>
 <context>
     <name>AccountCore</name>

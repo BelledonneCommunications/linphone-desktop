@@ -54,6 +54,11 @@
         <source>close_accessible_name</source>
         <translation>ປິດ</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Window/AbstractWindow.qml" line="65"/>
+        <source>dialog_ok</source>
+        <translation>ຕົກລົງ</translation>
+    </message>
 </context>
 <context>
     <name>AccountCore</name>
@@ -1537,6 +1542,11 @@
         <source>choose_ringtone_file_accessible_name</source>
         <extracomment>Choose ringtone file</extracomment>
         <translation>ເລືອກໄຟລ໌ສຽງເອີ້ນເຂົ້າ</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="79"/>
+        <source>settings_calls_show_mic_speaker_vu_meter</source>
+        <translation>ສະແດງລະດັບສຽງ (VU meters) ຂະນະໂທ</translation>
     </message>
 </context>
 <context>

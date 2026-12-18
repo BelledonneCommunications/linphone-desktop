@@ -39,6 +39,11 @@
         <source>close_accessible_name</source>
         <translation>Закрити</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Window/AbstractWindow.qml" line="65"/>
+        <source>dialog_ok</source>
+        <translation>Ok</translation>
+    </message>
 </context>
 <context>
     <name>AccountCore</name>
@@ -1480,6 +1485,11 @@
         <source>choose_ringtone_file_accessible_name</source>
         <extracomment>Choose ringtone file</extracomment>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="79"/>
+        <source>settings_calls_show_mic_speaker_vu_meter</source>
+        <translation>Увімкнути індикатори гучності запису/відтворення під час дзвінка</translation>
     </message>
 </context>
 <context>

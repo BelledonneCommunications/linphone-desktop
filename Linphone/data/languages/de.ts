@@ -55,6 +55,11 @@
         <source>close_accessible_name</source>
         <translation>Schließen</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Window/AbstractWindow.qml" line="65"/>
+        <source>dialog_ok</source>
+        <translation>Ok</translation>
+    </message>
 </context>
 <context>
     <name>AccountCore</name>
@@ -1009,7 +1014,7 @@
         <location filename="../../core/call/CallCore.cpp" line="815"/>
         <source>media_encryption_none</source>
         <extracomment>None</extracomment>
-        <translation>Nichts</translation>
+        <translation>Keine</translation>
     </message>
     <message>
         <location filename="../../core/call/CallCore.cpp" line="808"/>
@@ -1627,7 +1632,7 @@
         <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="79"/>
         <source>settings_calls_show_mic_speaker_vu_meter</source>
         <extracomment>&quot;Enable record/playback volume vu meters while in call&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Anzeige der Lautstärke während des Gesprächs aktivieren</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="86"/>
@@ -3056,7 +3061,7 @@ Stellen Sie sicher, dass Sie keine sensiblen Informationen teilen!</translation>
         <location filename="../../view/Page/Main/Chat/ChatPage.qml" line="151"/>
         <source>chat_list_title</source>
         <extracomment>&quot;Conversations&quot;</extracomment>
-        <translation>Konversationen</translation>
+        <translation>Gespräche</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Chat/ChatPage.qml" line="166"/>
@@ -6665,7 +6670,7 @@ Ablauf: %1</translation>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="260"/>
         <source>record_delete_confirmation_message</source>
         <extracomment>&quot;Supprimer cet enregistrement ?&quot;</extracomment>
-        <translation>Kein Token gefunden</translation>
+        <translation type="unfinished">Kein Token gefunden</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="272"/>

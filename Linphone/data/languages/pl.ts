@@ -39,6 +39,11 @@
         <source>close_accessible_name</source>
         <translation>Zamknij</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Window/AbstractWindow.qml" line="65"/>
+        <source>dialog_ok</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>AccountCore</name>

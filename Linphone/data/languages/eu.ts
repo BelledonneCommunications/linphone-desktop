@@ -39,6 +39,11 @@
         <source>close_accessible_name</source>
         <translation>Itxi</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Window/AbstractWindow.qml" line="65"/>
+        <source>dialog_ok</source>
+        <translation>Ok</translation>
+    </message>
 </context>
 <context>
     <name>AccountCore</name>
@@ -7488,7 +7493,7 @@ Failed to create 1-1 conversation with %1 !</extracomment>
     <message>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="258"/>
         <source>record_delete_confirmation_message</source>
-        <translation>Ez da tokenik aurkitu</translation>
+        <translation type="unfinished">Ez da tokenik aurkitu</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="270"/>

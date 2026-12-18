@@ -39,6 +39,11 @@
         <source>close_accessible_name</source>
         <translation>Zavřít</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Window/AbstractWindow.qml" line="65"/>
+        <source>dialog_ok</source>
+        <translation>Ok</translation>
+    </message>
 </context>
 <context>
     <name>AccountCore</name>
@@ -1594,6 +1599,11 @@
         <source>settings_calls_hid_subtitle</source>
         <translation>Povolit ovládání hovorů (přijetí, zavěšení, ztlumení) pomocí tlačítek USB/HID sluchátek</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="79"/>
+        <source>settings_calls_show_mic_speaker_vu_meter</source>
+        <translation>Povolit měřiče hlasitosti nahrávání/přehrávání během hovoru</translation>
+    </message>
 </context>
 <context>
     <name>CallSettingsPanel</name>
@@ -1707,7 +1717,7 @@
         <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="492"/>
         <source>call_zrtp_end_to_end_encrypted</source>
         <extracomment>Appel chiffré de bout en bout</extracomment>
-        <translation>&quot;End to end&quot; šifrovaný hovor (ZRTP)</translation>
+        <translation>Šifrovaný hovor (ZRTP)</translation>
     </message>
     <message>
         <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="495"/>
@@ -2097,6 +2107,16 @@
     <message>
         <source>dtmf_pad_key_failed_announcement</source>
         <translation>%1 nebylo přeneseno</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1848"/>
+        <source>call_speaker_muted_announcement</source>
+        <translation>Reproduktor je ztlumen</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1850"/>
+        <source>call_speaker_unmuted_announcement</source>
+        <translation>Reproduktor není ztlumen</translation>
     </message>
 </context>
 <context>
@@ -4244,6 +4264,11 @@ Expirace : %1</translation>
         <source>group_infos_remove_participants_toast_message</source>
         <translation>Účastník bude odstraněn z chatovací místnosti.</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Layout/Chat/GroupChatInfoParticipants.qml" line="108"/>
+        <source>participant_options_accessible_name</source>
+        <translation>Možnosti pro %1</translation>
+    </message>
 </context>
 <context>
     <name>GroupCreationFormLayout</name>
@@ -4327,6 +4352,11 @@ Expirace : %1</translation>
         <location filename="../../view/Page/Main/Help/HelpPage.qml" line="150"/>
         <source>help_advanced_title</source>
         <translation>Pokročilé</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Help/HelpPage.qml" line="35"/>
+        <source>back_previous_menu_accessible_name</source>
+        <translation>Zpět do předchozí nabídky</translation>
     </message>
 </context>
 <context>
@@ -4488,7 +4518,7 @@ Expirace : %1</translation>
         <location filename="../../view/Control/Form/Login/LoginForm.qml" line="27"/>
         <source>mandatory_field_accessible_name</source>
         <extracomment>&quot;%1 mandatory&quot;</extracomment>
-        <translation type="unfinished">%1 vyžadováno</translation>
+        <translation>%1, vyžadováno</translation>
     </message>
     <message>
         <location filename="../../view/Control/Form/Login/LoginForm.qml" line="69"/>
@@ -4709,7 +4739,7 @@ Expirace : %1</translation>
         <location filename="../../view/Page/Layout/Main/MainLayout.qml" line="394"/>
         <source>account_list_accessible_name</source>
         <extracomment>&quot;Account list&quot;</extracomment>
-        <translation type="unfinished">Seznam účtů</translation>
+        <translation>Seznam účtů</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Main/MainLayout.qml" line="432"/>
@@ -4796,6 +4826,16 @@ Expirace : %1</translation>
     <message>
         <source>main_ongoing_call_banner_no_name</source>
         <translation>Probíhající hovor</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Main/MainLayout.qml" line="145"/>
+        <source>main_ongoing_call_banner</source>
+        <translation>Příchozí hovor: %1</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Main/MainLayout.qml" line="144"/>
+        <source>main_ongoing_meeting_banner</source>
+        <translation>Příchozí schůzka: %1</translation>
     </message>
 </context>
 <context>
@@ -4979,6 +5019,11 @@ Expirace : %1</translation>
     <message>
         <source>remove_participant_accessible_name</source>
         <translation>Odstranit účastníka %1</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Meeting/MeetingForm.qml" line="76"/>
+        <source>meeting_title_accessible_name</source>
+        <translation>Název schůzky</translation>
     </message>
 </context>
 <context>
@@ -5235,6 +5280,31 @@ Expirace : %1</translation>
         <source>meeting_edit_accessible_name</source>
         <translation>Upravit tuto schůzku</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Main/Meeting/MeetingPage.qml" line="776"/>
+        <source>meeting_call_address_accessible_name</source>
+        <translation>Volat adresu schůzky</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Meeting/MeetingPage.qml" line="472"/>
+        <source>meeting_title_accessible_name</source>
+        <translation>Název schůzky</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Meeting/MeetingPage.qml" line="798"/>
+        <source>meeting_copy_address_accessible_name</source>
+        <translation>Kopírovat adresu schůzky</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Meeting/MeetingPage.qml" line="729"/>
+        <source>meeting_options_accessible_name</source>
+        <translation>Možnosti schůzky</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Meeting/MeetingPage.qml" line="209"/>
+        <source>meeting_scroll_to_today_accessible_name</source>
+        <translation>Přejít na dnes</translation>
+    </message>
 </context>
 <context>
     <name>MeetingsSettingsLayout</name>
@@ -5353,6 +5423,11 @@ Expirace : %1</translation>
         <source>multimedia_settings_camera_title</source>
         <extracomment>&quot;Caméra&quot;</extracomment>
         <translation>Kamera</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Form/Settings/MultimediaSettings.qml" line="182"/>
+        <source>microphone_level_accessible_name</source>
+        <translation>Úroveň mikrofonu</translation>
     </message>
 </context>
 <context>
@@ -5594,6 +5669,11 @@ Expirace : %1</translation>
         <source>remove_participant_accessible_name</source>
         <translation>Odstranit účastníka %1</translation>
     </message>
+    <message>
+        <location filename="../../view/Control/Display/Participant/ParticipantListView.qml" line="95"/>
+        <source>participant_admin_accessible_name</source>
+        <translation>%1 je správce</translation>
+    </message>
 </context>
 <context>
     <name>PhoneNumberInput</name>
@@ -5601,17 +5681,31 @@ Expirace : %1</translation>
         <location filename="../../view/Control/Input/PhoneNumberInput.qml" line="58"/>
         <source>prefix_phone_number_accessible_name</source>
         <extracomment>%1 prefix</extracomment>
-        <translation type="unfinished">prefix %1</translation>
+        <translation>%1, kód země</translation>
     </message>
     <message>
         <location filename="../../view/Control/Input/PhoneNumberInput.qml" line="76"/>
         <source>number_phone_number_accessible_name</source>
         <extracomment>%1 number</extracomment>
-        <translation type="unfinished">číslo %1</translation>
+        <translation>%1, číslo</translation>
     </message>
 </context>
 <context>
     <name>PopupButton</name>
+    <message>
+        <location filename="../../view/Control/Button/PopupButton.qml" line="22"/>
+        <source>popup_button_default_accessible_name</source>
+        <translation>Více možností</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../view/Control/Button/PopupButton.qml" line="74"/>
+        <source>popup_menu_opened_accessible_announcement</source>
+        <translation>
+            <numerusform>%1 nabídka, %1 položka</numerusform>
+            <numerusform>%1 nabídka, %1 položky</numerusform>
+            <numerusform>%1 nabídka, %1 položek</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>Presence</name>
@@ -5640,6 +5734,11 @@ Expirace : %1</translation>
         <source>contact_presence_custom_status</source>
         <translation>Vlastní stav</translation>
     </message>
+    <message>
+        <location filename="../../view/Control/Display/Contact/Presence.qml" line="38"/>
+        <source>presence_reset_accessible_name</source>
+        <translation>Zpět na automatický stav</translation>
+    </message>
 </context>
 <context>
     <name>PresenceNoteLayout</name>
@@ -5660,6 +5759,11 @@ Expirace : %1</translation>
         <location filename="../../view/Control/Display/Contact/PresenceSetCustomStatus.qml" line="70"/>
         <source>contact_presence_button_save_custom_status</source>
         <translation>Uložit</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Display/Contact/PresenceSetCustomStatus.qml" line="37"/>
+        <source>presence_custom_status_accessible_name</source>
+        <translation>Stavová zpráva</translation>
     </message>
 </context>
 <context>
@@ -5823,6 +5927,11 @@ Expirace : %1</translation>
         <source>return_accessible_name</source>
         <translation>Návrat</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Form/Register/RegisterCheckingPage.qml" line="101"/>
+        <source>register_code_digit_accessible_name</source>
+        <translation>Číslice kódu %1 z %2</translation>
+    </message>
 </context>
 <context>
     <name>RegisterPage</name>
@@ -5872,7 +5981,7 @@ Expirace : %1</translation>
         <location filename="../../view/Page/Form/Register/RegisterPage.qml" line="234"/>
         <source>mandatory_field_accessible_name</source>
         <extracomment>&quot;%1 mandatory&quot;</extracomment>
-        <translation type="unfinished">%1 vyžadováno</translation>
+        <translation>%1, vyžadováno</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Register/RegisterPage.qml" line="160"/>
@@ -6039,7 +6148,7 @@ Chcete-li je povolit v komerčním projektu, kontaktujte nás.</translation>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="234"/>
         <source>mandatory_field_accessible_name</source>
         <extracomment>&quot;%1 mandatory&quot;</extracomment>
-        <translation type="unfinished">%1 vyžadováno</translation>
+        <translation>%1, vyžadováno</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="205"/>
@@ -6302,6 +6411,52 @@ Chcete-li je povolit v komerčním projektu, kontaktujte nás.</translation>
         <source>chat_video_call_accessible_name</source>
         <translation>Videohovor</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="776"/>
+        <source>chat_forward_search_accessible_name</source>
+        <translation>Přeposlat</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="653"/>
+        <source>chat_close_details_accessible_name</source>
+        <translation>Zavřít detaily</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="564"/>
+        <source>chat_remove_attachment_accessible_name</source>
+        <translation>Odstranit %1</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="316"/>
+        <source>chat_search_close_accessible_name</source>
+        <translation>Zavřít hledání</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="302"/>
+        <source>chat_search_next_accessible_name</source>
+        <translation>Další výsledek</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="293"/>
+        <source>chat_search_previous_accessible_name</source>
+        <translation>Předchozí výsledek</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="231"/>
+        <source>chat_details_accessible_name</source>
+        <translation>Detaily konverzace</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="208"/>
+        <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="264"/>
+        <source>chat_search_in_history_accessible_name</source>
+        <translation>Hledat v konverzaci</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="119"/>
+        <source>chat_back_accessible_name</source>
+        <translation>Zpět do seznamu konverzace</translation>
+    </message>
 </context>
 <context>
     <name>SettingsMenuItem</name>
@@ -6389,7 +6544,7 @@ Chcete-li je povolit v komerčním projektu, kontaktujte nás.</translation>
     <message>
         <location filename="../../view/Control/Input/TextField.qml" line="230"/>
         <source>textfield_custom_button_accessible_name</source>
-        <translation type="unfinished">%1 tlačítko na %2</translation>
+        <translation>%1 tlačítko na %2</translation>
     </message>
 </context>
 <context>
@@ -6778,6 +6933,11 @@ Failed to create 1-1 conversation with %1 !</extracomment>
         <source>call_deactivate_video_hint</source>
         <translation>Vypnout video</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Main/Call/WaitingRoom.qml" line="70"/>
+        <source>waiting_room_settings_accessible_name</source>
+        <translation>Nastavení zvuku a videa</translation>
+    </message>
 </context>
 <context>
     <name>WelcomePage</name>
@@ -6903,6 +7063,16 @@ Failed to create 1-1 conversation with %1 !</extracomment>
         <source>call_action_hang_up</source>
         <extracomment>&quot;Raccrocher&quot;</extracomment>
         <translation>Zavěsit</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Popup/Dialog/ZrtpAuthenticationDialog.qml" line="274"/>
+        <source>call_dialog_zrtp_remote_code_accessible_name</source>
+        <translation>Odpovídající kód %1 z %2: %3</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Popup/Dialog/ZrtpAuthenticationDialog.qml" line="275"/>
+        <source>call_dialog_zrtp_remote_code_accessible_hint</source>
+        <translation>Zvolte tuto možnost, pokud se jedná o kód vašeho protějška</translation>
     </message>
 </context>
 <context>
@@ -8163,6 +8333,16 @@ Failed to create 1-1 conversation with %1 !</extracomment>
         <source>fetching_config_empty_path_failure_error_message</source>
         <translation>Nelze získat cestu k souboru pro načtení nastavení, návrat</translation>
     </message>
+    <message>
+        <location filename="../../model/core/CoreModel.cpp" line="501"/>
+        <source>info_popup_local_network_denied_title</source>
+        <translation>Přístup k místní síti byl odepřen</translation>
+    </message>
+    <message>
+        <location filename="../../model/core/CoreModel.cpp" line="502"/>
+        <source>info_popup_local_network_denied_message</source>
+        <translation>Místní hovory nemusí fungovat. Povolte %1 v nastavení systému &gt; Soukromí a zabezpečení &gt; Místní síť a poté %1 restartujte.</translation>
+    </message>
 </context>
 <context>
     <name>RecordPage</name>
@@ -8194,22 +8374,22 @@ Failed to create 1-1 conversation with %1 !</extracomment>
     <message>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="258"/>
         <source>record_delete_confirmation_message</source>
-        <translation>Žádný token nenalezen</translation>
+        <translation>Smazat tento záznam?</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="116"/>
         <source>record_list_search_hint</source>
-        <translation type="unfinished">Žádný token nenalezen</translation>
+        <translation>Najít záznam</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="243"/>
         <source>record_export_accessible_name</source>
-        <translation type="unfinished">Žádný token nenalezen</translation>
+        <translation>Exportovat záznam</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="270"/>
         <source>record_delete_accessible_name</source>
-        <translation type="unfinished">Žádný token nenalezen</translation>
+        <translation>Smazat záznam</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="197"/>
@@ -8250,7 +8430,7 @@ Failed to create 1-1 conversation with %1 !</extracomment>
     <message>
         <location filename="../../view/Control/Input/NumericPad.qml" line="177"/>
         <source>numpad_longpress_accessible_name</source>
-        <translation type="unfinished">%1 dlouhé stisknutí %2</translation>
+        <translation>%1 dlouhé stisknutí %2</translation>
     </message>
 </context>
 <context>
@@ -8347,6 +8527,15 @@ Failed to create 1-1 conversation with %1 !</extracomment>
         <source>combobox_with_value_accessible_name</source>
         <translation>%1, %2</translation>
     </message>
+    <message numerus="yes">
+        <location filename="../../view/Control/Button/ComboBox.qml" line="197"/>
+        <source>combobox_opened_accessible_announcement</source>
+        <translation>
+            <numerusform>%1 seznam, %n možnost</numerusform>
+            <numerusform>%1 seznam, %n možnosti</numerusform>
+            <numerusform>%1 seznam, %n možností</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>UnreadNotification</name>
@@ -8358,7 +8547,25 @@ Failed to create 1-1 conversation with %1 !</extracomment>
     <message>
         <location filename="../../view/Control/Display/UnreadNotification.qml" line="21"/>
         <source>unread_notification_accessible_name</source>
-        <translation type="unfinished">Oznámení o nepřečtených zprávách: %1 nepřečtených</translation>
+        <translation>%1 oznámení: %2 nepřečtených</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../view/Control/Display/UnreadNotification.qml" line="24"/>
+        <source>badge_missed_calls_accessible_name</source>
+        <translation>
+            <numerusform>%1 zmeškaný hovor</numerusform>
+            <numerusform>%1 zmeškané hovory</numerusform>
+            <numerusform>%1 zmeškaných hovorů</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../view/Control/Display/UnreadNotification.qml" line="26"/>
+        <source>badge_unread_messages_accessible_name</source>
+        <translation>
+            <numerusform>%1 nepřečtená zpráva</numerusform>
+            <numerusform>%1 nepřečtené zprávy</numerusform>
+            <numerusform>%1 nepřečtených zpráv</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -8402,6 +8609,11 @@ Failed to create 1-1 conversation with %1 !</extracomment>
         <source>media_pause_accessible_name</source>
         <translation>Pauza</translation>
     </message>
+    <message>
+        <location filename="../../view/Control/Display/MediaProgressBar.qml" line="138"/>
+        <source>media_play_accessible_name</source>
+        <translation>Přehrát</translation>
+    </message>
 </context>
 <context>
     <name>DtmfPadPopup</name>
@@ -8434,6 +8646,56 @@ Failed to create 1-1 conversation with %1 !</extracomment>
         <source>dtmf_pad_resume_button</source>
         <translation>Obnovit</translation>
     </message>
+    <message>
+        <location filename="../../view/Control/Popup/DtmfPadPopup.qml" line="280"/>
+        <source>dtmf_pad_failed_accessible_description</source>
+        <translation>Neodesláno: %1</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Popup/DtmfPadPopup.qml" line="319"/>
+        <source>dtmf_pad_failed_legend</source>
+        <translation>Číslice přeškrtnuté červeně nebyly přeneseny.</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Popup/DtmfPadPopup.qml" line="24"/>
+        <source>dtmf_pad_call_paused_message</source>
+        <translation>Hovor čeká: obnovte hovor a odešlete tóny</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Popup/DtmfPadPopup.qml" line="26"/>
+        <source>dtmf_pad_call_paused_by_remote_message</source>
+        <translation>Druhá strana přepnula hovor do čekání: tóny nelze odeslat</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Popup/DtmfPadPopup.qml" line="27"/>
+        <source>dtmf_pad_waiting_media_message</source>
+        <translation>Tóny zatím nejsou k dispozici</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Popup/DtmfPadPopup.qml" line="43"/>
+        <source>dtmf_pad_key_star</source>
+        <translation>hvězdička</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Popup/DtmfPadPopup.qml" line="45"/>
+        <source>dtmf_pad_key_hash</source>
+        <translation>křížek</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Popup/DtmfPadPopup.qml" line="302"/>
+        <source>dtmf_pad_clear_accessible_name</source>
+        <translation>Vymazat zobrazené tóny</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Popup/DtmfPadPopup.qml" line="416"/>
+        <source>dtmf_pad_keyboard_inactive_hint</source>
+        <translation>Klávesnice je deaktivována · Stisknutím Esc okno zavřete</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Popup/DtmfPadPopup.qml" line="416"/>
+        <source>dtmf_pad_keyboard_hint</source>
+        <translation>Klávesnice je aktivována · Stisknutím Esc okno zavřete</translation>
+    </message>
 </context>
 <context>
     <name>InformationPopup</name>
@@ -8447,6 +8709,51 @@ Failed to create 1-1 conversation with %1 !</extracomment>
     <message>
         <source>close_accessible_name</source>
         <translation>Zavřít</translation>
+    </message>
+</context>
+<context>
+    <name>Calendar</name>
+    <message>
+        <location filename="../../view/Control/Input/Calendar.qml" line="72"/>
+        <source>calendar_next_month_accessible_name</source>
+        <translation>Další měsíc</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Input/Calendar.qml" line="61"/>
+        <source>calendar_previous_month_accessible_name</source>
+        <translation>Předchozí měsíc</translation>
+    </message>
+</context>
+<context>
+    <name>Carousel</name>
+    <message>
+        <location filename="../../view/Control/Container/Carousel.qml" line="99"/>
+        <source>carousel_page_accessible_name</source>
+        <translation>Stránka %1 z %2</translation>
+    </message>
+</context>
+<context>
+    <name>ContactStatusPopup</name>
+    <message>
+        <location filename="../../view/Control/Display/Contact/ContactStatusPopup.qml" line="17"/>
+        <source>contact_status_accessible_name</source>
+        <translation>Stav %1: %2</translation>
+    </message>
+</context>
+<context>
+    <name>FormItemLayout</name>
+    <message>
+        <location filename="../../view/Control/Container/FormItemLayout.qml" line="74"/>
+        <source>form_item_help_accessible_name</source>
+        <translation>Nápověda o %1</translation>
+    </message>
+</context>
+<context>
+    <name>VerticalTabBar</name>
+    <message>
+        <location filename="../../view/Control/Container/VerticalTabBar.qml" line="239"/>
+        <source>tab_selected_accessible_announcement</source>
+        <translation>%1 karta vybrána</translation>
     </message>
 </context>
 </TS>

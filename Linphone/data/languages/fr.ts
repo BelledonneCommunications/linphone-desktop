@@ -6575,7 +6575,7 @@ Expiration : %1</translation>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="260"/>
         <source>record_delete_confirmation_message</source>
         <extracomment>&quot;Supprimer cet enregistrement ?&quot;</extracomment>
-        <translation>Supprimer cet enregistrement ?</translation>
+        <translation type="unfinished">Supprimer cet enregistrement ?</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="272"/>

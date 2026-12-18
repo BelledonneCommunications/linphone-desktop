@@ -55,6 +55,11 @@
         <source>fps_counter</source>
         <translation>FPS sayacı</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Window/AbstractWindow.qml" line="65"/>
+        <source>dialog_ok</source>
+        <translation>Tamam</translation>
+    </message>
 </context>
 <context>
     <name>AccountCore</name>
@@ -6343,7 +6348,7 @@ Error</extracomment>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="258"/>
         <source>record_delete_confirmation_message</source>
         <extracomment>&quot;Supprimer cet enregistrement ?&quot;</extracomment>
-        <translation>Bu kayıt silinsin mi?</translation>
+        <translation type="unfinished">Bu kayıt silinsin mi?</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="270"/>

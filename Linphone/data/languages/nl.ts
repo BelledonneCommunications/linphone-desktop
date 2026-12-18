@@ -39,6 +39,11 @@
         <source>close_accessible_name</source>
         <translation>Sluiten</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Window/AbstractWindow.qml" line="65"/>
+        <source>dialog_ok</source>
+        <translation>Ok</translation>
+    </message>
 </context>
 <context>
     <name>AccountCore</name>
@@ -8375,7 +8380,7 @@ Failed to create 1-1 conversation with %1 !</extracomment>
     <message>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="260"/>
         <source>record_delete_confirmation_message</source>
-        <translation>Deze opname verwijderen?</translation>
+        <translation type="unfinished">Deze opname verwijderen?</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="272"/>

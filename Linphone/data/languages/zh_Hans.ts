@@ -39,6 +39,11 @@
         <source>close_accessible_name</source>
         <translation>关闭</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Window/AbstractWindow.qml" line="65"/>
+        <source>dialog_ok</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>AccountCore</name>
@@ -1413,6 +1418,11 @@
         <source>choose_ringtone_file_accessible_name</source>
         <extracomment>Choose ringtone file</extracomment>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="79"/>
+        <source>settings_calls_show_mic_speaker_vu_meter</source>
+        <translation>在通话中启用录音/播放音量VU表</translation>
     </message>
 </context>
 <context>
@@ -7552,7 +7562,7 @@ Failed to create 1-1 conversation with %1 !</extracomment>
     <message>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="258"/>
         <source>record_delete_confirmation_message</source>
-        <translation> </translation>
+        <translation type="unfinished"> </translation>
     </message>
 </context>
 <context>
