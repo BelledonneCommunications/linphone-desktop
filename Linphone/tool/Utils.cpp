@@ -490,6 +490,7 @@ VariantObject *Utils::isValidAddress(QString address) {
 		return addr != nullptr;
 	});
 	data->requestValue();
+	return data;
 }
 
 VariantObject *Utils::interpretUrl(QString uri) {

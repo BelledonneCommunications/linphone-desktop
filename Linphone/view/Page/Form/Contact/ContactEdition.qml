@@ -338,8 +338,8 @@ MainRightPanel {
 								property var isValidAddressObj: UtilsCpp.isValidAddress(text)
 								property bool isValidAddress : isValidAddressObj ? isValidAddressObj.value : false
 								onEditingFinished: {
-									mainItem.hasInvalidAddress = !isValidAddress
 									if (text.length === 0) return
+									mainItem.hasInvalidAddress = !isValidAddress
                                     var label = qsTr("sip_address")
 									if (!isValidAddress) {
 										//: Please enter a valid sip address
@@ -399,8 +399,8 @@ MainRightPanel {
 							}
 						}
 						onEditingFinished: {
-							mainItem.hasInvalidAddress = !isValidAddress
 							if (text.length === 0) return
+							mainItem.hasInvalidAddress = !isValidAddress
 							//: Please enter a valid sip address
 							if (!isValidAddress) {
 								addressesErrorText.text = qsTr("contact_editor_invalid_address")

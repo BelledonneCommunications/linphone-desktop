@@ -42,14 +42,16 @@ std::shared_ptr<linphone::Address> ToolModel::interpretUrl(const QString &addres
 	bool usePrefix = false; // TODO
 	auto interpretedAddress =
 	    CoreModel::getInstance()->getCore()->interpretUrl(Utils::appStringToCoreString(address), usePrefix);
-	if (!interpretedAddress) { // Try by removing scheme.
-		QStringList splitted = address.split(":");
-		if (splitted.size() > 0 && splitted[0] == "sip") {
-			splitted.removeFirst();
-			interpretedAddress = CoreModel::getInstance()->getCore()->interpretUrl(
-			    Utils::appStringToCoreString(splitted.join(":")), usePrefix);
-		}
-	}
+	lInfo() << "interpreted address :" << interpretedAddress.get();
+	// if (!interpretedAddress) { // Try by removing scheme.
+	// 	QStringList splitted = address.split(":");
+	// 	if (splitted.size() > 0 && splitted[0] == "sip") {
+	// 		splitted.removeFirst();
+	// 		interpretedAddress = CoreModel::getInstance()->getCore()->interpretUrl(
+	// 		    Utils::appStringToCoreString(splitted.join(":")), usePrefix);
+	// 	}
+	// 	lInfo() << "interpreted address bis :" << interpretedAddress.get();
+	// }
 	return interpretedAddress;
 }
 

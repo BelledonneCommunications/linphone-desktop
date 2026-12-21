@@ -16,11 +16,15 @@ function tx(o) {
     }
 }
 
-function ensureVisibleY(flickable, r) {
-    if (flickable.contentY >= r.y)
-        flickable.contentY = r.y;
-    else if (flickable.contentY + flickable.height <= r.y + r.height)
-        flickable.contentY = r.y + r.height - flickable.height;
+function ensureVisibleY(view, item) {
+    const itemPosition = item.mapToItem(view, 0, 0)
+
+    if (itemPosition.y < 0) {
+        view.contentY = view.contentY + itemPosition.y
+    }
+    else if (itemPosition.y + item.height > view.height) {
+        view.contentY = itemPosition.y + view.contentY + item.height - view.height
+    }
 }
 
 function popupButtons() {
@@ -142,7 +146,6 @@ export var ContactsPage = {
             return rows.length > 0;
         }, 10000);
 
-        test.log("contact rows found = " + rows.length);
         if (rows.length == 0)
             return null;
 
@@ -158,7 +161,6 @@ export var ContactsPage = {
         if (!title) {
             return false;
         }
-        test.log("titleText is " + title.text);
         return (title.text == tr("ContactEdition", "contact_new_title"),
                 "Creation page is visible");
     },
@@ -167,7 +169,6 @@ export var ContactsPage = {
         if (!title) {
             return false;
         }
-        test.log("titleText is " + title.text);
         return (title.text == tr("ContactEdition", "contact_editor_title"),
                 "Edition page is visible");
     },
@@ -207,9 +208,13 @@ export var ContactsPage = {
     listContainsContact : function(filter) {
         test.log("click all contacts filter");
         L.clickNamed("contactFilterButton", 3000);
-        L.clickNamed("allContactsFilterButton", 3000);
+        var allContacts = L.waitForNamed("allContactsFilterButton", 3000);
+        if (allContacts)
+            L.clickNamed("allContactsFilterButton", 1000);
+        else
+            test.log("all contacts button not found")
 
-        var contactList = L.waitForNamed("contactList", 3000);
+            var contactList = L.waitForNamed("contactList", 3000);
 
         var rows = [];
         waitFor(function() {

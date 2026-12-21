@@ -128,18 +128,13 @@ Given(
         var address = "sip:alice@example.org";
         if (!ContactsPage.listContainsNameAndAddress(name, address)) {
             ContactsPage.create(name, address);
-        }
-        test.verify(ContactsPage.listContainsNameAndAddress(name, address));
+            test.verify(ContactsPage.listContainsNameAndAddress(name, address));
+        } else
+            test.verify(true, "List contains contact");
     });
 
 When("the user sets the contact name to \"Alice Bernard\"",
      function() { ContactsPage.setContactFirstName("Alice Bernard"); });
-
-// Then("the contact \"Alice Bernard\" is part of the user address book",
-//      function() { test.verify(ContactsPage.listContainsContact("Alice Bernard")); });
-
-// Step("the contact \"Alice Dupont\" is part of the user address book",
-//      function() { test.verify(ContactsPage.listContainsContact("Alice Dupont")); });
 
 When("the user sets the contact name to \"Alexandra Richard\"",
      function() { ContactsPage.setContactFirstName("Alexandra Richard"); });
