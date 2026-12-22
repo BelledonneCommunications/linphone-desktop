@@ -12,7 +12,7 @@ find "$APP" \( -name "*.dylib" -o -name "*.so" \) -exec "${SIGN[@]}" {} \;
 find "$APP/Contents/Frameworks" -maxdepth 1 -name "*.framework" -exec "${SIGN[@]}" {} \;
 
 for f in "$APP/Contents/MacOS/"*; do
-	if [ -f "$f" ]; then
+	if [ -f "$f" ] && [ "$(basename "$f")" != "$EXE" ]; then
 		"${SIGN[@]}" "$f"
 	fi
 done

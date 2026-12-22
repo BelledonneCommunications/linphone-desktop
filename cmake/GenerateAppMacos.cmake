@@ -109,7 +109,9 @@ file(REMOVE_RECURSE
 	"${_APP}/Contents/Frameworks/cmake"
 	"${_APP}/Contents/Frameworks/pkgconfig"
 	"${_APP}/Contents/Resources/include"
+	"${_APP}/Contents/MacOS/xml2-config"
 )
+
 file(GLOB _NON_DIST_LIBS "${_APP}/Contents/Frameworks/*.a")
 if(_NON_DIST_LIBS)
 	file(REMOVE ${_NON_DIST_LIBS})
