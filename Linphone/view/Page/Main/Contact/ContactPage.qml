@@ -285,6 +285,7 @@ AbstractMainPage {
                         }
                         onClicked: {
                             contactList.setShowOnlyLinphoneContacts(false)
+                            contactFilterButton.close()
                         }
                     }
                     RadioButton {
@@ -302,6 +303,7 @@ AbstractMainPage {
                         }
                         onClicked: {
                             contactList.setShowOnlyLinphoneContacts(true)
+                            contactFilterButton.close()
                         }
                     }
                 }
