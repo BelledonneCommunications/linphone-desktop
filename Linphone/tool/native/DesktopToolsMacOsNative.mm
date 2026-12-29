@@ -6,11 +6,46 @@
 #import <ScreenCaptureKit/ScreenCaptureKit.h>
 #include <QDebug>
 #include <QRect>
+#include <QRegularExpression>
 #include <QThread>
+#include <QUrl>
+#include <QUrlQuery>
 #include <QWindow>
 #include <Availability.h>
 
 void DesktopTools::init(){
+}
+
+QString DesktopTools::fileOpenUrl(const QUrl &url) {
+	if (!url.isLocalFile() && url.scheme() != "tel") return url.toString();
+
+	// Qt delivers Get URL events synchronously. Read the original tel:// string here:
+	// Qt may already have turned a +number into a file URL or digits into an IPv4 host.
+	NSAppleEventDescriptor *event = NSAppleEventManager.sharedAppleEventManager.currentAppleEvent;
+	if (event.eventClass != kInternetEventClass || event.eventID != kAEGetURL) return url.toString();
+
+	const QString original = QString::fromNSString([event paramDescriptorForKeyword:keyDirectObject].stringValue);
+	const auto prefix = QStringLiteral("tel://");
+	if (!original.startsWith(prefix, Qt::CaseInsensitive)) return url.toString();
+
+	// Do not forward Contacts metadata or silently drop dialing instructions.
+	if (original.contains('#')) return {};
+	const auto queryStart = original.indexOf('?');
+	if (queryStart >= 0) {
+		const QUrlQuery query(original.mid(queryStart + 1));
+		for (const auto &item : query.queryItems()) {
+			if (item.first == "handleType" && item.second == "phoneNumber") continue;
+			if (item.first == "contactIdentifier" || item.first == "originatingUI") continue;
+			return {};
+		}
+	}
+
+	QString number = original.left(queryStart).mid(prefix.size());
+	if (number.endsWith('/')) number.chop(1);
+	number = QUrl::fromPercentEncoding(number.toUtf8());
+	static const QRegularExpression phoneNumber(QStringLiteral(R"(\A\+?[0-9]+\z)"));
+	if (!phoneNumber.match(number).hasMatch()) return {};
+	return QStringLiteral("tel:") + number;
 }
 
 bool DesktopTools::isInForeground(QWindow *window) {
